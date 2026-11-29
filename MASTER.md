@@ -1,4 +1,4 @@
-# GEA Website — MASTER v1.4
+# GEA Website — MASTER v1.5
 Status: arbejdsgrundlag, afventer endelig godkendelse af Kim
 Dato: 2026-11-29
 
@@ -13,6 +13,7 @@ Redesign g-e-a.dk til en moderne, troværdig og hurtig virksomhedshjemmeside på
 - Kim har valgt et tidligere visuelt designforslag. Brugeren har vist den sandsynlige valgte reference i samtalen; den er endnu ikke gemt i repoet. Gæt ikke på uafklarede detaljer.
 
 ## 3. Indhold og informationsarkitektur
+Tre primære, sidestillede forretningsområder i hele Region Syddanmark: ejendomsservice (herunder faste serviceaftaler), grøn pleje og gråt anlæg (brolægning og anlægsarbejde). Gravearbejde indgår i gråt anlæg, hvor det er en dokumenteret ydelse. Brolægning og anlægsarbejde må ikke behandles som sekundære ydelser i navigation, visuel prioritering, indhold eller SEO. Den godkendte H1 og det centrale budskab om faste serviceaftaler bevares.
 Arbejdshypotese: højst tre primære sider plus privatlivspolitik. Ingen separat kontaktside eller galleri, medmindre funktionelle eller dokumenterede SEO-behov nødvendiggør det.
 | Side | Indhold |
 | --- | --- |
@@ -38,7 +39,7 @@ Need-to-have: fungerende kontaktformular i produktion, klikbar telefon/e-mail, t
 GitHub Pages er statisk: testformular må ikke foregive afsendelse. Produktionsløsning til mail og spam afklares særskilt. Ingen nøgler eller persondata i repoet.
 
 ## 6. SEO og migration
-- Prioritér ejendomsservice, erhvervsservice, faste serviceaftaler, grønne områder, anlægsgartner og brolægning med regional relevans for hele Region Syddanmark. Beskriv naturligt dækning af Trekantområdet, Fyn, Sydvestjylland og Sønderjylland. Bynavne kan bruges som eksempler, ikke som påståede afdelinger eller dokumenterede kundecases. Ingen næsten identiske by- eller SEO-landingssider. Brug den bekræftede adresse i virksomhedsdata og Region Syddanmark som serviceområde (areaServed); ingen falske adresser eller løfter om lokal tilstedeværelse.
+- Prioritér ejendomsservice, erhvervsservice, faste serviceaftaler, grønne områder, anlægsgartner, brolægning og anlægsarbejde som primære søgeemner med regional relevans for hele Region Syddanmark. Beskriv naturligt dækning af Trekantområdet, Fyn, Sydvestjylland og Sønderjylland. Bynavne kan bruges som eksempler, ikke som påståede afdelinger eller dokumenterede kundecases. Ingen næsten identiske by- eller SEO-landingssider. Brug den bekræftede adresse i virksomhedsdata og Region Syddanmark som serviceområde (areaServed); ingen falske adresser eller løfter om lokal tilstedeværelse.
 - Unikke sidetitler og beskrivelser, semantiske overskrifter, interne links, billed-alt-tekster, optimerede billeder, sitemap, canonical og relevante strukturerede data.
 - Ingen opdigtede lokationer, anmeldelser, referencer eller tjenester. Brug ikke anmeldelsesmarkup til at love stjerner i søgeresultater.
 - Bevar eller kortlæg de gamle URL'er med relevante 301-viderestillinger ved produktionslancering: /index.php/ejendomsservice/, /index.php/brolaegning/, /index.php/pleje-og-vedligehold/, /index.php/om-os/, /index.php/galleri/, /index.php/kontakt/. 301 afhænger af endelig hosting.
