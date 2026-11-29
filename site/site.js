@@ -22,7 +22,7 @@
     const count = gallery.querySelector("#gallery-count");
     const error = gallery.querySelector("#gallery-error");
     const titles = {property:"Ejendomsservice",green:"Grøn pleje",paving:"Anlæg & brolægning",all:"GEA – hele galleriet"};
-    let galleryOpener, photos = [], index = 0, dataPromise, imageRequest = 0, startX, startY;
+    let galleryOpener, photos = [], index = 0, imageRequest = 0, startX, startY;
     function showPhoto(next) {
       if (!photos.length) return;
       index = (next + photos.length) % photos.length;
@@ -38,7 +38,7 @@
       stage.replaceChildren(photo);
       photo.src = photos[index];
     }
-    document.querySelectorAll("[data-gallery]").forEach(button => button.addEventListener("click", async () => {
+    document.querySelectorAll("[data-gallery]").forEach(button => button.addEventListener("click", () => {
       galleryOpener = button;
       photos = [];
       stage.replaceChildren();
@@ -47,17 +47,12 @@
       gallery.querySelector("#gallery-title").textContent = titles[button.dataset.gallery];
       gallery.showModal();
       try {
-        dataPromise ||= fetch("gallery.json").then(response => {
-          if (!response.ok) throw new Error("Gallery unavailable");
-          return response.json();
-        });
-        const data = await dataPromise;
+        const data = JSON.parse(document.querySelector("#gallery-data").textContent);
         if (!gallery.open || galleryOpener !== button) return;
         photos = data[button.dataset.gallery] || [];
         if (!photos.length) throw new Error("Empty gallery");
         showPhoto(0);
       } catch {
-        dataPromise = null;
         if (gallery.open && galleryOpener === button) {
           count.textContent = "";
           error.textContent = "Galleriet kunne ikke indlæses. Luk og prøv igen.";

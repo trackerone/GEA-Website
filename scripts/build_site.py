@@ -4,6 +4,7 @@ from html import escape
 from PIL import Image, ImageOps
 import shutil
 import json
+import hashlib
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "dist"
@@ -68,8 +69,13 @@ for name, source, size in [
         image = original.convert("RGBA")
         image.thumbnail((size, size), Image.Resampling.LANCZOS)
         image.save(OUT / "images" / name, optimize=True)
+asset_names = {}
 for file in ("style.css", "site.js"):
-    shutil.copyfile(ROOT / "site" / file, OUT / file)
+    source = ROOT / "site" / file
+    digest = hashlib.sha256(source.read_bytes()).hexdigest()[:12]
+    name = f"{source.stem}-{digest}{source.suffix}"
+    shutil.copyfile(source, OUT / name)
+    asset_names[file] = name
 (OUT / ".nojekyll").touch()
 # Allow crawlers to read the noindex meta tag rather than blocking access via robots.txt.
 (OUT / "robots.txt").write_text("User-agent: *\nDisallow:\n", encoding="utf-8")
@@ -115,7 +121,7 @@ def layout(title, description, body, page):
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><meta name="description" content="{escape(description)}">
-<title>{escape(title)}</title><link rel="icon" href="images/favicon.png"><link rel="stylesheet" href="style.css"><script src="site.js" defer></script>
+<title>{escape(title)}</title><link rel="icon" href="images/favicon.png"><link rel="stylesheet" href="{asset_names['style.css']}"><script src="{asset_names['site.js']}" defer></script>
 </head><body class="{page}">
 <a class="skip" href="#main">Gå til indhold</a>
 <header class="header"><a class="brand" href="index.html" aria-label="GEA – forside"><img src="images/logo.png" alt="GEA Grøn Ejendomsservice og Anlægsgartner" width="124" height="92"></a>
@@ -130,14 +136,14 @@ services = [
     ("green","leaf","Grøn pleje","Pleje og vedligeholdelse af grønne områder.","groen-pleje"),
     ("paving","paving","Anlæg & brolægning","Gråt anlæg, belægninger og anlægsarbejde.","anlaeg"),
 ]
-cards = "".join(f'<article class="service-card"><button type="button" class="gallery-trigger" data-gallery="{photo}" aria-label="Åbn galleri: {escape(name)}">{img(photo)}<span class="gallery-badge" aria-hidden="true">▧ Se {len(gallery_data[photo])} billeder</span></button><a class="card-copy" href="ydelser.html#{anchor}">{icon(symbol)}<div><h3>{escape(name)}</h3><p>{escape(desc)}</p></div><span class="card-arrow" aria-hidden="true">↗</span></a></article>' for photo,symbol,name,desc,anchor in services)
+cards = "".join(f'<article class="service-card"><button type="button" class="gallery-trigger" data-gallery="{photo}" aria-label="Åbn galleri: {escape(name)}" aria-haspopup="dialog"><span class="gallery-cover">{img(photo)}<span class="gallery-badge" aria-hidden="true">▧ Se {len(gallery_data[photo])} billeder</span></span><span class="card-copy">{icon(symbol)}<span class="card-text"><span class="card-title">{escape(name)}</span><span class="card-description">{escape(desc)}</span></span><span class="card-arrow" aria-hidden="true">↗</span></span></button></article>' for photo,symbol,name,desc,anchor in services)
 gallery_dialog = """
 <dialog id="gallery" aria-labelledby="gallery-title">
   <div class="dialog-head"><h2 id="gallery-title">Galleri</h2><button type="button" class="close" aria-label="Luk galleri">×</button></div>
   <div class="gallery-stage"></div>
   <div class="gallery-controls"><button type="button" data-gallery-prev aria-label="Forrige galleribillede">‹</button><span id="gallery-count" role="status" aria-live="polite"></span><button type="button" data-gallery-next aria-label="Næste galleribillede">›</button></div>
   <p id="gallery-error" role="status"></p>
-</dialog>"""
+</dialog>""" + '<script type="application/json" id="gallery-data">' + json.dumps(gallery_data) + "</script>"
 
 slides = "".join(f'<div class="slide">{img("hero-"+str(i), hero=True, first=i==1)}</div>' for i in range(1,5))
 trust = f"""<aside class="trust" aria-label="Derfor GEA">

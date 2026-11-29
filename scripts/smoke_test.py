@@ -55,8 +55,12 @@ with sync_playwright() as p:
         assert "Hovedvejen 7, 5500 Middelfart" in page.locator("footer").inner_text()
         for group in ("property","green","paving","all"):
             trigger=page.locator(f'[data-gallery="{group}"]')
-            trigger.click()
+            if group == "all":
+                trigger.click()
+            else:
+                trigger.locator(".card-title").click()
             assert page.locator("#gallery").is_visible()
+            assert page.url == base+"index.html"
             image=page.locator(".gallery-stage img")
             image.wait_for()
             page.wait_for_function("document.querySelector('.gallery-stage img')?.naturalWidth > 0")
@@ -69,6 +73,12 @@ with sync_playwright() as p:
             page.keyboard.press("Escape")
             assert not page.locator("#gallery").is_visible()
             assert trigger.evaluate("(el)=>el===document.activeElement")
+            if group != "all":
+                trigger.locator(".gallery-cover img").click()
+                assert page.locator("#gallery").is_visible()
+                assert page.url == base+"index.html"
+                page.locator("#gallery .close").click()
+                assert not page.locator("#gallery").is_visible()
         assert not errors,errors
         print(name,"homepage height",page.evaluate("document.documentElement.scrollHeight"),"viewport",h)
         page.close()
