@@ -1,4 +1,4 @@
-# GEA Website — MASTER v1.2
+# GEA Website — MASTER v1.3
 Status: arbejdsgrundlag, afventer endelig godkendelse af Kim
 Dato: 2026-11-29
 
@@ -25,7 +25,7 @@ Kontakt skal være tilgængelig direkte på alle primære sider. Korteste mulige
 
 ## 4. Design
 - Godkendt designretning: mørkegrøn bund, limegrønne CTA'er, kompakt navigation, stor fotobaseret hero og to visuelle anlægskort, jf. det designforslag brugeren har vist. Den præcise billedreference er endnu ikke gemt i repoet.
-- Kompakt troværdighedsbånd på forsiden er need-to-have: Børsen Gazelle 2017 (historisk udmærkelse), sponsorat i Vejen Golfklub (aktualitet verificeres), Trustpilot (aktuelle tal verificeres) og erfaring siden 2008 (bekræftes). Vis på én vandret linje på desktop, responsivt på mobil. Brug kun tredjepartslogoer med passende brugsret; ingen opdigtede oplysninger.
+- Kompakt troværdighedsbånd på forsiden er need-to-have: Børsen Gazelle 2017 (historisk udmærkelse), sponsorat i Vejen Golfklub (bekræftet af brugeren 2026-11-29), Trustpilot (4,7/5; profil viste 25 anmeldelser, nyere kategoriliste 26 ved opslag 2026-11-29; link til https://dk.trustpilot.com/review/www.g-e-a.dk; undlad fast antal indtil kilderne stemmer overens, og opdater score før lancering) og erfaring siden 2008 (bekræftes). Vis på én vandret linje på desktop, responsivt på mobil. Brug kun tredjepartslogoer med passende brugsret; ingen opdigtede oplysninger.
 - Fast H1 på forsiden, godkendt formulering: **Fast ejendomsservice til erhverv og private i hele Region Syddanmark**. Geografidelen kan fremhæves i limegrøn på en separat visuel linje, men er del af samme H1.
 - Hero: GEA's egne billeder i en vandret slider med fast overskrift og kontaktknap. Brugerens forslag om flere billeder uden sideskift er accepteret som designretning. Tilgængelige manuelle kontroller, pause, swipe og respekt for reduceret bevægelse; automatisk skift er en foreløbig implementeringsbeslutning.
 - Følg Kims valgte reference; professionelt grønt visuelt udtryk, GEA's originale logo og autentiske projektbilleder. Undgå overdrevne hvide flader og generiske stockfotos.
@@ -52,7 +52,7 @@ GitHub Pages er statisk: testformular må ikke foregive afsendelse. Produktionsl
 5. Produktionshosting, formular, privatlivspolitik, omdirigeringer, SEO og DNS afklares og testes. Eksisterende side må ikke ændres uden udtrykkelig godkendelse.
 
 ## 8. Udeståender
-- Bekræft kontaktdata, CVR, historie, eventuelle garantier, anmeldelser og navngivne kundereferencer mod Kim.
+- Bekræft kontaktdata, CVR, historie, eventuelle garantier og navngivne kundereferencer mod Kim. Sponsoratet er allerede bekræftet. Trustpilot-tal hentes fra den offentlige profil; ingen yderligere bekræftelse fra Kim kræves. Trustpilot viser en ældre Odense-adresse, som ikke skal genbruges på hjemmesiden; anbefal at GEA opdaterer profilen til den bekræftede Vejle-adresse.
 - Afklar vinterservice, konkrete serviceaftaler og dækningsdetaljer.
 - Visuel vurdering og kategorisering af de importerede billeder; tredjepartslogoer er ikke automatisk GEA-ejede.
 - GitHub Pages skal aktiveres og testadressen verificeres.
