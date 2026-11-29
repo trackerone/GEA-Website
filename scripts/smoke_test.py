@@ -1,0 +1,55 @@
+"""Browser checks and review screenshots; no messages are sent."""
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from functools import partial
+from pathlib import Path
+from threading import Thread
+from playwright.sync_api import sync_playwright
+import shutil
+
+root = Path(__file__).resolve().parents[1]
+# Serve under the actual project-style URL prefix to catch root-relative links.
+sandbox = root / ".preview"
+sandbox.mkdir(exist_ok=True)
+target = sandbox / "GEA-Website"
+if target.exists():
+    shutil.rmtree(target)
+shutil.copytree(root / "dist", target)
+server = ThreadingHTTPServer(("127.0.0.1",0), partial(SimpleHTTPRequestHandler,directory=sandbox))
+Thread(target=server.serve_forever,daemon=True).start()
+base=f"http://127.0.0.1:{server.server_port}/GEA-Website/"
+screens=root/"screenshots"
+screens.mkdir(exist_ok=True)
+with sync_playwright() as p:
+    browser=p.chromium.launch()
+    for name,w,h in [("desktop",1440,900),("laptop",1366,768),("tablet",768,1024),("mobile",390,844)]:
+        page=browser.new_page(viewport={"width":w,"height":h},reduced_motion="reduce")
+        errors=[]
+        page.on("pageerror",lambda exc: errors.append(str(exc)))
+        for path in ["index.html","ydelser.html","om-gea.html","privatliv.html"]:
+            assert page.goto(base+path).ok
+            assert page.locator("h1").count()==1
+            assert "noindex" in page.locator('meta[name="robots"]').get_attribute("content")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (name,path,"horizontal overflow")
+            for image in page.locator("img").all():
+                image.scroll_into_view_if_needed()
+                assert image.evaluate("(i) => i.complete && i.naturalWidth > 0"), (name,path,"image failed")
+        page.goto(base+"index.html")
+        page.wait_for_timeout(200)
+        page.screenshot(path=str(screens/f"{name}.png"),full_page=True)
+        page.locator("[data-next]").click()
+        assert page.locator('[data-slide="1"]').get_attribute("aria-pressed")=="true"
+        page.locator(".hero-btn").click()
+        assert page.locator("dialog").is_visible()
+        page.locator('[name="name"]').fill("Test")
+        page.locator('[name="email"]').fill("test@example.invalid")
+        page.locator('[name="message"]').fill("Test af formular")
+        page.locator('form button[type="submit"]').click()
+        assert "intet er sendt" in page.locator("#form-status").inner_text()
+        page.keyboard.press("Escape")
+        assert not page.locator("dialog").is_visible()
+        assert page.locator(".hero-btn").evaluate("(el)=>el===document.activeElement")
+        assert not errors,errors
+        print(name,"homepage height",page.evaluate("document.documentElement.scrollHeight"),"viewport",h)
+        page.close()
+    browser.close()
+server.shutdown()

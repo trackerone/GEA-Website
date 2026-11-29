@@ -1,0 +1,133 @@
+"""Build a self-contained static GitHub Pages preview."""
+from pathlib import Path
+from html import escape
+from PIL import Image, ImageOps
+import shutil
+import json
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "dist"
+if OUT.exists():
+    shutil.rmtree(OUT)
+OUT.mkdir()
+(OUT / "images").mkdir()
+originals = ROOT / "assets/images/originals"
+# Provisional selection based on source-page provenance; refine after visual review.
+photos = {
+    "hero-1": "2025/03/Forside-scaled.jpg",
+    "hero-2": "2025/03/Ejendomsservice-scaled.jpg",
+    "hero-3": "2025/02/421937580_784211610404564_8772938183902243682_n.jpg",
+    "hero-4": "2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-11.jpg",
+    "property": "2025/03/Ejendomsservice-scaled.jpg",
+    "green": "2025/02/425500235_781750383984020_5895016660366392589_n.jpg",
+    "paving": "2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-11.jpg",
+}
+for name, source in photos.items():
+    with Image.open(originals / source) as original:
+        image = ImageOps.exif_transpose(original).convert("RGB")
+        for width in ((768, 1600) if name.startswith("hero") else (640, 1000)):
+            copy = image.copy()
+            copy.thumbnail((width, width), Image.Resampling.LANCZOS)
+            copy.save(OUT / "images" / f"{name}-{width}.webp", "WEBP", quality=82, method=6)
+for name, source, size in [
+    ("logo.png", "2025/02/GEA-Logo-fuld-transparant.png", 400),
+    ("favicon.png", "2025/02/GEA-Fav.png", 64),
+]:
+    with Image.open(originals / source) as original:
+        image = original.convert("RGBA")
+        image.thumbnail((size, size), Image.Resampling.LANCZOS)
+        image.save(OUT / "images" / name, optimize=True)
+for file in ("style.css", "site.js"):
+    shutil.copyfile(ROOT / "site" / file, OUT / file)
+(OUT / ".nojekyll").touch()
+# Allow crawlers to read the noindex meta tag rather than blocking access via robots.txt.
+(OUT / "robots.txt").write_text("User-agent: *\nDisallow:\n", encoding="utf-8")
+
+def icon(name):
+    paths = {
+        "building": '<path d="M3 21h18M5 21V7l9-4v18M14 9l5 2v10M8 10v2m0 3v2m3-7v2m0 3v2"/>',
+        "leaf": '<path d="M20 4c-8 0-15 4-15 11a5 5 0 0 0 5 5c7 0 10-8 10-16ZM4 21l10-10"/>',
+        "paving": '<path d="M3 4h18v16H3zM3 9h18M3 15h18M9 4v5m6 0v6m-6 0v5"/>',
+        "phone": '<path d="m6 3 4 5-3 3c2 3 3 4 6 6l3-3 5 4-1 3C10 22 2 14 3 4Z"/>',
+        "star": '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9Z"/>',
+        "trophy": '<path d="M8 3h8v8a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 4v5m-5 1h10"/>',
+        "flag": '<path d="M5 22V3m0 1c4-4 8 4 15 0v11c-7 4-11-4-15 0"/>',
+        "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>',
+    }
+    return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + paths[name] + '</svg>'
+
+def img(name, alt="", hero=False, first=False):
+    a,b = (768,1600) if hero else (640,1000)
+    sizes = "100vw" if hero else "(max-width: 700px) 100vw, 34vw"
+    priority = 'fetchpriority="high"' if first else 'loading="lazy"'
+    return f'<img src="images/{name}-{a}.webp" srcset="images/{name}-{a}.webp {a}w, images/{name}-{b}.webp {b}w" sizes="{sizes}" alt="{escape(alt)}" {priority} decoding="async">'
+
+contact = """
+<dialog id="contact" aria-labelledby="contact-title">
+  <div class="dialog-head"><h2 id="contact-title">Tal med Kim om din opgave</h2><button type="button" class="close" aria-label="Luk kontaktformular">×</button></div>
+  <p>Ring på <a href="tel:+4528969860">28 96 98 60</a> eller skriv til <a href="mailto:info@g-e-a.dk">info@g-e-a.dk</a>.</p>
+  <p class="preview-note" id="preview-note">Testversion: formularen sender ikke oplysninger. Du kan prøve layoutet uden at indtaste rigtige personoplysninger.</p>
+  <form id="contact-form" aria-describedby="preview-note">
+    <div class="form-grid"><label>Navn *<input required name="name" autocomplete="name"></label><label>Virksomhed<input name="company" autocomplete="organization"></label><label>E-mail *<input type="email" required name="email" autocomplete="email"></label><label>Telefon<input type="tel" name="phone" autocomplete="tel"></label><label>Postnummer<input name="postcode" inputmode="numeric" autocomplete="postal-code"></label><label>Ydelse<select name="service"><option value="">Vælg ydelse</option><option>Fast serviceaftale</option><option>Ejendomsservice</option><option>Grøn pleje</option><option>Brolægning og anlæg</option><option>Andet</option></select></label></div>
+    <label>Beskriv din opgave *<textarea name="message" required rows="4"></textarea></label>
+    <p class="small">Se <a href="privatliv.html">privatliv og kontakt</a>.</p>
+    <button type="submit" class="btn">Afprøv formular</button>
+    <p role="status" id="form-status"></p>
+  </form>
+</dialog>"""
+def layout(title, description, body, page):
+    return f"""<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="description" content="{escape(description)}">
+<title>{escape(title)}</title><link rel="icon" href="images/favicon.png"><link rel="stylesheet" href="style.css"><script src="site.js" defer></script>
+</head><body class="{page}">
+<a class="skip" href="#main">Gå til indhold</a>
+<header class="header"><a class="brand" href="index.html" aria-label="GEA – forside"><img src="images/logo.png" alt="GEA Grøn Ejendomsservice og Anlægsgartner" width="124" height="92"></a>
+<nav aria-label="Hovedmenu"><a href="ydelser.html#serviceaftaler">Serviceaftaler</a><a href="ydelser.html#groen-pleje">Grøn pleje</a><a href="ydelser.html#anlaeg">Anlæg &amp; brolægning</a><a href="om-gea.html">Om GEA</a></nav>
+<a class="btn call" href="tel:+4528969860">{icon("phone")} Ring til Kim</a></header>
+{body}
+<footer class="footer"><div><strong>Skal vi se på jeres ejendom?</strong><a class="footer-phone" href="tel:+4528969860">28 96 98 60</a></div><div class="footer-contact"><button class="btn" data-contact>Få et tilbud <span aria-hidden="true">↗</span></button><a href="mailto:info@g-e-a.dk">info@g-e-a.dk</a></div><div class="address">GEA · Porschevej 14, 7100 Vejle<br><a href="privatliv.html">Privatliv &amp; kontakt</a> <span class="preview-label">· Testversion</span></div></footer>
+{contact}</body></html>"""
+
+services = [
+    ("property","building","Ejendomsservice","Faste serviceaftaler til erhverv og private.","serviceaftaler"),
+    ("green","leaf","Grøn pleje","Pleje og vedligeholdelse af grønne områder.","groen-pleje"),
+    ("paving","paving","Anlæg & brolægning","Gråt anlæg, belægninger og anlægsarbejde.","anlaeg"),
+]
+cards = "".join(f'<a class="service-card" href="ydelser.html#{anchor}">{img(photo)}<div class="card-copy">{icon(symbol)}<div><h3>{escape(name)}</h3><p>{escape(desc)}</p></div><span class="card-arrow" aria-hidden="true">↗</span></div></a>' for photo,symbol,name,desc,anchor in services)
+slides = "".join(f'<div class="slide">{img("hero-"+str(i), hero=True, first=i==1)}</div>' for i in range(1,5))
+trust = f"""<aside class="trust" aria-label="Derfor GEA">
+<div>{icon("trophy")}<span><strong>Børsen Gazelle</strong><small>2017</small></span></div>
+<div>{icon("flag")}<span><strong>Vejen Golfklub</strong><small>Stolt sponsor</small></span></div>
+<a href="https://dk.trustpilot.com/review/www.g-e-a.dk">{icon("star")}<span><strong>Trustpilot 4,7 / 5</strong><small>Se anmeldelser</small></span></a>
+<div>{icon("clock")}<span><strong>Erfaring siden 2008</strong><small>Grønne og grå løsninger</small></span></div>
+</aside>"""
+home = f"""<main id="main" class="home-main">
+<section class="hero" aria-label="GEA i billeder">
+<div class="slides" id="slides" aria-hidden="true">{slides}</div>
+<div class="hero-shade"></div><div class="hero-copy"><p class="eyebrow">GEA · Grøn ejendomsservice &amp; anlægsgartner</p>
+<h1>Fast ejendomsservice til erhverv og private <span>i hele Region Syddanmark</span></h1>
+<p class="intro">Faste aftaler, grøn pleje, brolægning og anlægsarbejde. Én samarbejdspartner til dine udearealer.</p>
+<button class="btn hero-btn" data-contact>Tal med Kim om en aftale <span aria-hidden="true">↗</span></button></div>
+<div class="slider-controls" aria-label="Billedslider"><button type="button" data-prev aria-label="Forrige billede">‹</button><div class="dots">{''.join(f'<button type="button" data-slide="{i}" aria-label="Vis billede {i+1}" aria-pressed="{"true" if i==0 else "false"}"></button>' for i in range(4))}</div><button type="button" data-next aria-label="Næste billede">›</button><button type="button" data-pause aria-label="Sæt billedskift på pause" aria-pressed="false">Ⅱ</button></div>
+</section>
+<section class="service-section" aria-labelledby="services-title"><div class="section-head"><h2 id="services-title">Tre stærke kompetencer</h2><a href="ydelser.html">Se alle ydelser <span aria-hidden="true">↗</span></a></div><div class="service-grid">{cards}</div></section>
+{trust}</main>"""
+service_content = f"""<main id="main" class="inner"><p class="eyebrow">GEA · Region Syddanmark</p><h1>Ejendomsservice, grøn pleje og anlæg</h1><p class="lede">Til erhverv og private i hele Region Syddanmark. Få en fast aftale eller kontakt os om en konkret opgave.</p>
+<section class="detail" id="serviceaftaler">{img("property")}<div><h2>Ejendomsservice og faste serviceaftaler</h2><p>Et fast samarbejde om pleje og vedligeholdelse af ejendommens udearealer. Kontakt Kim om en løsning tilpasset ejendommens behov.</p><button class="btn" data-contact data-service="Fast serviceaftale">Tal med Kim om en aftale</button></div></section>
+<section class="detail" id="groen-pleje">{img("green")}<div><h2>Grøn pleje og vedligeholdelse</h2><p>Pleje af grønne områder, haver og udendørsarealer. Vi hjælper med at holde arealerne præsentable og anvendelige.</p><button class="btn" data-contact data-service="Grøn pleje">Få et tilbud på grøn pleje</button></div></section>
+<section class="detail" id="anlaeg">{img("paving","Buet flisebelægning ved en have")}<div><h2>Anlæg og brolægning</h2><p>Gråt anlæg og belægninger til udearealer. Kontakt GEA om anlægsarbejde, brolægning og dit næste projekt.</p><button class="btn" data-contact data-service="Brolægning og anlæg">Få et tilbud på anlæg</button></div></section>
+<section class="region"><h2>Hele Region Syddanmark</h2><p>Med base i Vejle ønsker GEA at servicere kunder i Trekantområdet, på Fyn, i Sydvestjylland og Sønderjylland. Kontakt os om din opgave og en aftale, der passer til din ejendom.</p></section></main>"""
+about = f"""<main id="main" class="inner"><p class="eyebrow">Om GEA</p><h1>Din samarbejdspartner til grønne og grå udearealer</h1><p class="lede">GEA Grøn Ejendomsservice &amp; Anlægsgartner har base på Porschevej 14 i Vejle og henvender sig til erhverv og private i hele Region Syddanmark.</p>{trust}<section class="detail">{img("paving","Flisebelægning i en have")}<div><h2>Erfaring og engagement</h2><p>GEA blev kåret som Børsen Gazelle i 2017 og er sponsor i Vejen Golfklub. Se også kundernes anmeldelser på Trustpilot.</p><p><a href="https://dk.trustpilot.com/review/www.g-e-a.dk">Læs anmeldelser på Trustpilot</a></p><button class="btn" data-contact>Tal med Kim</button></div></section><section class="region"><h2>Kontakt</h2><p>GEA · Porschevej 14, 7100 Vejle<br><a href="tel:+4528969860">28 96 98 60</a> · <a href="mailto:info@g-e-a.dk">info@g-e-a.dk</a></p></section></main>"""
+privacy = """<main id="main" class="inner"><p class="eyebrow">Testversion</p><h1>Privatliv og kontakt</h1><p>Dette er en offentlig design- og funktionstest på GitHub Pages. Kontaktformularen sender ikke oplysninger og er ikke tilsluttet en mailtjeneste. Indtast ikke rigtige personoplysninger i testformularen.</p><p>Ved direkte kontakt via telefon eller e-mail skal GEA håndtere henvendelsen. GitHub leverer testhosting. Der anvendes ingen analyseværktøjer eller tredjepartsindlejringer i denne version.</p><p>Den endelige privatlivspolitik skal færdiggøres, når kontaktformularens produktionsløsning og hosting er besluttet.</p><p>GEA · Porschevej 14, 7100 Vejle · <a href="mailto:info@g-e-a.dk">info@g-e-a.dk</a></p></main>"""
+pages = [
+    ("index.html","GEA | Ejendomsservice, anlæg og brolægning i Region Syddanmark","Fast ejendomsservice til erhverv og private i hele Region Syddanmark. Grøn pleje, brolægning og anlæg. Tal med Kim.",home,"home"),
+    ("ydelser.html","Ydelser | GEA – Ejendomsservice og anlæg","Faste serviceaftaler, grøn pleje, brolægning og anlægsarbejde i Region Syddanmark.",service_content,"subpage"),
+    ("om-gea.html","Om GEA | Grøn ejendomsservice og anlægsgartner","GEA i Vejle: ejendomsservice og anlæg til erhverv og private i Region Syddanmark.",about,"subpage"),
+    ("privatliv.html","Privatliv og kontakt | GEA","Information om GEA's testhjemmeside og kontakt.",privacy,"subpage"),
+]
+for filename,title,desc,body,cls in pages:
+    (OUT / filename).write_text(layout(title,desc,body,cls),encoding="utf-8")
+print("Built", len(pages), "pages and",len(list((OUT/"images").iterdir())),"image derivatives.")

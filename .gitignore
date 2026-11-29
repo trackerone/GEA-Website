@@ -1,0 +1,4 @@
+dist/
+.preview/
+screenshots/
+__pycache__/
