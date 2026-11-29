@@ -1,20 +1,20 @@
-# GEA Website — MASTER v1.5
+# GEA Website — MASTER v1.6
 Status: arbejdsgrundlag, afventer endelig godkendelse af Kim
 Dato: 2026-11-29
 
 ## 1. Formål
-Redesign g-e-a.dk til en moderne, troværdig og hurtig virksomhedshjemmeside på 2027-niveau. Primært mål: kvalificerede henvendelser fra erhvervskunder og faste serviceaftaler. Erhverv og private er begge målgrupper; faste serviceaftaler er det primære salgsbudskab. GEA positioneres som regional servicevirksomhed, der ønsker at servicere hele Region Syddanmark, med base i Vejle. Vejle er virksomhedens adresse, ikke en afgrænsning af markedet.
+Redesign g-e-a.dk til en moderne, troværdig og hurtig virksomhedshjemmeside på 2027-niveau. Primært mål: kvalificerede henvendelser fra erhvervskunder og faste serviceaftaler. Erhverv og private er begge målgrupper; faste serviceaftaler er det primære salgsbudskab. GEA positioneres som regional servicevirksomhed, der ønsker at servicere hele Region Syddanmark, med adresser i Vejle og Middelfart; de afgrænser ikke markedet.
 
 ## 2. Bekræftet projektgrundlag
 - Repository: trackerone/GEA-Website, offentligt.
 - Testhosting: GitHub Pages. Ingen Cloudflare eller HP-server; NextGN holdes adskilt.
-- Bekræftet adresse: Porschevej 14, 7100 Vejle. Brug ikke ældre adresser uden ny bekræftelse.
+- Adresser: Porschevej 14, 7100 Vejle (bekræftet) og Hovedvejen 7, 5500 Middelfart (tilføjet efter Kims tilbagemelding). Vis begge i footer og kontaktoplysninger; afklar den formelle lokationstype før produktions-SEO.
 - GEA ejer ifølge projektejeren billederne fra den eksisterende side og har godkendt genbrug. Billedimporten fandt 124 referencer, 73 unikke billedfiler, 0 fejl. Se docs/image-import.json. Tredjepartslogoer og eventuelle personoplysninger vurderes særskilt.
 - Kim har valgt et tidligere visuelt designforslag. Brugeren har vist den sandsynlige valgte reference i samtalen; den er endnu ikke gemt i repoet. Gæt ikke på uafklarede detaljer.
 
 ## 3. Indhold og informationsarkitektur
 Tre primære, sidestillede forretningsområder i hele Region Syddanmark: ejendomsservice (herunder faste serviceaftaler), grøn pleje og gråt anlæg (brolægning og anlægsarbejde). Gravearbejde indgår i gråt anlæg, hvor det er en dokumenteret ydelse. Brolægning og anlægsarbejde må ikke behandles som sekundære ydelser i navigation, visuel prioritering, indhold eller SEO. Den godkendte H1 og det centrale budskab om faste serviceaftaler bevares.
-Arbejdshypotese: højst tre primære sider plus privatlivspolitik. Ingen separat kontaktside eller galleri, medmindre funktionelle eller dokumenterede SEO-behov nødvendiggør det.
+Arbejdshypotese: højst tre primære sider plus privatlivspolitik. Ingen separat kontaktside eller galleriside. Forsidens tre kompetencebilleder åbner hvert sit galleri i en tilgængelig billeddialog; samlet galleri kan også åbnes direkte fra samme sektion. Bevar selvstændige ydelseslinks under billederne. Pile, swipe, tastaturnavigation, billedtæller og lukning tilbage til samme sted.
 | Side | Indhold |
 | --- | --- |
 | Forside | Værditilbud, erhvervsservice, faste aftaler, geografisk dækning, kort ydelsesoverblik, udvalgte billeder og verificeret social proof, direkte kontakt |
