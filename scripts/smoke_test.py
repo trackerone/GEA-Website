@@ -22,7 +22,8 @@ screens.mkdir(exist_ok=True)
 with sync_playwright() as p:
     browser=p.chromium.launch()
     for name,w,h in [("desktop",1440,900),("laptop",1366,768),("tablet",768,1024),("mobile",390,844),("mobile-small",360,720),("desktop-mode-portrait",980,1880)]:
-        page=browser.new_page(viewport={"width":w,"height":h},reduced_motion="reduce")
+        touch = name in ("mobile","mobile-small","tablet")
+        page=browser.new_page(viewport={"width":w,"height":h},reduced_motion="reduce",is_mobile=touch,has_touch=touch,device_scale_factor=2 if touch else 1)
         errors=[]
         page.on("pageerror",lambda exc: errors.append(str(exc)))
         for path in ["index.html","ydelser.html","om-gea.html","privatliv.html"]:
@@ -56,9 +57,10 @@ with sync_playwright() as p:
         for group in ("property","green","paving","all"):
             trigger=page.locator(f'[data-gallery="{group}"]')
             if group == "all":
-                trigger.click()
+                trigger.tap() if touch else trigger.click()
             else:
-                trigger.locator(".card-title").click()
+                target = trigger.locator(".card-title")
+                target.tap() if touch else target.click()
             assert page.locator("#gallery").is_visible()
             assert page.url == base+"index.html"
             image=page.locator(".gallery-stage img")
@@ -74,7 +76,8 @@ with sync_playwright() as p:
             assert not page.locator("#gallery").is_visible()
             assert trigger.evaluate("(el)=>el===document.activeElement")
             if group != "all":
-                trigger.locator(".gallery-cover img").click()
+                target = trigger.locator(".gallery-cover img")
+                target.tap() if touch else target.click()
                 assert page.locator("#gallery").is_visible()
                 assert page.url == base+"index.html"
                 page.locator("#gallery .close").click()
