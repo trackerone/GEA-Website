@@ -1,9 +1,9 @@
-# GEA Website — MASTER v1.3
+# GEA Website — MASTER v1.4
 Status: arbejdsgrundlag, afventer endelig godkendelse af Kim
 Dato: 2026-11-29
 
 ## 1. Formål
-Redesign g-e-a.dk til en moderne, troværdig og hurtig virksomhedshjemmeside på 2027-niveau. Primært mål: kvalificerede henvendelser fra erhvervskunder og faste serviceaftaler. Private kunder må fortsat kunne finde relevante ydelser. Geografisk fokus: hele Region Syddanmark, med base i Vejle.
+Redesign g-e-a.dk til en moderne, troværdig og hurtig virksomhedshjemmeside på 2027-niveau. Primært mål: kvalificerede henvendelser fra erhvervskunder og faste serviceaftaler. Erhverv og private er begge målgrupper; faste serviceaftaler er det primære salgsbudskab. GEA positioneres som regional servicevirksomhed, der ønsker at servicere hele Region Syddanmark, med base i Vejle. Vejle er virksomhedens adresse, ikke en afgrænsning af markedet.
 
 ## 2. Bekræftet projektgrundlag
 - Repository: trackerone/GEA-Website, offentligt.
@@ -38,7 +38,7 @@ Need-to-have: fungerende kontaktformular i produktion, klikbar telefon/e-mail, t
 GitHub Pages er statisk: testformular må ikke foregive afsendelse. Produktionsløsning til mail og spam afklares særskilt. Ingen nøgler eller persondata i repoet.
 
 ## 6. SEO og migration
-- Prioritér ejendomsservice, erhvervsservice, faste serviceaftaler, grønne områder, anlægsgartner og brolægning med naturlig lokal relevans for Vejle/Region Syddanmark.
+- Prioritér ejendomsservice, erhvervsservice, faste serviceaftaler, grønne områder, anlægsgartner og brolægning med regional relevans for hele Region Syddanmark. Beskriv naturligt dækning af Trekantområdet, Fyn, Sydvestjylland og Sønderjylland. Bynavne kan bruges som eksempler, ikke som påståede afdelinger eller dokumenterede kundecases. Ingen næsten identiske by- eller SEO-landingssider. Brug den bekræftede adresse i virksomhedsdata og Region Syddanmark som serviceområde (areaServed); ingen falske adresser eller løfter om lokal tilstedeværelse.
 - Unikke sidetitler og beskrivelser, semantiske overskrifter, interne links, billed-alt-tekster, optimerede billeder, sitemap, canonical og relevante strukturerede data.
 - Ingen opdigtede lokationer, anmeldelser, referencer eller tjenester. Brug ikke anmeldelsesmarkup til at love stjerner i søgeresultater.
 - Bevar eller kortlæg de gamle URL'er med relevante 301-viderestillinger ved produktionslancering: /index.php/ejendomsservice/, /index.php/brolaegning/, /index.php/pleje-og-vedligehold/, /index.php/om-os/, /index.php/galleri/, /index.php/kontakt/. 301 afhænger af endelig hosting.
@@ -53,7 +53,7 @@ GitHub Pages er statisk: testformular må ikke foregive afsendelse. Produktionsl
 
 ## 8. Udeståender
 - Bekræft kontaktdata, CVR, historie, eventuelle garantier og navngivne kundereferencer mod Kim. Sponsoratet er allerede bekræftet. Trustpilot-tal hentes fra den offentlige profil; ingen yderligere bekræftelse fra Kim kræves. Trustpilot viser en ældre Odense-adresse, som ikke skal genbruges på hjemmesiden; anbefal at GEA opdaterer profilen til den bekræftede Vejle-adresse.
-- Afklar vinterservice, konkrete serviceaftaler og dækningsdetaljer.
+- Afklar vinterservice og konkrete serviceaftaler. Regionalt dækningsmål er bekræftet; eventuelle praktiske begrænsninger på specifikke opgaver afklares med Kim.
 - Visuel vurdering og kategorisering af de importerede billeder; tredjepartslogoer er ikke automatisk GEA-ejede.
 - GitHub Pages skal aktiveres og testadressen verificeres.
 - Kontaktformularens produktionsintegration og endelig hosting er ikke besluttet.
