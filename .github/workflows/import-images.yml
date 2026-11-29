@@ -1,0 +1,34 @@
+name: Import existing GEA images
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-images.yml'
+      - 'scripts/import_images.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gea-image-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import images
+        run: python3 scripts/import_images.py
+      - name: Commit imported images and manifest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/images/originals docs/image-import.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Import original GEA website images"
+            git push origin HEAD:main
+          fi
