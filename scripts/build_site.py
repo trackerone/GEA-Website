@@ -13,6 +13,7 @@ OUT.mkdir()
 (OUT / "images").mkdir()
 originals = ROOT / "assets/images/originals"
 # Provisional selection based on source-page provenance; refine after visual review.
+widths = {}
 photos = {
     "hero-1": "2025/03/Forside-scaled.jpg",
     "hero-2": "2025/03/Ejendomsservice-scaled.jpg",
@@ -29,6 +30,7 @@ for name, source in photos.items():
             copy = image.copy()
             copy.thumbnail((width, width), Image.Resampling.LANCZOS)
             copy.save(OUT / "images" / f"{name}-{width}.webp", "WEBP", quality=82, method=6)
+            widths[(name,width)] = copy.width
 for name, source, size in [
     ("logo.png", "2025/02/GEA-Logo-fuld-transparant.png", 400),
     ("favicon.png", "2025/02/GEA-Fav.png", 64),
@@ -59,15 +61,18 @@ def icon(name):
 def img(name, alt="", hero=False, first=False):
     a,b = (768,1600) if hero else (640,1000)
     sizes = "100vw" if hero else "(max-width: 700px) 100vw, 34vw"
-    priority = 'fetchpriority="high"' if first else 'loading="lazy"'
-    return f'<img src="images/{name}-{a}.webp" srcset="images/{name}-{a}.webp {a}w, images/{name}-{b}.webp {b}w" sizes="{sizes}" alt="{escape(alt)}" {priority} decoding="async">'
+    priority = 'fetchpriority="high"' if first else ('loading="eager" fetchpriority="low"' if hero else 'loading="lazy"')
+    candidates = f"images/{name}-{a}.webp {widths[(name,a)]}w"
+    if widths[(name,b)] > widths[(name,a)]:
+        candidates += f", images/{name}-{b}.webp {widths[(name,b)]}w"
+    return f'<img src="images/{name}-{a}.webp" srcset="{candidates}" sizes="{sizes}" alt="{escape(alt)}" {priority} decoding="async">'
 
 contact = """
 <dialog id="contact" aria-labelledby="contact-title">
   <div class="dialog-head"><h2 id="contact-title">Tal med Kim om din opgave</h2><button type="button" class="close" aria-label="Luk kontaktformular">×</button></div>
   <p>Ring på <a href="tel:+4528969860">28 96 98 60</a> eller skriv til <a href="mailto:info@g-e-a.dk">info@g-e-a.dk</a>.</p>
   <p class="preview-note" id="preview-note">Testversion: formularen sender ikke oplysninger. Du kan prøve layoutet uden at indtaste rigtige personoplysninger.</p>
-  <form id="contact-form" aria-describedby="preview-note">
+  <form id="contact-form" method="dialog" aria-describedby="preview-note">
     <div class="form-grid"><label>Navn *<input required name="name" autocomplete="name"></label><label>Virksomhed<input name="company" autocomplete="organization"></label><label>E-mail *<input type="email" required name="email" autocomplete="email"></label><label>Telefon<input type="tel" name="phone" autocomplete="tel"></label><label>Postnummer<input name="postcode" inputmode="numeric" autocomplete="postal-code"></label><label>Ydelse<select name="service"><option value="">Vælg ydelse</option><option>Fast serviceaftale</option><option>Ejendomsservice</option><option>Grøn pleje</option><option>Brolægning og anlæg</option><option>Andet</option></select></label></div>
     <label>Beskriv din opgave *<textarea name="message" required rows="4"></textarea></label>
     <p class="small">Se <a href="privatliv.html">privatliv og kontakt</a>.</p>
