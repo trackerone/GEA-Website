@@ -21,7 +21,7 @@ screens=root/"screenshots"
 screens.mkdir(exist_ok=True)
 with sync_playwright() as p:
     browser=p.chromium.launch()
-    for name,w,h in [("desktop",1440,900),("laptop",1366,768),("tablet",768,1024),("mobile",390,844)]:
+    for name,w,h in [("desktop",1440,900),("laptop",1366,768),("tablet",768,1024),("mobile",390,844),("mobile-small",360,720),("desktop-mode-portrait",980,1880)]:
         page=browser.new_page(viewport={"width":w,"height":h},reduced_motion="reduce")
         errors=[]
         page.on("pageerror",lambda exc: errors.append(str(exc)))
@@ -35,6 +35,10 @@ with sync_playwright() as p:
                 assert image.evaluate("(i) => i.complete && i.naturalWidth > 0"), (name,path,"image failed")
         page.goto(base+"index.html")
         page.wait_for_timeout(200)
+        spacing = page.evaluate("""() => { const a=document.querySelector(".service-section"), b=a.querySelector(".section-head"), c=a.querySelector(".service-grid"); return { top:b.getBoundingClientRect().top-a.getBoundingClientRect().top, bottom:a.getBoundingClientRect().bottom-c.getBoundingClientRect().bottom }; }""")
+        assert max(spacing.values()) <= 36, (name, "excess service whitespace", spacing)
+        if name in ("desktop","laptop"):
+            assert page.evaluate("document.documentElement.scrollHeight <= innerHeight + 4"), (name,"homepage exceeds viewport")
         page.screenshot(path=str(screens/f"{name}.png"),full_page=True)
         page.locator("[data-next]").click()
         assert page.locator('[data-slide="1"]').get_attribute("aria-pressed")=="true"
