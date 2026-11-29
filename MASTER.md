@@ -1,0 +1,55 @@
+# GEA Website — MASTER v1.0
+Status: arbejdsgrundlag, afventer endelig godkendelse af Kim
+Dato: 2026-11-29
+
+## 1. Formål
+Redesign g-e-a.dk til en moderne, troværdig og hurtig virksomhedshjemmeside på 2027-niveau. Primært mål: kvalificerede henvendelser fra erhvervskunder og faste serviceaftaler. Private kunder må fortsat kunne finde relevante ydelser. Geografisk fokus: hele Region Syddanmark, med base i Vejle.
+
+## 2. Bekræftet projektgrundlag
+- Repository: trackerone/GEA-Website, offentligt.
+- Testhosting: GitHub Pages. Ingen Cloudflare eller HP-server; NextGN holdes adskilt.
+- Bekræftet adresse: Porschevej 14, 7100 Vejle. Brug ikke ældre adresser uden ny bekræftelse.
+- GEA ejer ifølge projektejeren billederne fra den eksisterende side og har godkendt genbrug. Billedimporten fandt 124 referencer, 73 unikke billedfiler, 0 fejl. Se docs/image-import.json. Tredjepartslogoer og eventuelle personoplysninger vurderes særskilt.
+- Kim har valgt et tidligere visuelt designforslag. Den valgte reference skal være tilgængelig for visuel implementering; gæt ikke på dens detaljer.
+
+## 3. Indhold og informationsarkitektur
+Arbejdshypotese: højst tre primære sider plus privatlivspolitik. Ingen separat kontaktside eller galleri, medmindre funktionelle eller dokumenterede SEO-behov nødvendiggør det.
+| Side | Indhold |
+| --- | --- |
+| Forside | Værditilbud, erhvervsservice, faste aftaler, geografisk dækning, kort ydelsesoverblik, udvalgte billeder og verificeret social proof, direkte kontakt |
+| Ydelser | Faste serviceaftaler, ejendomsservice, anlægsgartner og brolægning, pleje og vedligehold. Vinterservice kun efter bekræftelse. Integrer billeder og relevante cases. |
+| Om GEA | Historie, kompetencer, maskinpark, referencer, virksomhedsoplysninger og verificerede anmeldelser/garantioplysninger |
+| Privatlivspolitik | Nødvendige oplysninger om behandling af henvendelser, hosting og eventuelle eksterne tjenester |
+
+Kontakt skal være tilgængelig direkte på alle primære sider. Korteste mulige vej til telefon, e-mail og formular. Undgå klikhelvede. Ingen brugerlogin, kundeportal, database eller unødvendige funktioner.
+
+## 4. Design
+- Følg Kims valgte reference; professionelt grønt visuelt udtryk, GEA's originale logo og autentiske projektbilleder. Undgå overdrevne hvide flader og generiske stockfotos.
+- Fuld bredde, sammenhængende layout.
+- Forsidens kerneindhold og primære handling skal kunne ses uden scrolling på almindelige desktopskærme. Ingen tvungen viewport-låsning eller beskæring af nødvendigt indhold. Mobil må scrolle naturligt.
+- God læsbarhed, tydelig navigation, responsivitet og tilgængelighed.
+
+## 5. Kontakt og konvertering
+Need-to-have: fungerende kontaktformular i produktion, klikbar telefon/e-mail, tydelig kontaktknap, spambeskyttelse, validering, fejl- og succesbeskeder. Felter: navn, e-mail, telefon, virksomhed, besked; foreslåede supplerende felter: postnummer og ydelse. Minimer persondata.
+GitHub Pages er statisk: testformular må ikke foregive afsendelse. Produktionsløsning til mail og spam afklares særskilt. Ingen nøgler eller persondata i repoet.
+
+## 6. SEO og migration
+- Prioritér ejendomsservice, erhvervsservice, faste serviceaftaler, grønne områder, anlægsgartner og brolægning med naturlig lokal relevans for Vejle/Region Syddanmark.
+- Unikke sidetitler og beskrivelser, semantiske overskrifter, interne links, billed-alt-tekster, optimerede billeder, sitemap, canonical og relevante strukturerede data.
+- Ingen opdigtede lokationer, anmeldelser, referencer eller tjenester. Brug ikke anmeldelsesmarkup til at love stjerner i søgeresultater.
+- Bevar eller kortlæg de gamle URL'er med relevante 301-viderestillinger ved produktionslancering: /index.php/ejendomsservice/, /index.php/brolaegning/, /index.php/pleje-og-vedligehold/, /index.php/om-os/, /index.php/galleri/, /index.php/kontakt/. 301 afhænger af endelig hosting.
+- Testversion må ikke konkurrere med den nuværende hjemmeside i søgemaskiner; noindex i test, fjernes kontrolleret ved lancering. Offentlig test er ikke adgangsbeskyttet.
+
+## 7. Godkendelse og release
+1. Visuelt grundlayout efter godkendt designreference.
+2. Indhold og billeder, få sider og kontaktflow.
+3. Funktionel, responsiv og visuel test på GitHub Pages.
+4. Kim godkender indhold og design.
+5. Produktionshosting, formular, privatlivspolitik, omdirigeringer, SEO og DNS afklares og testes. Eksisterende side må ikke ændres uden udtrykkelig godkendelse.
+
+## 8. Udeståender
+- Bekræft kontaktdata, CVR, historie, eventuelle garantier, anmeldelser og navngivne kundereferencer mod Kim.
+- Afklar vinterservice, konkrete serviceaftaler og dækningsdetaljer.
+- Visuel vurdering og kategorisering af de importerede billeder; tredjepartslogoer er ikke automatisk GEA-ejede.
+- GitHub Pages skal aktiveres og testadressen verificeres.
+- Kontaktformularens produktionsintegration og endelig hosting er ikke besluttet.
