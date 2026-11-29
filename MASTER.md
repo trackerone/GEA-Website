@@ -1,4 +1,4 @@
-# GEA Website — MASTER v1.0
+# GEA Website — MASTER v1.1
 Status: arbejdsgrundlag, afventer endelig godkendelse af Kim
 Dato: 2026-11-29
 
@@ -24,6 +24,8 @@ Arbejdshypotese: højst tre primære sider plus privatlivspolitik. Ingen separat
 Kontakt skal være tilgængelig direkte på alle primære sider. Korteste mulige vej til telefon, e-mail og formular. Undgå klikhelvede. Ingen brugerlogin, kundeportal, database eller unødvendige funktioner.
 
 ## 4. Design
+- Fast H1 på forsiden, godkendt formulering: **Fast ejendomsservice til erhverv og private i hele Region Syddanmark**. Geografidelen kan fremhæves i limegrøn på en separat visuel linje, men er del af samme H1.
+- Hero: GEA's egne billeder i en vandret slider med fast overskrift og kontaktknap. Brugerens forslag om flere billeder uden sideskift er accepteret som designretning. Tilgængelige manuelle kontroller, pause, swipe og respekt for reduceret bevægelse; automatisk skift er en foreløbig implementeringsbeslutning.
 - Følg Kims valgte reference; professionelt grønt visuelt udtryk, GEA's originale logo og autentiske projektbilleder. Undgå overdrevne hvide flader og generiske stockfotos.
 - Fuld bredde, sammenhængende layout.
 - Forsidens kerneindhold og primære handling skal kunne ses uden scrolling på almindelige desktopskærme. Ingen tvungen viewport-låsning eller beskæring af nødvendigt indhold. Mobil må scrolle naturligt.
