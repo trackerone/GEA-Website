@@ -1,0 +1,1359 @@
+{
+  "pages_checked": [
+    "https://g-e-a.dk",
+    "https://g-e-a.dk/",
+    "https://g-e-a.dk/index.php/brolaegning/",
+    "https://g-e-a.dk/index.php/ejendomsservice/",
+    "https://g-e-a.dk/index.php/galleri/",
+    "https://g-e-a.dk/index.php/kontakt/",
+    "https://g-e-a.dk/index.php/om-os/",
+    "https://g-e-a.dk/index.php/pleje-og-vedligehold/"
+  ],
+  "pending_pages": [],
+  "discovered": 124,
+  "downloaded_unique": 73,
+  "files": [
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/132326818_3698149516872643_8669711987228577453_n-225x300.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/132326818_3698149516872643_8669711987228577453_n.jpg",
+      "file": "assets/images/originals/2025/02/132326818_3698149516872643_8669711987228577453_n.jpg",
+      "bytes": 95769,
+      "sha256": "fbb6884bc959f5564b6a381aef6a1ae75459a5e38e7b8b57d99708a1f41043e0",
+      "pages": [
+        "https://g-e-a.dk/index.php/om-os/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/132326818_3698149516872643_8669711987228577453_n.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/132326818_3698149516872643_8669711987228577453_n.jpg",
+      "file": "assets/images/originals/2025/02/132326818_3698149516872643_8669711987228577453_n.jpg",
+      "bytes": 95769,
+      "sha256": "fbb6884bc959f5564b6a381aef6a1ae75459a5e38e7b8b57d99708a1f41043e0",
+      "pages": [
+        "https://g-e-a.dk/index.php/om-os/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/25.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/25.jpg",
+      "file": "assets/images/originals/2025/02/25.jpg",
+      "bytes": 338712,
+      "sha256": "f731ffaa2d752a207abe8566ced2ae4635a5ad26347f30a672948beee2cd42e2",
+      "pages": [
+        "https://g-e-a.dk/index.php/galleri/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/305619640_5543937852293791_2746471457831336352_n.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/305619640_5543937852293791_2746471457831336352_n.jpg",
+      "file": "assets/images/originals/2025/02/305619640_5543937852293791_2746471457831336352_n.jpg",
+      "bytes": 670894,
+      "sha256": "a609a4b9f819e9671b972b8501c62d24dc8d2337866ba3da3737a851acb98aca",
+      "pages": [
+        "https://g-e-a.dk/index.php/galleri/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/326485686_919790489024689_5803659369685982592_n.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/326485686_919790489024689_5803659369685982592_n.jpg",
+      "file": "assets/images/originals/2025/02/326485686_919790489024689_5803659369685982592_n.jpg",
+      "bytes": 94701,
+      "sha256": "36c98f8dde2dc59d698df8580b0d62d4bf5ea81b95dae96c218628b97c4c8ddc",
+      "pages": [
+        "https://g-e-a.dk/index.php/galleri/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/421937580_784211610404564_8772938183902243682_n-1024x768.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/421937580_784211610404564_8772938183902243682_n.jpg",
+      "file": "assets/images/originals/2025/02/421937580_784211610404564_8772938183902243682_n.jpg",
+      "bytes": 518070,
+      "sha256": "65b4737ca3f78e3f42e8883c5b4712109b2540cd3e41672142f60393eea891e5",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/421937580_784211610404564_8772938183902243682_n-1536x1152.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/421937580_784211610404564_8772938183902243682_n.jpg",
+      "file": "assets/images/originals/2025/02/421937580_784211610404564_8772938183902243682_n.jpg",
+      "bytes": 518070,
+      "sha256": "65b4737ca3f78e3f42e8883c5b4712109b2540cd3e41672142f60393eea891e5",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/421937580_784211610404564_8772938183902243682_n-300x225.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/421937580_784211610404564_8772938183902243682_n.jpg",
+      "file": "assets/images/originals/2025/02/421937580_784211610404564_8772938183902243682_n.jpg",
+      "bytes": 518070,
+      "sha256": "65b4737ca3f78e3f42e8883c5b4712109b2540cd3e41672142f60393eea891e5",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/421937580_784211610404564_8772938183902243682_n-768x576.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/421937580_784211610404564_8772938183902243682_n.jpg",
+      "file": "assets/images/originals/2025/02/421937580_784211610404564_8772938183902243682_n.jpg",
+      "bytes": 518070,
+      "sha256": "65b4737ca3f78e3f42e8883c5b4712109b2540cd3e41672142f60393eea891e5",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/421937580_784211610404564_8772938183902243682_n.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/421937580_784211610404564_8772938183902243682_n.jpg",
+      "file": "assets/images/originals/2025/02/421937580_784211610404564_8772938183902243682_n.jpg",
+      "bytes": 518070,
+      "sha256": "65b4737ca3f78e3f42e8883c5b4712109b2540cd3e41672142f60393eea891e5",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/",
+        "https://g-e-a.dk/index.php/ejendomsservice/",
+        "https://g-e-a.dk/index.php/pleje-og-vedligehold/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/424605041_784211620404563_568923713858483404_n-1024x768.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/424605041_784211620404563_568923713858483404_n.jpg",
+      "file": "assets/images/originals/2025/02/424605041_784211620404563_568923713858483404_n.jpg",
+      "bytes": 453636,
+      "sha256": "4d8d7b501c7fb70e5efe58bc2fc15c0581ef5df389c78c602ced5d410ab81bcc",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/424605041_784211620404563_568923713858483404_n-1536x1152.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/424605041_784211620404563_568923713858483404_n.jpg",
+      "file": "assets/images/originals/2025/02/424605041_784211620404563_568923713858483404_n.jpg",
+      "bytes": 453636,
+      "sha256": "4d8d7b501c7fb70e5efe58bc2fc15c0581ef5df389c78c602ced5d410ab81bcc",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/424605041_784211620404563_568923713858483404_n-300x225.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/424605041_784211620404563_568923713858483404_n.jpg",
+      "file": "assets/images/originals/2025/02/424605041_784211620404563_568923713858483404_n.jpg",
+      "bytes": 453636,
+      "sha256": "4d8d7b501c7fb70e5efe58bc2fc15c0581ef5df389c78c602ced5d410ab81bcc",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/424605041_784211620404563_568923713858483404_n-768x576.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/424605041_784211620404563_568923713858483404_n.jpg",
+      "file": "assets/images/originals/2025/02/424605041_784211620404563_568923713858483404_n.jpg",
+      "bytes": 453636,
+      "sha256": "4d8d7b501c7fb70e5efe58bc2fc15c0581ef5df389c78c602ced5d410ab81bcc",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/424605041_784211620404563_568923713858483404_n.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/424605041_784211620404563_568923713858483404_n.jpg",
+      "file": "assets/images/originals/2025/02/424605041_784211620404563_568923713858483404_n.jpg",
+      "bytes": 453636,
+      "sha256": "4d8d7b501c7fb70e5efe58bc2fc15c0581ef5df389c78c602ced5d410ab81bcc",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/425455656_781750333984025_8479400035269676366_n.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/425455656_781750333984025_8479400035269676366_n.jpg",
+      "file": "assets/images/originals/2025/02/425455656_781750333984025_8479400035269676366_n.jpg",
+      "bytes": 90437,
+      "sha256": "8e1ba68a5297d063b6ab6f86fd293d68aef90a88ef750619f91d8d1422c45a08",
+      "pages": [
+        "https://g-e-a.dk/index.php/galleri/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/425500235_781750383984020_5895016660366392589_n.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/425500235_781750383984020_5895016660366392589_n.jpg",
+      "file": "assets/images/originals/2025/02/425500235_781750383984020_5895016660366392589_n.jpg",
+      "bytes": 570592,
+      "sha256": "cbf90101b1b7e4c49ab2aa62c19d6f67b1482dfb2c92bf33f221b40e67218d4f",
+      "pages": [
+        "https://g-e-a.dk/index.php/pleje-og-vedligehold/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/425524093_781750357317356_1564242651079619186_n.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/425524093_781750357317356_1564242651079619186_n.jpg",
+      "file": "assets/images/originals/2025/02/425524093_781750357317356_1564242651079619186_n.jpg",
+      "bytes": 131655,
+      "sha256": "ec5aafa948b2c2a661c6e177a211958382ab39a6a38f0b35f2a05703dffe382b",
+      "pages": [
+        "https://g-e-a.dk/index.php/galleri/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/438197928_830215589137499_492951376515262460_n.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/438197928_830215589137499_492951376515262460_n.jpg",
+      "file": "assets/images/originals/2025/02/438197928_830215589137499_492951376515262460_n.jpg",
+      "bytes": 601723,
+      "sha256": "f16c82defbcfa23753c9a4c54c9cb46be6b945d48e580278675eeea4ac19b296",
+      "pages": [
+        "https://g-e-a.dk/index.php/pleje-og-vedligehold/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/455624978_903954531763604_2110053729246038112_n-1152x1536.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/455624978_903954531763604_2110053729246038112_n.jpg",
+      "file": "assets/images/originals/2025/02/455624978_903954531763604_2110053729246038112_n.jpg",
+      "bytes": 666975,
+      "sha256": "254fdd45c2bd3c65af96eb2984a23d61620efebcd108babb3c9b77e6396439ea",
+      "pages": [
+        "https://g-e-a.dk/index.php/brolaegning/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/455624978_903954531763604_2110053729246038112_n-225x300.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/455624978_903954531763604_2110053729246038112_n.jpg",
+      "file": "assets/images/originals/2025/02/455624978_903954531763604_2110053729246038112_n.jpg",
+      "bytes": 666975,
+      "sha256": "254fdd45c2bd3c65af96eb2984a23d61620efebcd108babb3c9b77e6396439ea",
+      "pages": [
+        "https://g-e-a.dk/index.php/brolaegning/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/455624978_903954531763604_2110053729246038112_n-768x1024.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/455624978_903954531763604_2110053729246038112_n.jpg",
+      "file": "assets/images/originals/2025/02/455624978_903954531763604_2110053729246038112_n.jpg",
+      "bytes": 666975,
+      "sha256": "254fdd45c2bd3c65af96eb2984a23d61620efebcd108babb3c9b77e6396439ea",
+      "pages": [
+        "https://g-e-a.dk/index.php/brolaegning/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/455624978_903954531763604_2110053729246038112_n.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/455624978_903954531763604_2110053729246038112_n.jpg",
+      "file": "assets/images/originals/2025/02/455624978_903954531763604_2110053729246038112_n.jpg",
+      "bytes": 666975,
+      "sha256": "254fdd45c2bd3c65af96eb2984a23d61620efebcd108babb3c9b77e6396439ea",
+      "pages": [
+        "https://g-e-a.dk/index.php/brolaegning/",
+        "https://g-e-a.dk/index.php/galleri/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/456514554_908085848017139_4216909709311005428_n.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/456514554_908085848017139_4216909709311005428_n.jpg",
+      "file": "assets/images/originals/2025/02/456514554_908085848017139_4216909709311005428_n.jpg",
+      "bytes": 420252,
+      "sha256": "e7e06fa6586b2dcc51f6a4b1252a37a2ae376dcb915b3bc33e4a90ecf4cf7d31",
+      "pages": [
+        "https://g-e-a.dk/index.php/galleri/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/458252779_915653663927024_4010431561698684245_n-1024x771.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/458252779_915653663927024_4010431561698684245_n.jpg",
+      "file": "assets/images/originals/2025/02/458252779_915653663927024_4010431561698684245_n.jpg",
+      "bytes": 403111,
+      "sha256": "727909930711cbb4beb991ddbac0f53b963678df28d1719e627475a6e25e63b0",
+      "pages": [
+        "https://g-e-a.dk/index.php/ejendomsservice/",
+        "https://g-e-a.dk/index.php/pleje-og-vedligehold/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/458252779_915653663927024_4010431561698684245_n-300x226.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/458252779_915653663927024_4010431561698684245_n.jpg",
+      "file": "assets/images/originals/2025/02/458252779_915653663927024_4010431561698684245_n.jpg",
+      "bytes": 403111,
+      "sha256": "727909930711cbb4beb991ddbac0f53b963678df28d1719e627475a6e25e63b0",
+      "pages": [
+        "https://g-e-a.dk/index.php/ejendomsservice/",
+        "https://g-e-a.dk/index.php/pleje-og-vedligehold/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/458252779_915653663927024_4010431561698684245_n-768x578.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/458252779_915653663927024_4010431561698684245_n.jpg",
+      "file": "assets/images/originals/2025/02/458252779_915653663927024_4010431561698684245_n.jpg",
+      "bytes": 403111,
+      "sha256": "727909930711cbb4beb991ddbac0f53b963678df28d1719e627475a6e25e63b0",
+      "pages": [
+        "https://g-e-a.dk/index.php/ejendomsservice/",
+        "https://g-e-a.dk/index.php/pleje-og-vedligehold/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/458252779_915653663927024_4010431561698684245_n.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/458252779_915653663927024_4010431561698684245_n.jpg",
+      "file": "assets/images/originals/2025/02/458252779_915653663927024_4010431561698684245_n.jpg",
+      "bytes": 403111,
+      "sha256": "727909930711cbb4beb991ddbac0f53b963678df28d1719e627475a6e25e63b0",
+      "pages": [
+        "https://g-e-a.dk/index.php/ejendomsservice/",
+        "https://g-e-a.dk/index.php/pleje-og-vedligehold/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/458399114_915653630593694_8099302183255061218_n.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/458399114_915653630593694_8099302183255061218_n.jpg",
+      "file": "assets/images/originals/2025/02/458399114_915653630593694_8099302183255061218_n.jpg",
+      "bytes": 341691,
+      "sha256": "8fd08d717d3ef2434079992ec35d3748d1e8730c58b54bb5d1ef2ff34b03d6cf",
+      "pages": [
+        "https://g-e-a.dk/index.php/pleje-og-vedligehold/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/464436197_8696484397039105_4072594822993740045_n.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/464436197_8696484397039105_4072594822993740045_n.jpg",
+      "file": "assets/images/originals/2025/02/464436197_8696484397039105_4072594822993740045_n.jpg",
+      "bytes": 565613,
+      "sha256": "44949fa41d77faec0a048e8279e7c0ef86f93e913495581dca8c10b3a986c820",
+      "pages": [
+        "https://g-e-a.dk/index.php/galleri/",
+        "https://g-e-a.dk/index.php/pleje-og-vedligehold/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/465674914_8789064984447712_6182220398226295785_n.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/465674914_8789064984447712_6182220398226295785_n.jpg",
+      "file": "assets/images/originals/2025/02/465674914_8789064984447712_6182220398226295785_n.jpg",
+      "bytes": 84700,
+      "sha256": "bf7d69d28217db482bd9a8979f531e3ed9ae52855b9e148d39d00c3f77fae913",
+      "pages": [
+        "https://g-e-a.dk/index.php/galleri/",
+        "https://g-e-a.dk/index.php/pleje-og-vedligehold/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/465756536_8789064981114379_4769790129472956565_n.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/465756536_8789064981114379_4769790129472956565_n.jpg",
+      "file": "assets/images/originals/2025/02/465756536_8789064981114379_4769790129472956565_n.jpg",
+      "bytes": 129614,
+      "sha256": "e39a3ad51e4c89926676d736419fb902f57c4e8635cea75a320fd059d017672f",
+      "pages": [
+        "https://g-e-a.dk/index.php/pleje-og-vedligehold/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/467607983_970922088400181_8353838691447108330_n.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/467607983_970922088400181_8353838691447108330_n.jpg",
+      "file": "assets/images/originals/2025/02/467607983_970922088400181_8353838691447108330_n.jpg",
+      "bytes": 228458,
+      "sha256": "f26cd01a784282d7b3cbb468eab23517fc1f5543248256edcc951502b809c40c",
+      "pages": [
+        "https://g-e-a.dk/index.php/galleri/",
+        "https://g-e-a.dk/index.php/pleje-og-vedligehold/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/469081868_981840653974991_877935585743797265_n.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/469081868_981840653974991_877935585743797265_n.jpg",
+      "file": "assets/images/originals/2025/02/469081868_981840653974991_877935585743797265_n.jpg",
+      "bytes": 391764,
+      "sha256": "25c9f14a4c35c653f7353fd667dc8fb459aa3f32f9d24bd9a001d7d9939355be",
+      "pages": [
+        "https://g-e-a.dk/index.php/brolaegning/",
+        "https://g-e-a.dk/index.php/galleri/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/470234614_992749122884144_7592020490132738190_n.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/470234614_992749122884144_7592020490132738190_n.jpg",
+      "file": "assets/images/originals/2025/02/470234614_992749122884144_7592020490132738190_n.jpg",
+      "bytes": 344422,
+      "sha256": "08199ec4d1548a07e830efb497600d823f94f63c97fa291a6b54f1f4f036c7df",
+      "pages": [
+        "https://g-e-a.dk/index.php/ejendomsservice/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/470582947_992748466217543_8237698127287942837_n.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/470582947_992748466217543_8237698127287942837_n.jpg",
+      "file": "assets/images/originals/2025/02/470582947_992748466217543_8237698127287942837_n.jpg",
+      "bytes": 93695,
+      "sha256": "16c10b6e56397e2d9fc00c19c58b324f09bbcf925685756b18d8de0bc75c72cb",
+      "pages": [
+        "https://g-e-a.dk/index.php/ejendomsservice/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/470664507_992749136217476_6817607899987371471_n.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/470664507_992749136217476_6817607899987371471_n.jpg",
+      "file": "assets/images/originals/2025/02/470664507_992749136217476_6817607899987371471_n.jpg",
+      "bytes": 560384,
+      "sha256": "e8fea683a93fceef6a92acaad815b644f41b11add07b5bbc1398e348eee5e089",
+      "pages": [
+        "https://g-e-a.dk/index.php/ejendomsservice/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/470797448_992749162884140_7354576018325894145_n-1152x1536.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/470797448_992749162884140_7354576018325894145_n.jpg",
+      "file": "assets/images/originals/2025/02/470797448_992749162884140_7354576018325894145_n.jpg",
+      "bytes": 316507,
+      "sha256": "7db5c2b64ddf00a3c97c82fd98cec04a998a88c67012c6c32ed2f1618236d372",
+      "pages": [
+        "https://g-e-a.dk/index.php/ejendomsservice/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/470797448_992749162884140_7354576018325894145_n-225x300.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/470797448_992749162884140_7354576018325894145_n.jpg",
+      "file": "assets/images/originals/2025/02/470797448_992749162884140_7354576018325894145_n.jpg",
+      "bytes": 316507,
+      "sha256": "7db5c2b64ddf00a3c97c82fd98cec04a998a88c67012c6c32ed2f1618236d372",
+      "pages": [
+        "https://g-e-a.dk/index.php/ejendomsservice/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/470797448_992749162884140_7354576018325894145_n-768x1024.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/470797448_992749162884140_7354576018325894145_n.jpg",
+      "file": "assets/images/originals/2025/02/470797448_992749162884140_7354576018325894145_n.jpg",
+      "bytes": 316507,
+      "sha256": "7db5c2b64ddf00a3c97c82fd98cec04a998a88c67012c6c32ed2f1618236d372",
+      "pages": [
+        "https://g-e-a.dk/index.php/ejendomsservice/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/470797448_992749162884140_7354576018325894145_n.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/470797448_992749162884140_7354576018325894145_n.jpg",
+      "file": "assets/images/originals/2025/02/470797448_992749162884140_7354576018325894145_n.jpg",
+      "bytes": 316507,
+      "sha256": "7db5c2b64ddf00a3c97c82fd98cec04a998a88c67012c6c32ed2f1618236d372",
+      "pages": [
+        "https://g-e-a.dk/index.php/ejendomsservice/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/59700857_2316334645054144_9104053279821660160_n.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/59700857_2316334645054144_9104053279821660160_n.jpg",
+      "file": "assets/images/originals/2025/02/59700857_2316334645054144_9104053279821660160_n.jpg",
+      "bytes": 84512,
+      "sha256": "7c0ae3131c47965a7c5de132b4ff8dfcf2d0e1f9aeb65c6cc6b8fa5576108832",
+      "pages": [
+        "https://g-e-a.dk/index.php/galleri/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/Facebook_Logo_Primary-1024x1024.png",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/Facebook_Logo_Primary.png",
+      "file": "assets/images/originals/2025/02/Facebook_Logo_Primary.png",
+      "bytes": 54771,
+      "sha256": "2adfd474d91fd20c51084309ed000c1ae6cc7f5f70af14d375930f5a71301308",
+      "pages": [
+        "https://g-e-a.dk/index.php/om-os/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/Facebook_Logo_Primary-150x150.png",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/Facebook_Logo_Primary.png",
+      "file": "assets/images/originals/2025/02/Facebook_Logo_Primary.png",
+      "bytes": 54771,
+      "sha256": "2adfd474d91fd20c51084309ed000c1ae6cc7f5f70af14d375930f5a71301308",
+      "pages": [
+        "https://g-e-a.dk/index.php/om-os/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/Facebook_Logo_Primary-1536x1536.png",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/Facebook_Logo_Primary.png",
+      "file": "assets/images/originals/2025/02/Facebook_Logo_Primary.png",
+      "bytes": 54771,
+      "sha256": "2adfd474d91fd20c51084309ed000c1ae6cc7f5f70af14d375930f5a71301308",
+      "pages": [
+        "https://g-e-a.dk/index.php/om-os/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/Facebook_Logo_Primary-2048x2048.png",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/Facebook_Logo_Primary.png",
+      "file": "assets/images/originals/2025/02/Facebook_Logo_Primary.png",
+      "bytes": 54771,
+      "sha256": "2adfd474d91fd20c51084309ed000c1ae6cc7f5f70af14d375930f5a71301308",
+      "pages": [
+        "https://g-e-a.dk/index.php/om-os/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/Facebook_Logo_Primary-300x300.png",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/Facebook_Logo_Primary.png",
+      "file": "assets/images/originals/2025/02/Facebook_Logo_Primary.png",
+      "bytes": 54771,
+      "sha256": "2adfd474d91fd20c51084309ed000c1ae6cc7f5f70af14d375930f5a71301308",
+      "pages": [
+        "https://g-e-a.dk/index.php/om-os/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/Facebook_Logo_Primary-768x768.png",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/Facebook_Logo_Primary.png",
+      "file": "assets/images/originals/2025/02/Facebook_Logo_Primary.png",
+      "bytes": 54771,
+      "sha256": "2adfd474d91fd20c51084309ed000c1ae6cc7f5f70af14d375930f5a71301308",
+      "pages": [
+        "https://g-e-a.dk/index.php/om-os/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/GEA-Fav-150x150.png",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/GEA-Fav.png",
+      "file": "assets/images/originals/2025/02/GEA-Fav.png",
+      "bytes": 52852,
+      "sha256": "1f3d422bc4dab7330558cfc54211760fef449151bf07000544779b576f49cbd5",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/",
+        "https://g-e-a.dk/index.php/brolaegning/",
+        "https://g-e-a.dk/index.php/ejendomsservice/",
+        "https://g-e-a.dk/index.php/galleri/",
+        "https://g-e-a.dk/index.php/kontakt/",
+        "https://g-e-a.dk/index.php/om-os/",
+        "https://g-e-a.dk/index.php/pleje-og-vedligehold/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/GEA-Fav-300x300.png",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/GEA-Fav.png",
+      "file": "assets/images/originals/2025/02/GEA-Fav.png",
+      "bytes": 52852,
+      "sha256": "1f3d422bc4dab7330558cfc54211760fef449151bf07000544779b576f49cbd5",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/",
+        "https://g-e-a.dk/index.php/brolaegning/",
+        "https://g-e-a.dk/index.php/ejendomsservice/",
+        "https://g-e-a.dk/index.php/galleri/",
+        "https://g-e-a.dk/index.php/kontakt/",
+        "https://g-e-a.dk/index.php/om-os/",
+        "https://g-e-a.dk/index.php/pleje-og-vedligehold/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/GEA-Logo-fuld-transparant-1024x761.png",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/GEA-Logo-fuld-transparant.png",
+      "file": "assets/images/originals/2025/02/GEA-Logo-fuld-transparant.png",
+      "bytes": 354451,
+      "sha256": "4cc56b4b0fd0910ea76671c35c943292cd05d48b1ad0614ce1f0ece936d22c18",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/",
+        "https://g-e-a.dk/index.php/brolaegning/",
+        "https://g-e-a.dk/index.php/ejendomsservice/",
+        "https://g-e-a.dk/index.php/galleri/",
+        "https://g-e-a.dk/index.php/kontakt/",
+        "https://g-e-a.dk/index.php/om-os/",
+        "https://g-e-a.dk/index.php/pleje-og-vedligehold/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/GEA-Logo-fuld-transparant-300x223.png",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/GEA-Logo-fuld-transparant.png",
+      "file": "assets/images/originals/2025/02/GEA-Logo-fuld-transparant.png",
+      "bytes": 354451,
+      "sha256": "4cc56b4b0fd0910ea76671c35c943292cd05d48b1ad0614ce1f0ece936d22c18",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/",
+        "https://g-e-a.dk/index.php/brolaegning/",
+        "https://g-e-a.dk/index.php/ejendomsservice/",
+        "https://g-e-a.dk/index.php/galleri/",
+        "https://g-e-a.dk/index.php/kontakt/",
+        "https://g-e-a.dk/index.php/om-os/",
+        "https://g-e-a.dk/index.php/pleje-og-vedligehold/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/GEA-Logo-fuld-transparant-768x571.png",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/GEA-Logo-fuld-transparant.png",
+      "file": "assets/images/originals/2025/02/GEA-Logo-fuld-transparant.png",
+      "bytes": 354451,
+      "sha256": "4cc56b4b0fd0910ea76671c35c943292cd05d48b1ad0614ce1f0ece936d22c18",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/",
+        "https://g-e-a.dk/index.php/brolaegning/",
+        "https://g-e-a.dk/index.php/ejendomsservice/",
+        "https://g-e-a.dk/index.php/galleri/",
+        "https://g-e-a.dk/index.php/kontakt/",
+        "https://g-e-a.dk/index.php/om-os/",
+        "https://g-e-a.dk/index.php/pleje-og-vedligehold/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/GEA-Logo-fuld-transparant.png",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/GEA-Logo-fuld-transparant.png",
+      "file": "assets/images/originals/2025/02/GEA-Logo-fuld-transparant.png",
+      "bytes": 354451,
+      "sha256": "4cc56b4b0fd0910ea76671c35c943292cd05d48b1ad0614ce1f0ece936d22c18",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/",
+        "https://g-e-a.dk/index.php/brolaegning/",
+        "https://g-e-a.dk/index.php/ejendomsservice/",
+        "https://g-e-a.dk/index.php/galleri/",
+        "https://g-e-a.dk/index.php/kontakt/",
+        "https://g-e-a.dk/index.php/om-os/",
+        "https://g-e-a.dk/index.php/pleje-og-vedligehold/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/GEA-logo-simpel-1-300x156.png",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/GEA-logo-simpel-1.png",
+      "file": "assets/images/originals/2025/02/GEA-logo-simpel-1.png",
+      "bytes": 142671,
+      "sha256": "e91962b09540471aa8c7709499c8ee82a7955ec482e45062a6e84587be51749e",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/",
+        "https://g-e-a.dk/index.php/brolaegning/",
+        "https://g-e-a.dk/index.php/ejendomsservice/",
+        "https://g-e-a.dk/index.php/galleri/",
+        "https://g-e-a.dk/index.php/kontakt/",
+        "https://g-e-a.dk/index.php/om-os/",
+        "https://g-e-a.dk/index.php/pleje-og-vedligehold/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/GEA-logo-simpel-1-768x398.png",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/GEA-logo-simpel-1.png",
+      "file": "assets/images/originals/2025/02/GEA-logo-simpel-1.png",
+      "bytes": 142671,
+      "sha256": "e91962b09540471aa8c7709499c8ee82a7955ec482e45062a6e84587be51749e",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/",
+        "https://g-e-a.dk/index.php/brolaegning/",
+        "https://g-e-a.dk/index.php/ejendomsservice/",
+        "https://g-e-a.dk/index.php/galleri/",
+        "https://g-e-a.dk/index.php/kontakt/",
+        "https://g-e-a.dk/index.php/om-os/",
+        "https://g-e-a.dk/index.php/pleje-og-vedligehold/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/GEA-logo-simpel-1.png",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/GEA-logo-simpel-1.png",
+      "file": "assets/images/originals/2025/02/GEA-logo-simpel-1.png",
+      "bytes": 142671,
+      "sha256": "e91962b09540471aa8c7709499c8ee82a7955ec482e45062a6e84587be51749e",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/",
+        "https://g-e-a.dk/index.php/brolaegning/",
+        "https://g-e-a.dk/index.php/ejendomsservice/",
+        "https://g-e-a.dk/index.php/galleri/",
+        "https://g-e-a.dk/index.php/kontakt/",
+        "https://g-e-a.dk/index.php/om-os/",
+        "https://g-e-a.dk/index.php/pleje-og-vedligehold/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/Picture11.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/Picture11.jpg",
+      "file": "assets/images/originals/2025/02/Picture11.jpg",
+      "bytes": 8645,
+      "sha256": "438f6be4ab9306c6f49ff77a244c621df29663cb516bfdcbc01619d9682c33b6",
+      "pages": [
+        "https://g-e-a.dk/index.php/om-os/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/Trustpilot-Logo-1024x576.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/Trustpilot-Logo.jpg",
+      "file": "assets/images/originals/2025/02/Trustpilot-Logo.jpg",
+      "bytes": 66655,
+      "sha256": "93b7419898306c0b15760ad65a92e48dc512d263ef6d49281693b72053724389",
+      "pages": [
+        "https://g-e-a.dk/index.php/om-os/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/Trustpilot-Logo-1536x864.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/Trustpilot-Logo.jpg",
+      "file": "assets/images/originals/2025/02/Trustpilot-Logo.jpg",
+      "bytes": 66655,
+      "sha256": "93b7419898306c0b15760ad65a92e48dc512d263ef6d49281693b72053724389",
+      "pages": [
+        "https://g-e-a.dk/index.php/om-os/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/Trustpilot-Logo-2048x1152.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/Trustpilot-Logo.jpg",
+      "file": "assets/images/originals/2025/02/Trustpilot-Logo.jpg",
+      "bytes": 66655,
+      "sha256": "93b7419898306c0b15760ad65a92e48dc512d263ef6d49281693b72053724389",
+      "pages": [
+        "https://g-e-a.dk/index.php/om-os/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/Trustpilot-Logo-300x169.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/Trustpilot-Logo.jpg",
+      "file": "assets/images/originals/2025/02/Trustpilot-Logo.jpg",
+      "bytes": 66655,
+      "sha256": "93b7419898306c0b15760ad65a92e48dc512d263ef6d49281693b72053724389",
+      "pages": [
+        "https://g-e-a.dk/index.php/om-os/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/Trustpilot-Logo-768x432.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/Trustpilot-Logo.jpg",
+      "file": "assets/images/originals/2025/02/Trustpilot-Logo.jpg",
+      "bytes": 66655,
+      "sha256": "93b7419898306c0b15760ad65a92e48dc512d263ef6d49281693b72053724389",
+      "pages": [
+        "https://g-e-a.dk/index.php/om-os/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/download.png",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/download.png",
+      "file": "assets/images/originals/2025/02/download.png",
+      "bytes": 4701,
+      "sha256": "423021b8f60c9f998ddbdeb6fa7f56dfd0f43c73d474080b7669d75766e428d9",
+      "pages": [
+        "https://g-e-a.dk/index.php/om-os/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/nyh_24-7838478d-300x169.jpeg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/nyh_24-7838478d.jpeg",
+      "file": "assets/images/originals/2025/02/nyh_24-7838478d.jpeg",
+      "bytes": 24931,
+      "sha256": "d2b8c94067e2da31f93b7eae980d1434d550f7531fc7296c29096c45a69ffb56",
+      "pages": [
+        "https://g-e-a.dk/index.php/om-os/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/nyh_24-7838478d-768x432.jpeg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/nyh_24-7838478d.jpeg",
+      "file": "assets/images/originals/2025/02/nyh_24-7838478d.jpeg",
+      "bytes": 24931,
+      "sha256": "d2b8c94067e2da31f93b7eae980d1434d550f7531fc7296c29096c45a69ffb56",
+      "pages": [
+        "https://g-e-a.dk/index.php/om-os/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/02/nyh_24-7838478d.jpeg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/02/nyh_24-7838478d.jpeg",
+      "file": "assets/images/originals/2025/02/nyh_24-7838478d.jpeg",
+      "bytes": 24931,
+      "sha256": "d2b8c94067e2da31f93b7eae980d1434d550f7531fc7296c29096c45a69ffb56",
+      "pages": [
+        "https://g-e-a.dk/index.php/om-os/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/109571760_3245002718853994_304478167473786023_n.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/109571760_3245002718853994_304478167473786023_n.jpg",
+      "file": "assets/images/originals/2025/03/109571760_3245002718853994_304478167473786023_n.jpg",
+      "bytes": 101880,
+      "sha256": "98f3d68d8b547307ab02ce8a10e96d632637d9b60cb5fe8992dfc74f6036b5e1",
+      "pages": [
+        "https://g-e-a.dk/index.php/ejendomsservice/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/423863433_781750130650712_9208690965680738689_n-1-1152x1536.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/423863433_781750130650712_9208690965680738689_n-1.jpg",
+      "file": "assets/images/originals/2025/03/423863433_781750130650712_9208690965680738689_n-1.jpg",
+      "bytes": 321855,
+      "sha256": "33b1d88f9f8a3c2c8fb0e48a6af617824f48b577dd6bb69332234745f9c28d80",
+      "pages": [
+        "https://g-e-a.dk/index.php/om-os/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/423863433_781750130650712_9208690965680738689_n-1-225x300.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/423863433_781750130650712_9208690965680738689_n-1.jpg",
+      "file": "assets/images/originals/2025/03/423863433_781750130650712_9208690965680738689_n-1.jpg",
+      "bytes": 321855,
+      "sha256": "33b1d88f9f8a3c2c8fb0e48a6af617824f48b577dd6bb69332234745f9c28d80",
+      "pages": [
+        "https://g-e-a.dk/index.php/om-os/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/423863433_781750130650712_9208690965680738689_n-1-768x1024.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/423863433_781750130650712_9208690965680738689_n-1.jpg",
+      "file": "assets/images/originals/2025/03/423863433_781750130650712_9208690965680738689_n-1.jpg",
+      "bytes": 321855,
+      "sha256": "33b1d88f9f8a3c2c8fb0e48a6af617824f48b577dd6bb69332234745f9c28d80",
+      "pages": [
+        "https://g-e-a.dk/index.php/om-os/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/423863433_781750130650712_9208690965680738689_n-1.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/423863433_781750130650712_9208690965680738689_n-1.jpg",
+      "file": "assets/images/originals/2025/03/423863433_781750130650712_9208690965680738689_n-1.jpg",
+      "bytes": 321855,
+      "sha256": "33b1d88f9f8a3c2c8fb0e48a6af617824f48b577dd6bb69332234745f9c28d80",
+      "pages": [
+        "https://g-e-a.dk/index.php/om-os/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/96381610_3066711333349801_6573453700000382976_n-225x300.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/96381610_3066711333349801_6573453700000382976_n.jpg",
+      "file": "assets/images/originals/2025/03/96381610_3066711333349801_6573453700000382976_n.jpg",
+      "bytes": 108308,
+      "sha256": "6471906f3fa0d52504ee1133185aafa5c8a1a6eaa1c90d514306bf7b744224fd",
+      "pages": [
+        "https://g-e-a.dk/index.php/om-os/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/96381610_3066711333349801_6573453700000382976_n.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/96381610_3066711333349801_6573453700000382976_n.jpg",
+      "file": "assets/images/originals/2025/03/96381610_3066711333349801_6573453700000382976_n.jpg",
+      "bytes": 108308,
+      "sha256": "6471906f3fa0d52504ee1133185aafa5c8a1a6eaa1c90d514306bf7b744224fd",
+      "pages": [
+        "https://g-e-a.dk/index.php/om-os/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/Anlaegdsgartner-og-brolaegning-scaled.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/Anlaegdsgartner-og-brolaegning-scaled.jpg",
+      "file": "assets/images/originals/2025/03/Anlaegdsgartner-og-brolaegning-scaled.jpg",
+      "bytes": 930085,
+      "sha256": "879f7bab8cbec295e7bdbb3d0b7b47b1ae1c605c6b727c02ff68430a48a0c68d",
+      "pages": [
+        "https://g-e-a.dk/index.php/brolaegning/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/Anlaegsgarner-og-brolaegning-scaled.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/Anlaegsgarner-og-brolaegning-scaled.jpg",
+      "file": "assets/images/originals/2025/03/Anlaegsgarner-og-brolaegning-scaled.jpg",
+      "bytes": 989265,
+      "sha256": "2cfa77eefbcba39686c2b45bd98262e61f8d0b26c66eaae55bb38fbf35ee1bfc",
+      "pages": [
+        "https://g-e-a.dk/index.php/brolaegning/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/Anlaegsgartner-og-brolaegning-1-scaled.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/Anlaegsgartner-og-brolaegning-1-scaled.jpg",
+      "file": "assets/images/originals/2025/03/Anlaegsgartner-og-brolaegning-1-scaled.jpg",
+      "bytes": 1067037,
+      "sha256": "344fa0bd483f3ff7acf6f3f31556808cb52ee9f62671c739b82bc578891d8ae5",
+      "pages": [
+        "https://g-e-a.dk/index.php/brolaegning/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/Anlaegsgartner-og-brolaegning-2-scaled.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/Anlaegsgartner-og-brolaegning-2-scaled.jpg",
+      "file": "assets/images/originals/2025/03/Anlaegsgartner-og-brolaegning-2-scaled.jpg",
+      "bytes": 755591,
+      "sha256": "a19fdf6365d2f7397f19678ea3dde5ced79feb4fca3289234ba7790719303419",
+      "pages": [
+        "https://g-e-a.dk/index.php/brolaegning/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/Anlaegsgartner-og-brolaegning-3-scaled.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/Anlaegsgartner-og-brolaegning-3-scaled.jpg",
+      "file": "assets/images/originals/2025/03/Anlaegsgartner-og-brolaegning-3-scaled.jpg",
+      "bytes": 833336,
+      "sha256": "8f0cb2818b8351658ef46aba631c8aded2ae06b5eb9a9005bd122159bbaf4898",
+      "pages": [
+        "https://g-e-a.dk/index.php/brolaegning/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/Anlaegsgartner-og-brolaegning-4.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/Anlaegsgartner-og-brolaegning-4.jpg",
+      "file": "assets/images/originals/2025/03/Anlaegsgartner-og-brolaegning-4.jpg",
+      "bytes": 520421,
+      "sha256": "31ca33aad9ed70006ce1497b6fa89b7f6acb1a965793a4331959a944698e8634",
+      "pages": [
+        "https://g-e-a.dk/index.php/brolaegning/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/Anlaegsgartner-og-brolaegning-5.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/Anlaegsgartner-og-brolaegning-5.jpg",
+      "file": "assets/images/originals/2025/03/Anlaegsgartner-og-brolaegning-5.jpg",
+      "bytes": 841492,
+      "sha256": "b56d59f1c6fd9de5c8a7acfc8db99bd4f85c15e36c557904e8c6e26655509fe8",
+      "pages": [
+        "https://g-e-a.dk/index.php/brolaegning/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/Anlaegsgartner-og-brolaegning.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/Anlaegsgartner-og-brolaegning.jpg",
+      "file": "assets/images/originals/2025/03/Anlaegsgartner-og-brolaegning.jpg",
+      "bytes": 609189,
+      "sha256": "deafc2eccd975a6146dc6d5c3cd2bfbf78afc4bba5618996ee9c4edc8abd1613",
+      "pages": [
+        "https://g-e-a.dk/index.php/brolaegning/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/Chausse13.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/Chausse13.jpg",
+      "file": "assets/images/originals/2025/03/Chausse13.jpg",
+      "bytes": 148438,
+      "sha256": "307104a3c73e164d74769bce7876f835e7dfe8140c7f7fb022206c649f725613",
+      "pages": [
+        "https://g-e-a.dk/index.php/brolaegning/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/DSC00195-scaled.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/DSC00195-scaled.jpg",
+      "file": "assets/images/originals/2025/03/DSC00195-scaled.jpg",
+      "bytes": 699682,
+      "sha256": "6681b600f02fcd0076d0499688660173b57b95a04e07235d6c69772cb0ca7d05",
+      "pages": [
+        "https://g-e-a.dk/index.php/brolaegning/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/DSC00196-scaled.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/DSC00196-scaled.jpg",
+      "file": "assets/images/originals/2025/03/DSC00196-scaled.jpg",
+      "bytes": 834802,
+      "sha256": "0a5df0cfe3b4c258527a7edcce31f069c2ccaf42b8aacf341430e751e4ba9176",
+      "pages": [
+        "https://g-e-a.dk/index.php/ejendomsservice/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/DSC00197-scaled.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/DSC00197-scaled.jpg",
+      "file": "assets/images/originals/2025/03/DSC00197-scaled.jpg",
+      "bytes": 914667,
+      "sha256": "669b8fc540c07330d3470e972352c69b5d276123df2dcfd47d70aad7e8c9a097",
+      "pages": [
+        "https://g-e-a.dk/index.php/ejendomsservice/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/DSC00198-scaled.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/DSC00198-scaled.jpg",
+      "file": "assets/images/originals/2025/03/DSC00198-scaled.jpg",
+      "bytes": 705057,
+      "sha256": "47ea7d39f13c7f027b5cd32a73b61922e842e23b4d2cbe7098c6711587208d43",
+      "pages": [
+        "https://g-e-a.dk/index.php/ejendomsservice/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/DSC00204-scaled.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/DSC00204-scaled.jpg",
+      "file": "assets/images/originals/2025/03/DSC00204-scaled.jpg",
+      "bytes": 681677,
+      "sha256": "e24ecf6e02518037cd9c9f2cc82332b6490716ff49fbcb48c54648d712d2ef1c",
+      "pages": [
+        "https://g-e-a.dk/index.php/ejendomsservice/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/EPSN0094.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/EPSN0094.jpg",
+      "file": "assets/images/originals/2025/03/EPSN0094.jpg",
+      "bytes": 1165002,
+      "sha256": "eefb66cc582a61316b04410ad29b5ea217b929e9e2952089ac91d053357912a7",
+      "pages": [
+        "https://g-e-a.dk/index.php/brolaegning/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/EPSN0097.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/EPSN0097.jpg",
+      "file": "assets/images/originals/2025/03/EPSN0097.jpg",
+      "bytes": 1207048,
+      "sha256": "4995a4b1ec18d31331dda28d4746f30cb66228498b97a0f411f8e2cc85ac4fe9",
+      "pages": [
+        "https://g-e-a.dk/index.php/brolaegning/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/EPSN0098.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/EPSN0098.jpg",
+      "file": "assets/images/originals/2025/03/EPSN0098.jpg",
+      "bytes": 1184156,
+      "sha256": "bfd625d5061c31d9903d58256ecf073bf21716e940ca4520379acf82bcb56eb6",
+      "pages": [
+        "https://g-e-a.dk/index.php/brolaegning/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/EPSN0101.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/EPSN0101.jpg",
+      "file": "assets/images/originals/2025/03/EPSN0101.jpg",
+      "bytes": 1196779,
+      "sha256": "4a63446dd702de15757088e037ee3145a99179caa47b130b53e48bbd0bc2deea",
+      "pages": [
+        "https://g-e-a.dk/index.php/brolaegning/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/Ejendomsservice-scaled.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/Ejendomsservice-scaled.jpg",
+      "file": "assets/images/originals/2025/03/Ejendomsservice-scaled.jpg",
+      "bytes": 689380,
+      "sha256": "ff81b1ccd2429112372e2b7b84c712ff20feee7662174109a3c5c0b4dbc45a0f",
+      "pages": [
+        "https://g-e-a.dk/index.php/ejendomsservice/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/Feris2.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/Feris2.jpg",
+      "file": "assets/images/originals/2025/03/Feris2.jpg",
+      "bytes": 2945931,
+      "sha256": "30fb7302a2c5d6d5fe8f29de6842bfc96c47418c748d9f36a19a8a296dcaf252",
+      "pages": [
+        "https://g-e-a.dk/index.php/ejendomsservice/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/Forside-scaled.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/Forside-scaled.jpg",
+      "file": "assets/images/originals/2025/03/Forside-scaled.jpg",
+      "bytes": 970506,
+      "sha256": "8b208ebbfdf5dcf12034587092582195be5a66afaaf98cddbac64f5f6adc0436",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/IMG_0157-scaled.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/IMG_0157-scaled.jpg",
+      "file": "assets/images/originals/2025/03/IMG_0157-scaled.jpg",
+      "bytes": 949953,
+      "sha256": "122dfcd52af00cbb78d71511959248c4c80a59830f883899beedd12f447dca49",
+      "pages": [
+        "https://g-e-a.dk/index.php/brolaegning/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/IMG_0161-scaled.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/IMG_0161-scaled.jpg",
+      "file": "assets/images/originals/2025/03/IMG_0161-scaled.jpg",
+      "bytes": 986690,
+      "sha256": "f6a0ae2786e30db76158862028fa6841293771f809ae7aaaec17e495c1998bda",
+      "pages": [
+        "https://g-e-a.dk/index.php/brolaegning/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/IMG_0235-scaled.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/IMG_0235-scaled.jpg",
+      "file": "assets/images/originals/2025/03/IMG_0235-scaled.jpg",
+      "bytes": 1035693,
+      "sha256": "e04444be817076c2b590c0497a3217739af510549e828361f9e3209094b8702a",
+      "pages": [
+        "https://g-e-a.dk/index.php/brolaegning/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/IMG_0309-scaled.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/IMG_0309-scaled.jpg",
+      "file": "assets/images/originals/2025/03/IMG_0309-scaled.jpg",
+      "bytes": 1032560,
+      "sha256": "ee2f253bca217fe5b4c7d285555f0192a8c37805f7a04810145f387c090984b4",
+      "pages": [
+        "https://g-e-a.dk/index.php/brolaegning/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/IMG_0325-scaled.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/IMG_0325-scaled.jpg",
+      "file": "assets/images/originals/2025/03/IMG_0325-scaled.jpg",
+      "bytes": 778190,
+      "sha256": "44b6766eb05a3d5713166f1fa361daa80ff4145a4dadaf30f13c5364b0a3e132",
+      "pages": [
+        "https://g-e-a.dk/index.php/brolaegning/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/IMG_0327-scaled.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/IMG_0327-scaled.jpg",
+      "file": "assets/images/originals/2025/03/IMG_0327-scaled.jpg",
+      "bytes": 611226,
+      "sha256": "1a5cdbc7c2beee404bd8946d7f7abc14252d727ed192d93a87005eb185515c7b",
+      "pages": [
+        "https://g-e-a.dk/index.php/brolaegning/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/Overstraede1.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/Overstraede1.jpg",
+      "file": "assets/images/originals/2025/03/Overstraede1.jpg",
+      "bytes": 39176,
+      "sha256": "c2153109180efd9599a9a295c0bd61b440d0bfbcbec2704b2697fc0e6df1ab87",
+      "pages": [
+        "https://g-e-a.dk/index.php/pleje-og-vedligehold/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/Sandsten2.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/Sandsten2.jpg",
+      "file": "assets/images/originals/2025/03/Sandsten2.jpg",
+      "bytes": 593825,
+      "sha256": "2cb973a97fd4eef86550c1a22d7e0ecee42935d1f6d6d1ca81267d42c3866b75",
+      "pages": [
+        "https://g-e-a.dk/index.php/brolaegning/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/ingarden6.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/ingarden6.jpg",
+      "file": "assets/images/originals/2025/03/ingarden6.jpg",
+      "bytes": 89570,
+      "sha256": "102100afdc39b1a6d1d3c5a9887ca91542e66ef8d37591c80fe5e99cd6f5138d",
+      "pages": [
+        "https://g-e-a.dk/index.php/brolaegning/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2025/03/sandsten5.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2025/03/sandsten5.jpg",
+      "file": "assets/images/originals/2025/03/sandsten5.jpg",
+      "bytes": 520670,
+      "sha256": "dba768add1861dc00dab32cb1d9d14252e06216951b3885956a4b58ba90fab0c",
+      "pages": [
+        "https://g-e-a.dk/index.php/brolaegning/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-10-1024x1024.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-10.jpg",
+      "file": "assets/images/originals/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-10.jpg",
+      "bytes": 404950,
+      "sha256": "80df1eefa31cab848ceb271a6a27d30518c4265b7e79392d00e5b1615331754a",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-10-150x150.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-10.jpg",
+      "file": "assets/images/originals/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-10.jpg",
+      "bytes": 404950,
+      "sha256": "80df1eefa31cab848ceb271a6a27d30518c4265b7e79392d00e5b1615331754a",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-10-300x300.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-10.jpg",
+      "file": "assets/images/originals/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-10.jpg",
+      "bytes": 404950,
+      "sha256": "80df1eefa31cab848ceb271a6a27d30518c4265b7e79392d00e5b1615331754a",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-10-768x768.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-10.jpg",
+      "file": "assets/images/originals/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-10.jpg",
+      "bytes": 404950,
+      "sha256": "80df1eefa31cab848ceb271a6a27d30518c4265b7e79392d00e5b1615331754a",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-10.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-10.jpg",
+      "file": "assets/images/originals/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-10.jpg",
+      "bytes": 404950,
+      "sha256": "80df1eefa31cab848ceb271a6a27d30518c4265b7e79392d00e5b1615331754a",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-11-1024x1024.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-11.jpg",
+      "file": "assets/images/originals/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-11.jpg",
+      "bytes": 619224,
+      "sha256": "69598164043c7b632f5adb5622a9e2a2b3b8b731cafdfe83759125019d2190d5",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-11-150x150.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-11.jpg",
+      "file": "assets/images/originals/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-11.jpg",
+      "bytes": 619224,
+      "sha256": "69598164043c7b632f5adb5622a9e2a2b3b8b731cafdfe83759125019d2190d5",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-11-300x300.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-11.jpg",
+      "file": "assets/images/originals/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-11.jpg",
+      "bytes": 619224,
+      "sha256": "69598164043c7b632f5adb5622a9e2a2b3b8b731cafdfe83759125019d2190d5",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-11-768x768.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-11.jpg",
+      "file": "assets/images/originals/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-11.jpg",
+      "bytes": 619224,
+      "sha256": "69598164043c7b632f5adb5622a9e2a2b3b8b731cafdfe83759125019d2190d5",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-11.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-11.jpg",
+      "file": "assets/images/originals/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-11.jpg",
+      "bytes": 619224,
+      "sha256": "69598164043c7b632f5adb5622a9e2a2b3b8b731cafdfe83759125019d2190d5",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/",
+        "https://g-e-a.dk/index.php/galleri/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-3.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-3.jpg",
+      "file": "assets/images/originals/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-3.jpg",
+      "bytes": 530443,
+      "sha256": "0caa3c496c8ce1d2761ead066d4b51f0566cf886e7dc70ead366164d74e6ed93",
+      "pages": [
+        "https://g-e-a.dk/index.php/galleri/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-4-1024x1024.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-4.jpg",
+      "file": "assets/images/originals/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-4.jpg",
+      "bytes": 897094,
+      "sha256": "ac6e55bc8d8b1e9526d98597d1093759a3a44feae8d2b764128031ab1e7e95ac",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-4-150x150.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-4.jpg",
+      "file": "assets/images/originals/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-4.jpg",
+      "bytes": 897094,
+      "sha256": "ac6e55bc8d8b1e9526d98597d1093759a3a44feae8d2b764128031ab1e7e95ac",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-4-300x300.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-4.jpg",
+      "file": "assets/images/originals/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-4.jpg",
+      "bytes": 897094,
+      "sha256": "ac6e55bc8d8b1e9526d98597d1093759a3a44feae8d2b764128031ab1e7e95ac",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-4-768x768.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-4.jpg",
+      "file": "assets/images/originals/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-4.jpg",
+      "bytes": 897094,
+      "sha256": "ac6e55bc8d8b1e9526d98597d1093759a3a44feae8d2b764128031ab1e7e95ac",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-4.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-4.jpg",
+      "file": "assets/images/originals/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-4.jpg",
+      "bytes": 897094,
+      "sha256": "ac6e55bc8d8b1e9526d98597d1093759a3a44feae8d2b764128031ab1e7e95ac",
+      "pages": [
+        "https://g-e-a.dk",
+        "https://g-e-a.dk/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-6.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-6.jpg",
+      "file": "assets/images/originals/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-6.jpg",
+      "bytes": 448608,
+      "sha256": "53ff235230fe709ec1d5971436d810878c601fd7b321bdd35f488c9ce9c8033a",
+      "pages": [
+        "https://g-e-a.dk/index.php/galleri/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-8.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-8.jpg",
+      "file": "assets/images/originals/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-8.jpg",
+      "bytes": 428213,
+      "sha256": "035d299233b85db5e41f974108474ea405374a0c2acaf3e7ab5cb3464c4c7005",
+      "pages": [
+        "https://g-e-a.dk/index.php/galleri/"
+      ]
+    },
+    {
+      "reference": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-9.jpg",
+      "source": "https://g-e-a.dk/wp-content/uploads/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-9.jpg",
+      "file": "assets/images/originals/2026/06/GEA-Groen-Ejendomsservice-Anlaegsgartner-9.jpg",
+      "bytes": 263071,
+      "sha256": "985131668d664abe1b1d233249fd8b14c58e711f948c34f0c07bc1ce32418396",
+      "pages": [
+        "https://g-e-a.dk/index.php/kontakt/"
+      ]
+    }
+  ],
+  "errors": []
+}
