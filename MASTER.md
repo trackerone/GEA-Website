@@ -1,4 +1,4 @@
-# GEA Website — MASTER v1.1
+# GEA Website — MASTER v1.2
 Status: arbejdsgrundlag, afventer endelig godkendelse af Kim
 Dato: 2026-11-29
 
@@ -10,7 +10,7 @@ Redesign g-e-a.dk til en moderne, troværdig og hurtig virksomhedshjemmeside på
 - Testhosting: GitHub Pages. Ingen Cloudflare eller HP-server; NextGN holdes adskilt.
 - Bekræftet adresse: Porschevej 14, 7100 Vejle. Brug ikke ældre adresser uden ny bekræftelse.
 - GEA ejer ifølge projektejeren billederne fra den eksisterende side og har godkendt genbrug. Billedimporten fandt 124 referencer, 73 unikke billedfiler, 0 fejl. Se docs/image-import.json. Tredjepartslogoer og eventuelle personoplysninger vurderes særskilt.
-- Kim har valgt et tidligere visuelt designforslag. Den valgte reference skal være tilgængelig for visuel implementering; gæt ikke på dens detaljer.
+- Kim har valgt et tidligere visuelt designforslag. Brugeren har vist den sandsynlige valgte reference i samtalen; den er endnu ikke gemt i repoet. Gæt ikke på uafklarede detaljer.
 
 ## 3. Indhold og informationsarkitektur
 Arbejdshypotese: højst tre primære sider plus privatlivspolitik. Ingen separat kontaktside eller galleri, medmindre funktionelle eller dokumenterede SEO-behov nødvendiggør det.
@@ -24,6 +24,8 @@ Arbejdshypotese: højst tre primære sider plus privatlivspolitik. Ingen separat
 Kontakt skal være tilgængelig direkte på alle primære sider. Korteste mulige vej til telefon, e-mail og formular. Undgå klikhelvede. Ingen brugerlogin, kundeportal, database eller unødvendige funktioner.
 
 ## 4. Design
+- Godkendt designretning: mørkegrøn bund, limegrønne CTA'er, kompakt navigation, stor fotobaseret hero og to visuelle anlægskort, jf. det designforslag brugeren har vist. Den præcise billedreference er endnu ikke gemt i repoet.
+- Kompakt troværdighedsbånd på forsiden er need-to-have: Børsen Gazelle 2017 (historisk udmærkelse), sponsorat i Vejen Golfklub (aktualitet verificeres), Trustpilot (aktuelle tal verificeres) og erfaring siden 2008 (bekræftes). Vis på én vandret linje på desktop, responsivt på mobil. Brug kun tredjepartslogoer med passende brugsret; ingen opdigtede oplysninger.
 - Fast H1 på forsiden, godkendt formulering: **Fast ejendomsservice til erhverv og private i hele Region Syddanmark**. Geografidelen kan fremhæves i limegrøn på en separat visuel linje, men er del af samme H1.
 - Hero: GEA's egne billeder i en vandret slider med fast overskrift og kontaktknap. Brugerens forslag om flere billeder uden sideskift er accepteret som designretning. Tilgængelige manuelle kontroller, pause, swipe og respekt for reduceret bevægelse; automatisk skift er en foreløbig implementeringsbeslutning.
 - Følg Kims valgte reference; professionelt grønt visuelt udtryk, GEA's originale logo og autentiske projektbilleder. Undgå overdrevne hvide flader og generiske stockfotos.
