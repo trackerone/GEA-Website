@@ -1,4 +1,4 @@
-# GEA Website — MASTER v1.7
+# GEA Website — MASTER v1.8
 Status: arbejdsgrundlag, afventer endelig godkendelse af Kim
 Dato: 2026-11-29
 
@@ -14,7 +14,7 @@ Redesign g-e-a.dk til en moderne, troværdig og hurtig virksomhedshjemmeside på
 
 ## 3. Indhold og informationsarkitektur
 Tre primære, sidestillede forretningsområder i hele Region Syddanmark: ejendomsservice (herunder faste serviceaftaler), grøn pleje og gråt anlæg (brolægning og anlægsarbejde). Gravearbejde indgår i gråt anlæg, hvor det er en dokumenteret ydelse. Brolægning og anlægsarbejde må ikke behandles som sekundære ydelser i navigation, visuel prioritering, indhold eller SEO. Den godkendte H1 og det centrale budskab om faste serviceaftaler bevares.
-Arbejdshypotese: højst tre primære sider plus privatlivspolitik. Ingen separat kontaktside eller galleriside. Forsidens tre kompetencebilleder åbner hvert sit galleri i en tilgængelig billeddialog; samlet galleri kan også åbnes direkte fra samme sektion. Hele kompetencekortet (billede, overskrift og beskrivelse) åbner samme galleri; ydelsessiden tilgås via hovedmenuen. Ingen navigation væk fra forsiden ved klik på kort. Pile, swipe, tastaturnavigation, billedtæller og lukning tilbage til samme sted.
+Arbejdshypotese: højst tre primære sider plus privatlivspolitik. Ingen separat kontaktside eller galleriside. Forsidens tre kompetencebilleder åbner hvert sit galleri i en tilgængelig billeddialog; samlet galleri kan også åbnes direkte fra samme sektion. Hele kompetencekortet (billede, overskrift og beskrivelse) åbner samme galleri; ydelsessiden tilgås via hovedmenuen. Ingen navigation væk fra forsiden ved klik på kort. Pile, swipe, tastaturnavigation, billedtæller og lukning tilbage til samme sted. Forindlæs galleriernes første billeder kort efter forsiden, derefter øvrige billeder i baggrunden med begrænset samtidighed. Respektér datasparetilstand og langsomme forbindelser. Behold det gamle billede indtil det nye er klar, og fasthold visningsfeltets størrelse.
 | Side | Indhold |
 | --- | --- |
 | Forside | Værditilbud, erhvervsservice, faste aftaler, geografisk dækning, kort ydelsesoverblik, udvalgte billeder og verificeret social proof, direkte kontakt |

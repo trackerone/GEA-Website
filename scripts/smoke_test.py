@@ -54,6 +54,11 @@ with sync_playwright() as p:
         assert not page.locator("#contact").is_visible()
         assert page.locator(".hero-btn").evaluate("(el)=>el===document.activeElement")
         assert "Hovedvejen 7, 5500 Middelfart" in page.locator("footer").inner_text()
+        # Verify the initial gallery pictures are requested before any gallery is opened.
+        data = page.evaluate("JSON.parse(document.querySelector('#gallery-data').textContent)")
+        priority = list(dict.fromkeys(data[k][i] for k in ("property","green","paving","all") for i in (0,1)))
+        page.wait_for_function("urls => urls.every(url => performance.getEntriesByName(new URL(url,location.href).href).length > 0)",arg=priority,timeout=15000)
+        print(name,"gallery priority images loaded before click",len(priority))
         for group in ("property","green","paving","all"):
             trigger=page.locator(f'[data-gallery="{group}"]')
             if group == "all":
@@ -66,11 +71,16 @@ with sync_playwright() as p:
             image=page.locator(".gallery-stage img")
             image.wait_for()
             page.wait_for_function("document.querySelector('.gallery-stage img')?.naturalWidth > 0")
+            page.wait_for_function("url => document.querySelector('.gallery-stage').dataset.currentImage === url",arg=data[group][0])
             assert page.locator("#gallery-count").inner_text().startswith("1 / ")
+            height = page.locator(".gallery-stage").bounding_box()["height"]
             page.locator("[data-gallery-next]").click()
+            assert page.locator(".gallery-stage img").count() == 1
+            page.wait_for_function("url => document.querySelector('.gallery-stage').dataset.currentImage === url",arg=data[group][1])
             assert page.locator("#gallery-count").inner_text().startswith("2 / ")
-            page.wait_for_function("document.querySelector('.gallery-stage img')?.naturalWidth > 0")
+            assert abs(page.locator(".gallery-stage").bounding_box()["height"] - height) < 1
             page.keyboard.press("ArrowLeft")
+            page.wait_for_function("url => document.querySelector('.gallery-stage').dataset.currentImage === url",arg=data[group][0])
             assert page.locator("#gallery-count").inner_text().startswith("1 / ")
             page.keyboard.press("Escape")
             assert not page.locator("#gallery").is_visible()

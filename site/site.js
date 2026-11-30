@@ -22,43 +22,133 @@
     const count = gallery.querySelector("#gallery-count");
     const error = gallery.querySelector("#gallery-error");
     const titles = {property:"Ejendomsservice",green:"Grøn pleje",paving:"Anlæg & brolægning",all:"GEA – hele galleriet"};
+    const data = JSON.parse(document.querySelector("#gallery-data").textContent);
+    const priority = [...new Set(["property","green","paving","all"].flatMap(key => data[key].slice(0,2)))];
+    const order = [...new Set([...priority,...data.all])];
+    const loaded = new Set(), readyImages = new Map(), pending = new Map();
     let galleryOpener, photos = [], index = 0, imageRequest = 0, startX, startY;
+    function remember(url,image) {
+      readyImages.delete(url);
+      readyImages.set(url,image);
+      while (readyImages.size > 9) {
+        const victim = [...readyImages.keys()].find(key => !priority.includes(key) && key !== photos[index]);
+        if (!victim) break;
+        readyImages.delete(victim);
+      }
+    }
+    function preload(url, high = false, retain = false) {
+      if (readyImages.has(url)) return Promise.resolve(readyImages.get(url));
+      if (pending.has(url)) {
+        const task = pending.get(url);
+        if (high) task.image.fetchPriority = "high";
+        return task.promise.then(async image => {
+          if (retain && image) {
+            try { await image.decode(); } catch {}
+            remember(url,image);
+          }
+          return image;
+        });
+      }
+      if (loaded.has(url) && !retain && !high) return Promise.resolve(null);
+      const image = new Image();
+      image.decoding = "async";
+      image.fetchPriority = high ? "high" : "low";
+      const promise = new Promise(resolve => {
+        image.onload = async () => {
+          loaded.add(url);
+          if (retain || high) {
+            try { await image.decode(); } catch {}
+            remember(url,image);
+          }
+          pending.delete(url);
+          resolve(image);
+        };
+        image.onerror = () => { pending.delete(url); resolve(null); };
+      });
+      pending.set(url,{image,promise});
+      image.src = url;
+      return promise;
+    }
+    // Warm the first frames, then remaining images, two at a time.
+    // Keep decoded images bounded; respect data-saving and slow connections.
+    const connection = navigator.connection;
+    let cursor = 0, active = 0;
+    const limited = () => connection?.saveData || /^(slow-2g|2g)$/.test(connection?.effectiveType || "");
+    function pump() {
+      if (document.hidden) return;
+      const limit = limited() ? priority.length : order.length;
+      while (active < 2 && cursor < limit) {
+        const url = order[cursor++];
+        active++;
+        preload(url,false,priority.includes(url)).finally(() => { active--; pump(); });
+      }
+    }
+    function beginPreloading() { setTimeout(pump, 300); }
+    if (document.readyState === "complete") beginPreloading();
+    else window.addEventListener("load",beginPreloading,{once:true});
+    document.addEventListener("visibilitychange",() => { if (!document.hidden && document.readyState === "complete") pump(); });
+    function warmNeighbors() {
+      for (const offset of [1,-1]) {
+        const url = photos[(index + offset + photos.length) % photos.length];
+        if (url) preload(url,false,true);
+      }
+    }
+    function display(image, request, url) {
+      if (!gallery.open || request !== imageRequest) return;
+      if (!image) {
+        stage.removeAttribute("aria-busy");
+        error.textContent = "Billedet kunne ikke indlæses. Prøv næste billede.";
+        return;
+      }
+      image.alt = titles[galleryOpener.dataset.gallery] + " – billede " + (index + 1);
+      stage.replaceChildren(image);
+      stage.dataset.currentImage = url;
+      stage.removeAttribute("aria-busy");
+      count.textContent = (index + 1) + " / " + photos.length;
+    }
     function showPhoto(next) {
       if (!photos.length) return;
       index = (next + photos.length) % photos.length;
-      const request = ++imageRequest;
-      const photo = new Image();
-      photo.alt = titles[galleryOpener.dataset.gallery] + " – billede " + (index + 1);
-      photo.decoding = "async";
+      const request = ++imageRequest, url = photos[index];
       error.textContent = "";
-      count.textContent = (index + 1) + " / " + photos.length;
-      photo.addEventListener("error", () => {
-        if (request === imageRequest) error.textContent = "Billedet kunne ikke indlæses. Prøv næste billede.";
-      });
-      stage.replaceChildren(photo);
-      photo.src = photos[index];
-    }
-    document.querySelectorAll("[data-gallery]").forEach(button => button.addEventListener("click", () => {
-      galleryOpener = button;
-      photos = [];
-      stage.replaceChildren();
-      error.textContent = "";
-      count.textContent = "Indlæser…";
-      gallery.querySelector("#gallery-title").textContent = titles[button.dataset.gallery];
-      gallery.showModal();
-      try {
-        const data = JSON.parse(document.querySelector("#gallery-data").textContent);
-        if (!gallery.open || galleryOpener !== button) return;
-        photos = data[button.dataset.gallery] || [];
-        if (!photos.length) throw new Error("Empty gallery");
-        showPhoto(0);
-      } catch {
-        if (gallery.open && galleryOpener === button) {
-          count.textContent = "";
-          error.textContent = "Galleriet kunne ikke indlæses. Luk og prøv igen.";
-        }
+      const ready = readyImages.get(url);
+      if (ready) display(ready,request,url);
+      else {
+        stage.setAttribute("aria-busy","true");
+        preload(url,true,true).then(image => display(image,request,url));
       }
-    }));
+      warmNeighbors();
+    }
+    document.querySelectorAll("[data-gallery]").forEach(button => {
+      const prepare = () => {
+        const first = data[button.dataset.gallery]?.[0];
+        if (first) preload(first,true,true);
+      };
+      button.addEventListener("pointerenter",prepare,{passive:true});
+      button.addEventListener("pointerdown",prepare,{passive:true});
+      button.addEventListener("focus",prepare);
+      button.addEventListener("click", () => {
+        galleryOpener = button;
+        photos = data[button.dataset.gallery] || [];
+        if (!photos.length) return;
+        stage.replaceChildren();
+        delete stage.dataset.currentImage;
+        error.textContent = "";
+        count.textContent = "1 / " + photos.length;
+        gallery.querySelector("#gallery-title").textContent = titles[button.dataset.gallery];
+        // Show the existing cover if the visitor opens before the preload finishes.
+        const cover = button.querySelector(".gallery-cover img") ||
+          document.querySelector('[data-gallery="property"] .gallery-cover img');
+        if (!readyImages.has(photos[0]) && cover?.complete && cover.naturalWidth) {
+          const preview = new Image();
+          preview.alt = titles[button.dataset.gallery];
+          preview.src = cover.currentSrc || cover.src;
+          stage.replaceChildren(preview);
+        }
+        gallery.showModal();
+        showPhoto(0);
+      });
+    });
     gallery.querySelector(".close").addEventListener("click", () => gallery.close());
     gallery.querySelector("[data-gallery-prev]").addEventListener("click", () => showPhoto(index - 1));
     gallery.querySelector("[data-gallery-next]").addEventListener("click", () => showPhoto(index + 1));
@@ -80,6 +170,8 @@
     gallery.addEventListener("close", () => {
       ++imageRequest;
       stage.replaceChildren();
+      delete stage.dataset.currentImage;
+      stage.removeAttribute("aria-busy");
       galleryOpener?.focus();
     });
   }
