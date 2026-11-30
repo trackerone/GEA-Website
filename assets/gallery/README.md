@@ -1,17 +1,17 @@
-# Billedgallerier – vejledning til Kim
+# Billedgallerier – udvikling og test
 
-Her administrerer du billederne på GEA's hjemmeside. Du behøver ikke at redigere hjemmesidens kode.
+Disse mapper er datagrundlag for den statiske GitHub Pages-preview. De er ikke Kims fremtidige administrationsplatform.
 
 | Mappe | Vises i |
 | --- | --- |
 | [ejendomsservice](ejendomsservice/) | Ejendomsservice |
 | [groen-pleje](groen-pleje/) | Grøn pleje |
 | [anlaeg-brolaegning](anlaeg-brolaegning/) | Anlæg & brolægning |
-| [faelles](faelles/) | Kun samlet galleri; 10 eksisterende billeder uden sikker kategori ved oprettelsen |
+| [faelles](faelles/) | Kun samlet galleri |
 
-## Tilføj eller fjern billeder
-Åbn den relevante mappe på GitHub. Vælg Add file → Upload files, vælg billeder og afslut med Commit changes. Fjern et gammelt billede ved at åbne filen og vælge Delete file i menuen. Brug et filnavn med et tal først, hvis rækkefølgen betyder noget (fx 001-ny-opgave.jpg). Filnavne sorteres alfabetisk. JPG/JPEG, PNG og WebP understøttes, også med store bogstaver i filendelsen. HEIC fra mobil skal først konverteres. Behold .gitkeep, hvis mappen tømmes.
+I test udløser ændringer på main build, optimering, billedtællere, tests og publicering. JPG/JPEG, PNG og WebP understøttes. Filnavne sorteres alfabetisk. Behold .gitkeep i tomme mapper.
 
-Hver ændring på main udløser build, automatisk optimering, opdatering af billedtællere, tests og publicering på GitHub Pages. Det er først synligt efter en vellykket publicering. Dubletter på tværs af mapper vises kun én gang i det samlede galleri. Antallet på kompetencekortet er antallet af gyldige billedfiler i mappen. Kortets faste omslagsbillede og hero-slider administreres separat. Upload kun billeder, GEA har ret til at offentliggøre, uden unødvendige personoplysninger. GitHub-repoet er offentligt; sletning fra en mappe fjerner billedet fra hjemmesidens næste build, men ikke fra Git-historikken.
+## Produktionskrav
+På GEA's eget webhotel skal Kim kunne tilføje, erstatte, flytte og fjerne billeder via SFTP. Hjemmesiden skal automatisk afspejle ændringerne ved næste indlæsning, inklusive billedtællerne, uden GitHub-adgang, build eller kodeændringer. Produktionsmapperne er selvstændige og må ikke overskrives ved senere kodeopdateringer. Serverens billedlæsning skal afgrænses til de tilladte mapper og filtyper. PHP og billedbiblioteker afklares med webhotellet. Denne produktionsfunktion er endnu ikke implementeret eller testet; se MASTER.md.
 
-Kim skal have sin egen GitHub-konto med skriveadgang til repoet. Del ikke login. Se [Actions](https://github.com/trackerone/GEA-Website/actions) for publiceringsstatus.
+Upload kun billeder, GEA har ret til at offentliggøre. Preview-repoet er offentligt; sletning fra en mappe fjerner ikke billedet fra Git-historikken.
