@@ -138,10 +138,8 @@ with sync_playwright() as p:
             player = page.locator(f'[data-film-player="{key}"]')
             assert player.is_visible()
             page.wait_for_function("key => document.querySelector('[data-film-player='+key+']').readyState >= 1",arg=key,timeout=20000)
-            assert player.evaluate("(v)=>v.paused && v.duration > 0")
-            # Exercise playback without audible sound in CI.
-            player.evaluate("async v => { v.muted = true; await v.play(); }")
-            page.wait_for_function("key => document.querySelector('[data-film-player='+key+']').currentTime > 0",arg=key)
+            # Require actual playback from the single visitor click, without forcing play or muting.
+            page.wait_for_function("key => { const v=document.querySelector('[data-film-player='+key+']'); return !v.paused && v.currentTime > 0 && v.duration > 0 && !v.muted; }",arg=key,timeout=20000)
             page.locator("#film-dialog .close").click()
             assert player.evaluate("(v)=>v.paused")
             page.wait_for_function("key => document.activeElement?.dataset.film === key",arg=key)
@@ -152,7 +150,12 @@ with sync_playwright() as p:
             trigger = page.locator(f'[data-film="{key}"]')
             trigger.tap() if touch else trigger.click()
             assert page.locator("#film-dialog").is_visible()
-            page.locator("#film-dialog .close").click()
+            page.wait_for_function("key => { const v=document.querySelector('[data-film-player='+key+']'); return !v.paused && v.currentTime > 0; }",arg=key,timeout=20000)
+            if key == "kim":
+                page.keyboard.press("Escape")
+            else:
+                page.locator("#film-dialog .close").click()
+            assert page.locator(f'[data-film-player="{key}"]').evaluate("(v)=>v.paused")
             page.wait_for_function("key => document.activeElement?.dataset.film === key",arg=key)
         for key in ("property","green","paving","all"):
             trigger = page.locator(f'[data-gallery="{key}"]')

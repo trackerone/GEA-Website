@@ -20,7 +20,7 @@
   if (filmDialog) {
     const players = [...filmDialog.querySelectorAll("video")];
     const status = filmDialog.querySelector("#film-status");
-    let filmOpener, currentFilm;
+    let filmOpener, currentFilm, filmRequest = 0;
     function prepare(player) {
       if (player.preload === "none") player.preload = "metadata";
     }
@@ -40,6 +40,7 @@
       button.addEventListener("pointerdown",warm,{passive:true});
       button.addEventListener("focus",warm);
       button.addEventListener("click",() => {
+        const request = ++filmRequest;
         filmOpener = button;
         currentFilm = player;
         players.forEach(p => { p.pause(); p.hidden = p !== player; });
@@ -47,13 +48,20 @@
         filmDialog.querySelector("#film-title").textContent = player.dataset.title;
         prepare(player);
         filmDialog.showModal();
-        // Open paused: the visitor starts playback with native controls.
+        // Start directly within the visitor’s click, preserving browser user activation.
+        player.currentTime = 0;
+        player.play().catch(err => {
+          if (request !== filmRequest || !filmDialog.open || currentFilm !== player) return;
+          status.textContent = err.name === "NotAllowedError"
+            ? "Tryk på afspil, hvis din browser blokerer automatisk start."
+            : "Filmen kunne ikke starte. Prøv afspilningsknappen.";
+        });
       });
       player.addEventListener("error",() => {
         if (filmDialog.open && currentFilm === player) status.textContent = "Filmen kunne ikke indlæses. Prøv igen.";
       });
     });
-    function pauseFilms() { players.forEach(p => p.pause()); }
+    function pauseFilms() { ++filmRequest; players.forEach(p => p.pause()); }
     filmDialog.querySelector(".close").addEventListener("click",() => { pauseFilms(); filmDialog.close(); });
     filmDialog.addEventListener("cancel",pauseFilms);
     filmDialog.addEventListener("close",() => {

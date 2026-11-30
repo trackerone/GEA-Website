@@ -1,4 +1,4 @@
-# GEA Website — MASTER v1.10
+# GEA Website — MASTER v1.11
 Status: arbejdsgrundlag, afventer endelig godkendelse af Kim
 Dato: 2026-11-29
 
@@ -34,7 +34,7 @@ Kontakt skal være tilgængelig direkte på alle primære sider. Korteste mulige
 - Forsidens kerneindhold og primære handling skal kunne ses uden scrolling på almindelige desktopskærme. Ingen tvungen viewport-låsning eller beskæring af nødvendigt indhold. Mobil må scrolle naturligt.
 - God læsbarhed, tydelig navigation, responsivitet og tilgængelighed.
 
-- To godkendte film: Mød Kim (ca. 40 sek.) ved heroens kontaktknap og på Om GEA; anlægsfilm (ca. 20 sek.) ved siden af Mød Kim på forsiden og på ydelsessiden. Begge filmknapper skal være synlige og må ikke overlappe gallerikort. Åbnes i videodialog med native kontroller, uden automatisk lyd, uden ny underside eller eksterne videoplatforme. Direkte MP4-hosting; metadata forberedes efter forsiden, undtagen ved datasparetilstand/langsom forbindelse. Lukning stopper afspilning. Begge film er obligatoriske ved build; publicering må ikke gennemføres med manglende film. Bevar tidligere versionshash-assets for cachede HTML-sider, og gentag galleriernes og filmenes browsertests på den publicerede URL.
+- To godkendte film: Mød Kim (ca. 40 sek.) ved heroens kontaktknap og på Om GEA; anlægsfilm (ca. 20 sek.) ved siden af Mød Kim på forsiden og på ydelsessiden. Begge filmknapper skal være synlige og må ikke overlappe gallerikort. Åbnes i videodialog med native kontroller og starter fra begyndelsen med lyd direkte ved brugerens aktive klik på filmknappen. Ingen automatisk afspilning ved sideindlæsning. Ved browserblokering bevares manuel afspilning. Ingen ny underside eller eksterne videoplatforme. Direkte MP4-hosting; metadata forberedes efter forsiden, undtagen ved datasparetilstand/langsom forbindelse. Lukning stopper afspilning. Begge film er obligatoriske ved build; publicering må ikke gennemføres med manglende film. Bevar tidligere versionshash-assets for cachede HTML-sider, og gentag galleriernes og filmenes browsertests på den publicerede URL.
 
 ## 5. Kontakt og konvertering
 Need-to-have: fungerende kontaktformular i produktion, klikbar telefon/e-mail, tydelig kontaktknap, spambeskyttelse, validering, fejl- og succesbeskeder. Felter: navn, e-mail, telefon, virksomhed, besked; foreslåede supplerende felter: postnummer og ydelse. Minimer persondata.
