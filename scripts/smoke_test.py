@@ -3,7 +3,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 from pathlib import Path
 from threading import Thread
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
 import shutil
 import os
 import time
@@ -54,7 +54,14 @@ with sync_playwright() as p:
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (name,path,"horizontal overflow")
             for image in page.locator("img").all():
                 image.scroll_into_view_if_needed()
-                assert image.evaluate("(i) => i.complete && i.naturalWidth > 0"), (name,path,"image failed")
+                try:
+                    page.wait_for_function(
+                        "(i) => i.complete && i.naturalWidth > 0",
+                        arg=image.element_handle(), timeout=15000
+                    )
+                except PlaywrightTimeout as exc:
+                    details = image.evaluate("(i) => ({src:i.currentSrc || i.src, complete:i.complete, naturalWidth:i.naturalWidth, loading:i.loading})")
+                    raise AssertionError((name,path,"image failed to load within 15 seconds",details)) from exc
         assert page.goto(base+"index.html").ok
         assert page.locator('meta[name="gea-build"]').get_attribute("content") == os.environ.get("GITHUB_SHA",page.locator('meta[name="gea-build"]').get_attribute("content"))
         for key in ("kim","anlaeg"):
@@ -156,7 +163,7 @@ with sync_playwright() as p:
             page.locator("#gallery .close").click()
             assert not page.locator("#gallery").is_visible()
         assert not errors,errors
-        print(name,"homepage height",page.evaluate("document.documentElement.scrollHeight"),"viewport",h)
+        print(name,"galleries and both films passed; homepage height",page.evaluate("document.documentElement.scrollHeight"),"viewport",h,flush=True)
         page.close()
     browser.close()
 if server:
