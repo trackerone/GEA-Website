@@ -8,6 +8,8 @@ import shutil
 import os
 import time
 from urllib.request import urlopen
+from hashlib import sha256
+from gallery import FOLDERS, EXTENSIONS
 
 root = Path(__file__).resolve().parents[1]
 # Serve under the actual project-style URL prefix to catch root-relative links.
@@ -90,7 +92,20 @@ with sync_playwright() as p:
         assert "Hovedvejen 7, 5500 Middelfart" in page.locator("footer").inner_text()
         # Verify the initial gallery pictures are requested before any gallery is opened.
         data = page.evaluate("JSON.parse(document.querySelector('#gallery-data').textContent)")
-        priority = list(dict.fromkeys(data[k][i] for k in ("property","green","paving","all") for i in (0,1)))
+        # Independently compare every published entry and visible count against the source folders.
+        expected = {}
+        for key, folder in FOLDERS.items():
+            files = sorted((root / "assets/gallery" / folder).iterdir(), key=lambda p:(p.name.casefold(),p.name))
+            expected[key] = ["images/gallery-" + sha256(f.read_bytes()).hexdigest()[:24] + ".webp"
+                             for f in files if f.is_file() and not f.name.startswith(".") and f.suffix.lower() in EXTENSIONS]
+        expected["all"] = list(dict.fromkeys(url for urls in expected.values() for url in urls))
+        del expected["shared"]
+        assert data == expected, (name,"gallery differs from folders")
+        for key in ("property","green","paving"):
+            count = len(expected[key])
+            label = f"{count} billede" if count == 1 else f"{count} billeder"
+            assert page.locator(f'[data-gallery="{key}"] .gallery-badge').inner_text() == "▧ Se " + label
+        priority = list(dict.fromkeys(url for k in ("property","green","paving","all") for url in data[k][:2]))
         page.wait_for_function("urls => urls.every(url => performance.getEntriesByName(new URL(url,location.href).href).length > 0)",arg=priority,timeout=15000)
         print(name,"gallery priority images loaded before click",len(priority))
         for group in ("property","green","paving","all"):
@@ -102,20 +117,31 @@ with sync_playwright() as p:
                 target.tap() if touch else target.click()
             assert page.locator("#gallery").is_visible()
             assert page.url == base+"index.html"
+            if not data[group]:
+                assert page.locator("#gallery-count").inner_text() == "0 / 0"
+                assert page.locator("[data-gallery-next]").is_disabled()
+                assert "ingen billeder" in page.locator("#gallery-error").inner_text()
+                page.keyboard.press("Escape")
+                assert not page.locator("#gallery").is_visible()
+                continue
             image=page.locator(".gallery-stage img")
             image.wait_for()
             page.wait_for_function("document.querySelector('.gallery-stage img')?.naturalWidth > 0")
             page.wait_for_function("url => document.querySelector('.gallery-stage').dataset.currentImage === url",arg=data[group][0])
             assert page.locator("#gallery-count").inner_text().startswith("1 / ")
             height = page.locator(".gallery-stage").bounding_box()["height"]
-            page.locator("[data-gallery-next]").click()
-            assert page.locator(".gallery-stage img").count() == 1
-            page.wait_for_function("url => document.querySelector('.gallery-stage').dataset.currentImage === url",arg=data[group][1])
-            assert page.locator("#gallery-count").inner_text().startswith("2 / ")
-            assert abs(page.locator(".gallery-stage").bounding_box()["height"] - height) < 1
-            page.keyboard.press("ArrowLeft")
-            page.wait_for_function("url => document.querySelector('.gallery-stage').dataset.currentImage === url",arg=data[group][0])
-            assert page.locator("#gallery-count").inner_text().startswith("1 / ")
+            if len(data[group]) > 1:
+                page.locator("[data-gallery-next]").click()
+                assert page.locator(".gallery-stage img").count() == 1
+                page.wait_for_function("url => document.querySelector('.gallery-stage').dataset.currentImage === url",arg=data[group][1])
+                assert page.locator("#gallery-count").inner_text().startswith("2 / ")
+                assert abs(page.locator(".gallery-stage").bounding_box()["height"] - height) < 1
+                page.keyboard.press("ArrowLeft")
+                page.wait_for_function("url => document.querySelector('.gallery-stage').dataset.currentImage === url",arg=data[group][0])
+                assert page.locator("#gallery-count").inner_text().startswith("1 / ")
+            else:
+                assert page.locator("[data-gallery-next]").is_disabled()
+                assert page.locator("[data-gallery-prev]").is_disabled()
             page.keyboard.press("Escape")
             assert not page.locator("#gallery").is_visible()
             assert trigger.evaluate("(el)=>el===document.activeElement")
@@ -162,7 +188,10 @@ with sync_playwright() as p:
             target = trigger if key == "all" else trigger.locator(".gallery-cover img")
             target.tap() if touch else target.click()
             assert page.locator("#gallery").is_visible()
-            page.wait_for_function("url => document.querySelector('.gallery-stage').dataset.currentImage === url",arg=data[key][0])
+            if data[key]:
+                page.wait_for_function("url => document.querySelector('.gallery-stage').dataset.currentImage === url",arg=data[key][0])
+            else:
+                assert page.locator("#gallery-count").inner_text() == "0 / 0"
             page.locator("#gallery .close").click()
             assert not page.locator("#gallery").is_visible()
         assert not errors,errors

@@ -2,7 +2,7 @@ name: Build and deploy GEA preview
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'scripts/build_site.py', 'scripts/smoke_test.py', '.github/workflows/pages.yml', 'assets/images/originals/**', 'assets/videos/**']
+    paths: ['site/**', 'scripts/build_site.py', 'scripts/gallery.py', 'scripts/test_gallery.py', 'scripts/smoke_test.py', '.github/workflows/pages.yml', 'assets/images/originals/**', 'assets/videos/**', 'assets/gallery/**', 'docs/gallery-legacy-aliases.json']
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,6 +22,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install Pillow playwright
+      - run: python scripts/test_gallery.py
       - run: python scripts/build_site.py
       - run: python -m playwright install --with-deps chromium
       - run: python scripts/smoke_test.py
@@ -53,7 +54,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install playwright
+      - run: pip install Pillow playwright
       - run: python -m playwright install --with-deps chromium
       - run: python scripts/smoke_test.py
         env:

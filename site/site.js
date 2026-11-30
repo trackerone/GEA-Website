@@ -75,6 +75,7 @@
     const stage = gallery.querySelector(".gallery-stage");
     const count = gallery.querySelector("#gallery-count");
     const error = gallery.querySelector("#gallery-error");
+    const controls = [...gallery.querySelectorAll("[data-gallery-prev], [data-gallery-next]")];
     const titles = {property:"Ejendomsservice",green:"Grøn pleje",paving:"Anlæg & brolægning",all:"GEA – hele galleriet"};
     const data = JSON.parse(document.querySelector("#gallery-data").textContent);
     const priority = [...new Set(["property","green","paving","all"].flatMap(key => data[key].slice(0,2)))];
@@ -184,12 +185,19 @@
       button.addEventListener("click", () => {
         galleryOpener = button;
         photos = data[button.dataset.gallery] || [];
-        if (!photos.length) return;
+        ++imageRequest;
         stage.replaceChildren();
         delete stage.dataset.currentImage;
         error.textContent = "";
-        count.textContent = "1 / " + photos.length;
+        count.textContent = photos.length ? "1 / " + photos.length : "0 / 0";
         gallery.querySelector("#gallery-title").textContent = titles[button.dataset.gallery];
+        controls.forEach(control => { control.disabled = photos.length < 2; });
+        if (!photos.length) {
+          stage.removeAttribute("aria-busy");
+          error.textContent = "Der er endnu ingen billeder i dette galleri.";
+          gallery.showModal();
+          return;
+        }
         // Show the existing cover if the visitor opens before the preload finishes.
         const cover = button.querySelector(".gallery-cover img") ||
           document.querySelector('[data-gallery="property"] .gallery-cover img');

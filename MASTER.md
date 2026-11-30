@@ -1,6 +1,6 @@
-# GEA Website — MASTER v1.11
+# GEA Website — MASTER v1.12
 Status: arbejdsgrundlag, afventer endelig godkendelse af Kim
-Dato: 2026-11-29
+Dato: 2026-12-01
 
 ## 1. Formål
 Redesign g-e-a.dk til en moderne, troværdig og hurtig virksomhedshjemmeside på 2027-niveau. Primært mål: kvalificerede henvendelser fra erhvervskunder og faste serviceaftaler. Erhverv og private er begge målgrupper; faste serviceaftaler er det primære salgsbudskab. GEA positioneres som regional servicevirksomhed, der ønsker at servicere hele Region Syddanmark, med adresser i Vejle og Middelfart; de afgrænser ikke markedet.
@@ -14,7 +14,7 @@ Redesign g-e-a.dk til en moderne, troværdig og hurtig virksomhedshjemmeside på
 
 ## 3. Indhold og informationsarkitektur
 Tre primære, sidestillede forretningsområder i hele Region Syddanmark: ejendomsservice (herunder faste serviceaftaler), grøn pleje og gråt anlæg (brolægning og anlægsarbejde). Gravearbejde indgår i gråt anlæg, hvor det er en dokumenteret ydelse. Brolægning og anlægsarbejde må ikke behandles som sekundære ydelser i navigation, visuel prioritering, indhold eller SEO. Den godkendte H1 og det centrale budskab om faste serviceaftaler bevares.
-Arbejdshypotese: højst tre primære sider plus privatlivspolitik. Ingen separat kontaktside eller galleriside. Forsidens tre kompetencebilleder åbner hvert sit galleri i en tilgængelig billeddialog; samlet galleri kan også åbnes direkte fra samme sektion. Hele kompetencekortet (billede, overskrift og beskrivelse) åbner samme galleri; ydelsessiden tilgås via hovedmenuen. Ingen navigation væk fra forsiden ved klik på kort. Pile, swipe, tastaturnavigation, billedtæller og lukning tilbage til samme sted. Forindlæs galleriernes første billeder kort efter forsiden, derefter øvrige billeder i baggrunden med begrænset samtidighed. Respektér datasparetilstand og langsomme forbindelser. Behold det gamle billede indtil det nye er klar, og fasthold visningsfeltets størrelse.
+Arbejdshypotese: højst tre primære sider plus privatlivspolitik. Ingen separat kontaktside eller galleriside. Forsidens tre kompetencebilleder åbner hvert sit galleri i en tilgængelig billeddialog; samlet galleri kan også åbnes direkte fra samme sektion. Hele kompetencekortet (billede, overskrift og beskrivelse) åbner samme galleri; ydelsessiden tilgås via hovedmenuen. Ingen navigation væk fra forsiden ved klik på kort. Pile, swipe, tastaturnavigation, billedtæller og lukning tilbage til samme sted. Forindlæs galleriernes første billeder kort efter forsiden, derefter øvrige billeder i baggrunden med begrænset samtidighed. Respektér datasparetilstand og langsomme forbindelser. Behold det gamle billede indtil det nye er klar, og fasthold visningsfeltets størrelse. Kim administrerer kompetencegallerier via tre mapper under assets/gallery: ejendomsservice, groen-pleje og anlaeg-brolaegning. Fællesmappen faelles indeholder kun billeder uden sikker kategorisering. Alle gyldige JPG/JPEG, PNG og WebP-filer i mapperne indgår automatisk; rækkefølge efter filnavn, optimerede WebP-derivater, tællere fra de faktiske mapper, samlet galleri uden dubletter. Upload, sletning eller omdøbning udløser automatisk build og GitHub Pages-publicering. Forsidekortets faste forsidebilleder og hero er separate fra gallerierne. Tomme og enkeltbilledgallerier understøttes. Originalarkivet ændres ikke.
 | Side | Indhold |
 | --- | --- |
 | Forside | Værditilbud, erhvervsservice, faste aftaler, geografisk dækning, kort ydelsesoverblik, udvalgte billeder og verificeret social proof, direkte kontakt |
@@ -58,5 +58,5 @@ GitHub Pages er statisk: testformular må ikke foregive afsendelse. Produktionsl
 - Bekræft kontaktdata, CVR, historie, eventuelle garantier og navngivne kundereferencer mod Kim. Sponsoratet er allerede bekræftet. Trustpilot-tal hentes fra den offentlige profil; ingen yderligere bekræftelse fra Kim kræves. Trustpilot viser en ældre Odense-adresse, som ikke skal genbruges på hjemmesiden; anbefal at GEA opdaterer profilen til den bekræftede Vejle-adresse.
 - Afklar vinterservice og konkrete serviceaftaler. Regionalt dækningsmål er bekræftet; eventuelle praktiske begrænsninger på specifikke opgaver afklares med Kim.
 - Visuel vurdering og kategorisering af de importerede billeder; tredjepartslogoer er ikke automatisk GEA-ejede.
-- GitHub Pages skal aktiveres og testadressen verificeres.
+- GitHub Pages er aktiveret og live-testes automatisk; produktionshosting er endnu ikke valgt.
 - Kontaktformularens produktionsintegration og endelig hosting er ikke besluttet.

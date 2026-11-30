@@ -35,33 +35,16 @@ for name, source in photos.items():
             copy.save(OUT / "images" / f"{name}-{width}.webp", "WEBP", quality=82, method=6)
             widths[(name,width)] = copy.width
 
-# The legacy service pages provide the provisional gallery categories.
-# Include the previous gallery's photos in the combined gallery, not its logos.
-manifest = json.loads((ROOT / "docs/image-import.json").read_text(encoding="utf-8"))
-gallery_sources = {}
-for entry in manifest["files"]:
-    relative = entry["file"].split("assets/images/originals/", 1)[1]
-    if Path(relative).suffix.lower() in (".jpg", ".jpeg", ".webp"):
-        gallery_sources.setdefault(relative, set()).update(entry["pages"])
-category_pages = {"property": "/ejendomsservice/", "green": "/pleje-og-vedligehold/", "paving": "/brolaegning/"}
-gallery_groups = {}
-for category, slug in category_pages.items():
-    gallery_groups[category] = list(dict.fromkeys([photos[category]] + sorted(
-        path for path, pages in gallery_sources.items() if any(slug in page for page in pages))))
-gallery_groups["all"] = list(dict.fromkeys(
-    [path for group in gallery_groups.values() for path in group] +
-    sorted(path for path, pages in gallery_sources.items() if any("/galleri/" in page for page in pages))))
-gallery_files = {}
-for index, source in enumerate(gallery_groups["all"], 1):
-    filename = f"gallery-{index:02d}.webp"
-    with Image.open(originals / source) as original:
-        image = ImageOps.exif_transpose(original).convert("RGB")
-        image.thumbnail((1440, 1440), Image.Resampling.LANCZOS)
-        image.save(OUT / "images" / filename, "WEBP", quality=82, method=4)
-    gallery_files[source] = "images/" + filename
-gallery_data = {group: [gallery_files[source] for source in sources] for group, sources in gallery_groups.items()}
+# Gallery content is controlled entirely by the editable folders.
+from gallery import build_gallery
+legacy_aliases = json.loads((ROOT / "docs/gallery-legacy-aliases.json").read_text(encoding="utf-8"))
+gallery_data = build_gallery(ROOT / "assets/gallery", OUT / "images", legacy_aliases)
 (OUT / "gallery.json").write_text(json.dumps(gallery_data), encoding="utf-8")
 print("Gallery:", {key:len(value) for key,value in gallery_data.items()})
+
+def photo_count(key):
+    count = len(gallery_data[key])
+    return f"{count} billede" if count == 1 else f"{count} billeder"
 
 for name, source, size in [
     ("logo.png", "2025/02/GEA-Logo-fuld-transparant.png", 400),
@@ -186,7 +169,7 @@ services = [
     ("green","leaf","Grøn pleje","Pleje og vedligeholdelse af grønne områder.","groen-pleje"),
     ("paving","paving","Anlæg & brolægning","Gråt anlæg, belægninger og anlægsarbejde.","anlaeg"),
 ]
-cards = "".join(f'<article class="service-card"><button type="button" class="gallery-trigger" data-gallery="{photo}" aria-label="Åbn galleri: {escape(name)}" aria-haspopup="dialog"><span class="gallery-cover">{img(photo)}<span class="gallery-badge" aria-hidden="true">▧ Se {len(gallery_data[photo])} billeder</span></span><span class="card-copy">{icon(symbol)}<span class="card-text"><span class="card-title">{escape(name)}</span><span class="card-description">{escape(desc)}</span></span><span class="card-arrow" aria-hidden="true">↗</span></span></button>' + "</article>" for photo,symbol,name,desc,anchor in services)
+cards = "".join(f'<article class="service-card"><button type="button" class="gallery-trigger" data-gallery="{photo}" aria-label="Åbn galleri: {escape(name)} – {photo_count(photo)}" aria-haspopup="dialog"><span class="gallery-cover">{img(photo)}<span class="gallery-badge" aria-hidden="true">▧ Se {photo_count(photo)}</span></span><span class="card-copy">{icon(symbol)}<span class="card-text"><span class="card-title">{escape(name)}</span><span class="card-description">{escape(desc)}</span></span><span class="card-arrow" aria-hidden="true">↗</span></span></button>' + "</article>" for photo,symbol,name,desc,anchor in services)
 gallery_dialog = """
 <dialog id="gallery" aria-labelledby="gallery-title">
   <div class="dialog-head"><h2 id="gallery-title">Galleri</h2><button type="button" class="close" aria-label="Luk galleri">×</button></div>
