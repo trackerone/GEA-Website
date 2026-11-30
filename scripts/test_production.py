@@ -1,0 +1,182 @@
+"""Test the actual PHP package and SMTP transport, using temporary media and a local TLS mail server."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import email
+import json
+import shutil
+import socket
+import ssl
+import subprocess
+import time
+from urllib.request import urlopen
+from urllib.error import HTTPError
+from PIL import Image
+from aiosmtpd.controller import Controller
+from aiosmtpd.smtp import AuthResult, LoginPassword
+from playwright.sync_api import sync_playwright
+
+ROOT=Path(__file__).resolve().parents[1]
+def port():
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1",0))
+        return sock.getsockname()[1]
+
+class Mailbox:
+    messages=[]
+    reject=False
+    async def handle_DATA(self, server, session, envelope):
+        if self.reject:
+            return "550 Test rejection"
+        self.messages.append((envelope.mail_from,envelope.rcpt_tos,envelope.content))
+        return "250 Accepted by local test server"
+
+def auth(server, session, envelope, mechanism, auth_data):
+    valid=isinstance(auth_data,LoginPassword) and auth_data.login==b"gea-test" and auth_data.password==b"test-password"
+    return AuthResult(success=valid,handled=False)
+
+with TemporaryDirectory() as temp:
+    temp=Path(temp)
+    package=temp/"package"
+    shutil.copytree(ROOT/"production-package",package)
+    private=package/"gea-private"
+    cert=temp/"cert.pem"
+    key=temp/"key.pem"
+    subprocess.run(["openssl","req","-x509","-newkey","rsa:2048","-nodes","-days","1","-subj","/CN=127.0.0.1","-addext","subjectAltName=IP:127.0.0.1","-keyout",str(key),"-out",str(cert)],check=True,capture_output=True)
+    context=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    context.load_cert_chain(cert,key)
+    mailbox=Mailbox()
+    smtp_port=port()
+    smtp=Controller(mailbox,hostname="127.0.0.1",port=smtp_port,tls_context=context,require_starttls=True,auth_required=True,authenticator=auth)
+    smtp.start()
+    web_port=port()
+    base=f"http://127.0.0.1:{web_port}/"
+    log=(temp/"php.log").open("w+")
+    server=subprocess.Popen(["php","-d",f"openssl.cafile={cert}","-d","display_errors=0","-S",f"127.0.0.1:{web_port}","-t",str(package/"public_html")],stdout=log,stderr=log)
+    try:
+        for attempt in range(50):
+            try:
+                with urlopen(base,timeout=2) as res:
+                    assert res.status==200
+                break
+            except OSError:
+                time.sleep(.1)
+        else:
+            raise RuntimeError("PHP server unavailable")
+        with sync_playwright() as p:
+            browser=p.chromium.launch()
+            for device,options in [("desktop",{"viewport":{"width":1440,"height":900}}),("mobile",dict(p.devices["Pixel 7"]))]:
+                page=browser.new_page(**options,reduced_motion="reduce")
+                errors=[]
+                page.on("pageerror",lambda e: errors.append(str(e)))
+                assert page.goto(base).ok
+                assert "noindex" in page.locator('meta[name="robots"]').get_attribute("content")
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                data=page.evaluate("JSON.parse(document.querySelector('#gallery-data').textContent)")
+                for group in ("property","green","paving","all"):
+                    trigger=page.locator(f'[data-gallery="{group}"]')
+                    if group!="all":
+                        n=len(data[group])
+                        assert trigger.locator(".gallery-badge").inner_text()==f"▧ Se {n} billeder"
+                    trigger.click() if device=="desktop" else trigger.tap()
+                    assert page.locator("#gallery").is_visible()
+                    page.wait_for_function("url=>document.querySelector('.gallery-stage').dataset.currentImage===url",arg=data[group][0],timeout=20000)
+                    assert page.locator(".gallery-stage img").evaluate("i=>i.naturalWidth>0")
+                    page.locator("[data-gallery-next]").click()
+                    page.wait_for_function("url=>document.querySelector('.gallery-stage').dataset.currentImage===url",arg=data[group][1],timeout=20000)
+                    page.locator("#gallery .close").click()
+                    assert not page.locator("#gallery").is_visible()
+                for film in ("kim","anlaeg"):
+                    trigger=page.locator(f'[data-film="{film}"]')
+                    trigger.click() if device=="desktop" else trigger.tap()
+                    player=page.locator(f'[data-film-player="{film}"]')
+                    page.wait_for_function("key=>{const v=document.querySelector('[data-film-player='+key+']'); return !v.paused && v.currentTime>0 && !v.muted}",arg=film,timeout=20000)
+                    page.locator("#film-dialog .close").click()
+                    assert player.evaluate("v=>v.paused")
+                for path in ("ydelser.php","om-gea.php","privatliv.php"):
+                    assert page.goto(base+path).ok
+                    assert page.locator("h1").count()==1
+                assert not errors,errors
+                page.close()
+                print(device,"PHP galleries, films and pages passed",flush=True)
+            page=browser.new_page()
+            page.goto(base)
+            def gallery():
+                return page.evaluate("JSON.parse(document.querySelector('#gallery-data').textContent)")
+            before=gallery()
+            file=private/"gallery/ejendomsservice/000-ci-test.png"
+            Image.new("RGB",(1800,1200),"red").save(file)
+            page.reload()
+            added=gallery()
+            assert len(added["property"])==len(before["property"])+1
+            assert len(added["all"])==len(before["all"])+1
+            assert page.locator('[data-gallery="property"] .gallery-badge').inner_text()==f"▧ Se {len(added['property'])} billeder"
+            first=added["property"][0]
+            with urlopen(base+first) as res:
+                assert res.headers.get_content_type()=="image/webp"
+                from io import BytesIO
+                with Image.open(BytesIO(res.read())) as photo:
+                    assert max(photo.size)==1440
+            Image.new("RGB",(100,100),"blue").save(file)
+            page.reload()
+            changed=gallery()
+            assert len(changed["property"])==len(added["property"])
+            assert changed["property"][0]!=first
+            file.unlink()
+            page.reload()
+            assert gallery()==before
+            for path in [first,"gallery-image.php?g=property&f=..%2Fconfig.php&v=x","gea-private/config.example.php"]:
+                try:
+                    urlopen(base+path)
+                    raise AssertionError("Unexpected public resource "+path)
+                except HTTPError as exc:
+                    assert exc.code==404
+            print("SFTP-style additions, replacements, deletions, counts, WebP and path isolation passed",flush=True)
+            # Exercise the actual browser form; mail is disabled until configured.
+            page.locator(".hero-btn").click()
+            def fill():
+                page.locator('[name="name"]').fill("CI test")
+                page.locator('[name="email"]').fill("customer@example.invalid")
+                page.locator('[name="message"]').fill("Testbesked – ingen virkelig modtager.")
+            def send(expected):
+                with page.expect_response(lambda response: response.url.endswith("/contact.php")) as response:
+                    page.locator('#contact-form button[type="submit"]').click()
+                assert response.value.status==expected,response.value.text()
+                page.wait_for_function("()=>!document.querySelector('#contact-form button[type=submit]').disabled")
+                return response.value.json()
+            fill()
+            assert not send(503)["ok"]
+            assert not mailbox.messages
+            # Only modify the disposable copy, never the distribution package.
+            (private/"config.php").write_text("<?php return ['contact_enabled'=>true,'rate_secret'=>'ci-only-secret-not-for-production-123456789','recipient'=>'gea@example.invalid','smtp'=>['host'=>'127.0.0.1','port'=>"+str(smtp_port)+",'username'=>'gea-test','password'=>'test-password','from'=>'gea@example.invalid']];")
+            assert send(200)["ok"]
+            assert len(mailbox.messages)==1
+            sender,recipients,content=mailbox.messages[0]
+            assert sender=="gea@example.invalid" and recipients==["gea@example.invalid"]
+            msg=email.message_from_bytes(content)
+            assert msg["Reply-To"]=="customer@example.invalid"
+            assert "CI test" in msg.get_payload(decode=True).decode("utf-8")
+            fill()
+            # Honeypot and CSRF must reject before any SMTP submission.
+            page.locator('[name="website"]').evaluate("(el)=>el.value='spam'")
+            assert not send(422)["ok"]
+            page.locator('[name="website"]').evaluate("(el)=>el.value=''")
+            csrf=page.locator('[name="csrf"]').input_value()
+            page.locator('[name="csrf"]').evaluate("(el)=>el.value='bad'")
+            assert not send(403)["ok"]
+            page.locator('[name="csrf"]').evaluate("(el,value)=>el.value=value",csrf)
+            mailbox.reject=True
+            assert not send(502)["ok"]
+            assert not send(502)["ok"]
+            assert not send(429)["ok"]
+            assert len(mailbox.messages)==1
+            print("TLS SMTP acceptance, reply-to, disabled transport, CSRF, honeypot, SMTP rejection and rate limiting passed",flush=True)
+            browser.close()
+    except Exception:
+        log.seek(0)
+        print(log.read()[-6000:])
+        raise
+    finally:
+        server.terminate()
+        server.wait(timeout=10)
+        log.close()
+        smtp.stop()

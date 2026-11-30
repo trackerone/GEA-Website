@@ -1,0 +1,47 @@
+name: Build and test standalone GEA package
+on:
+  push:
+    branches: [main]
+    paths: ['production/**', 'scripts/build_production.py', 'scripts/test_production.py', 'scripts/build_site.py', 'scripts/gallery.py', 'site/**', 'assets/gallery/**', 'assets/images/originals/**', 'assets/videos/**', '.github/workflows/production.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gea-production-package
+  cancel-in-progress: true
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: gd, exif, openssl, fileinfo, mbstring
+          tools: composer:v2
+          coverage: none
+      - run: pip install Pillow playwright aiosmtpd
+      - run: python scripts/test_gallery.py
+      - run: python scripts/build_site.py
+      - run: python scripts/build_production.py
+      - run: composer install --no-dev --prefer-dist --no-interaction --working-dir=production-package/gea-private
+      - run: composer audit --no-dev --working-dir=production-package/gea-private
+      - run: find production-package -name '*.php' -not -path '*/vendor/*' -print0 | xargs -0 -n1 php -l
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/test_production.py
+      - name: Package clean installation
+        run: |
+          test ! -e production-package/gea-private/config.php
+          test ! -e production-package/gea-private/state
+          cd production-package
+          zip -qr ../gea-simply-installation.zip public_html gea-private INSTALLATION.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gea-simply-installation
+          path: gea-simply-installation.zip
+          if-no-files-found: error
