@@ -1,4 +1,4 @@
-# GEA Website — MASTER v1.13
+# GEA Website — MASTER v1.14
 Status: arbejdsgrundlag, afventer endelig godkendelse af Kim
 Dato: 2026-12-01
 
@@ -38,7 +38,7 @@ Kontakt skal være tilgængelig direkte på alle primære sider. Korteste mulige
 
 ## 5. Kontakt og konvertering
 Need-to-have: fungerende kontaktformular i produktion, klikbar telefon/e-mail, tydelig kontaktknap, spambeskyttelse, validering, fejl- og succesbeskeder. Felter: navn, e-mail, telefon, virksomhed, besked; foreslåede supplerende felter: postnummer og ydelse. Minimer persondata.
-GitHub Pages er statisk: testformular må ikke foregive afsendelse. Produktionsløsning til mail og spam afklares særskilt. Ingen nøgler eller persondata i repoet.
+GitHub Pages er statisk: testformular må ikke foregive afsendelse. M2-produktionspakken anvender PHP 8.3+, privat config.php, PHPMailer via Simply.com websmtp.simply.com:587 STARTTLS, konfigurerbar modtager (foreløbig info@g-e-a.dk), fast afsender og kundens adresse i Reply-To. Servervalidering, CSRF, honeypot og vedvarende begrænsning pr. pseudonymiseret IP og samlet. Kvittering på siden først ved SMTP-accept; ingen automatiske svarmails til ubekræftede adresser. Ingen nøgler eller persondata i repoet. Public_html og gea-private er separate; galleri, cache, konfiguration og mailbibliotek ligger uden for webroden. Produktionspakke bygges og testes særskilt, ingen automatisk produktionsdeploy.
 
 ## 6. SEO og migration
 - Prioritér ejendomsservice, erhvervsservice, faste serviceaftaler, grønne områder, anlægsgartner, brolægning og anlægsarbejde som primære søgeemner med regional relevans for hele Region Syddanmark. Beskriv naturligt dækning af Trekantområdet, Fyn, Sydvestjylland og Sønderjylland. Bynavne kan bruges som eksempler, ikke som påståede afdelinger eller dokumenterede kundecases. Ingen næsten identiske by- eller SEO-landingssider. Brug den bekræftede adresse i virksomhedsdata og Region Syddanmark som serviceområde (areaServed); ingen falske adresser eller løfter om lokal tilstedeværelse.
@@ -59,4 +59,4 @@ GitHub Pages er statisk: testformular må ikke foregive afsendelse. Produktionsl
 - Afklar vinterservice og konkrete serviceaftaler. Regionalt dækningsmål er bekræftet; eventuelle praktiske begrænsninger på specifikke opgaver afklares med Kim.
 - Visuel vurdering og kategorisering af de importerede billeder; tredjepartslogoer er ikke automatisk GEA-ejede.
 - GitHub Pages er aktiveret og live-testes automatisk. Bekræft webhotellets SFTP, PHP-version og GD/Imagick/WebP-understøttelse, og implementér og test selvstændig produktionsløsning før overdragelse. GitHub-baseret galleri er kun preview og må ikke være Kims driftsløsning.
-- Kontaktformularens produktionsintegration og endelig hosting er ikke besluttet.
+- Simply.com er valgt som målmiljø. Kontaktformularens SMTP-konto, faktiske afsendelse, modtageradresse, GDPR-/SEO-lanceringstjek og installationsgodkendelse udestår. M2-koden er en klargøringspakke, ikke en live-installation.
