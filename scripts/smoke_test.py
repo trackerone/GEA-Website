@@ -92,6 +92,26 @@ with sync_playwright() as p:
                 assert page.url == base+"index.html"
                 page.locator("#gallery .close").click()
                 assert not page.locator("#gallery").is_visible()
+        # Run film checks on all intended placements once the original MP4s exist.
+        for path, key in [("index.html","kim"),("index.html","anlaeg"),("om-gea.html","kim"),("ydelser.html","anlaeg")]:
+            filename = {"kim":"moed-kim.mp4","anlaeg":"anlaeg-brolaegning.mp4"}[key]
+            if not (root/"dist"/"videos"/filename).exists():
+                continue
+            assert page.goto(base+path).ok
+            trigger = page.locator(f'[data-film="{key}"]')
+            trigger.tap() if touch else trigger.click()
+            assert page.locator("#film-dialog").is_visible()
+            player = page.locator(f'[data-film-player="{key}"]')
+            assert player.is_visible()
+            page.wait_for_function("key => document.querySelector('[data-film-player='+key+']').readyState >= 1",arg=key,timeout=20000)
+            assert player.evaluate("(v)=>v.paused && v.duration > 0")
+            # Exercise playback without audible sound in CI.
+            player.evaluate("async v => { v.muted = true; await v.play(); }")
+            page.wait_for_function("key => document.querySelector('[data-film-player='+key+']').currentTime > 0",arg=key)
+            page.locator("#film-dialog .close").click()
+            assert player.evaluate("(v)=>v.paused")
+            assert trigger.evaluate("(el)=>el===document.activeElement")
+            assert page.url == base+path
         assert not errors,errors
         print(name,"homepage height",page.evaluate("document.documentElement.scrollHeight"),"viewport",h)
         page.close()

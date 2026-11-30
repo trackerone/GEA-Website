@@ -16,6 +16,50 @@
     document.querySelector("#form-status").textContent = "Formularen er valideret. Dette er en test – intet er sendt eller gemt.";
   });
 
+  const filmDialog = document.querySelector("#film-dialog");
+  if (filmDialog) {
+    const players = [...filmDialog.querySelectorAll("video")];
+    const status = filmDialog.querySelector("#film-status");
+    let filmOpener, currentFilm;
+    function prepare(player) {
+      if (player.preload === "none") player.preload = "metadata";
+    }
+    function warmFilms() {
+      if (navigator.connection?.saveData || /^(slow-2g|2g)$/.test(navigator.connection?.effectiveType || "")) return;
+      if (!document.hidden) players.forEach(prepare);
+    }
+    function scheduleFilms() { setTimeout(warmFilms, 1500); }
+    if (document.readyState === "complete") scheduleFilms();
+    else window.addEventListener("load",scheduleFilms,{once:true});
+    document.addEventListener("visibilitychange",warmFilms);
+    document.querySelectorAll("[data-film]").forEach(button => {
+      const player = players.find(p => p.dataset.filmPlayer === button.dataset.film);
+      if (!player) return;
+      const warm = () => prepare(player);
+      button.addEventListener("pointerenter",warm,{passive:true});
+      button.addEventListener("pointerdown",warm,{passive:true});
+      button.addEventListener("focus",warm);
+      button.addEventListener("click",() => {
+        filmOpener = button;
+        currentFilm = player;
+        players.forEach(p => { p.pause(); p.hidden = p !== player; });
+        status.textContent = "";
+        filmDialog.querySelector("#film-title").textContent = player.dataset.title;
+        prepare(player);
+        filmDialog.showModal();
+        // Open paused: the visitor starts playback with native controls.
+      });
+      player.addEventListener("error",() => {
+        if (filmDialog.open && currentFilm === player) status.textContent = "Filmen kunne ikke indlæses. Prøv igen.";
+      });
+    });
+    filmDialog.querySelector(".close").addEventListener("click",() => filmDialog.close());
+    filmDialog.addEventListener("close",() => {
+      players.forEach(p => { p.pause(); p.hidden = true; });
+      filmOpener?.focus();
+    });
+  }
+
   const gallery = document.querySelector("#gallery");
   if (gallery) {
     const stage = gallery.querySelector(".gallery-stage");

@@ -1,4 +1,4 @@
-# GEA Website — MASTER v1.8
+# GEA Website — MASTER v1.9
 Status: arbejdsgrundlag, afventer endelig godkendelse af Kim
 Dato: 2026-11-29
 
@@ -33,6 +33,8 @@ Kontakt skal være tilgængelig direkte på alle primære sider. Korteste mulige
 - Fuld bredde, sammenhængende layout.
 - Forsidens kerneindhold og primære handling skal kunne ses uden scrolling på almindelige desktopskærme. Ingen tvungen viewport-låsning eller beskæring af nødvendigt indhold. Mobil må scrolle naturligt.
 - God læsbarhed, tydelig navigation, responsivitet og tilgængelighed.
+
+- To godkendte film: Mød Kim (ca. 40 sek.) ved heroens kontaktknap og på Om GEA; anlægsfilm (ca. 20 sek.) som særskilt afspilningsknap på anlægskortet og ydelsessiden. Åbnes i videodialog med native kontroller, uden automatisk lyd, uden ny underside eller eksterne videoplatforme. Direkte MP4-hosting; metadata forberedes efter forsiden, undtagen ved datasparetilstand/langsom forbindelse. Lukning stopper afspilning. Filmknapper vises kun når de originale filer er uploadet.
 
 ## 5. Kontakt og konvertering
 Need-to-have: fungerende kontaktformular i produktion, klikbar telefon/e-mail, tydelig kontaktknap, spambeskyttelse, validering, fejl- og succesbeskeder. Felter: navn, e-mail, telefon, virksomhed, besked; foreslåede supplerende felter: postnummer og ydelse. Minimer persondata.

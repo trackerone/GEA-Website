@@ -2,7 +2,7 @@ name: Build and deploy GEA preview
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'scripts/build_site.py', 'scripts/smoke_test.py', '.github/workflows/pages.yml', 'assets/images/originals/**']
+    paths: ['site/**', 'scripts/build_site.py', 'scripts/smoke_test.py', '.github/workflows/pages.yml', 'assets/images/originals/**', 'assets/videos/**']
   workflow_dispatch:
 permissions:
   contents: read

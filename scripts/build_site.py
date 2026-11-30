@@ -115,6 +115,35 @@ contact = """
     <p role="status" id="form-status"></p>
   </form>
 </dialog>"""
+
+# Only expose film controls once the corresponding MP4 has been uploaded.
+film_specs = {
+    "kim": ("moed-kim.mp4", "Mød Kim", "0:40"),
+    "anlaeg": ("anlaeg-brolaegning.mp4", "Se anlægsfilm", "0:20"),
+}
+films = {}
+for key, (filename, title, duration) in film_specs.items():
+    source = ROOT / "assets/videos" / filename
+    if source.is_file():
+        (OUT / "videos").mkdir(exist_ok=True)
+        shutil.copyfile(source, OUT / "videos" / filename)
+        films[key] = (filename, title, duration)
+    else:
+        print("Film not yet uploaded:", filename)
+
+def film_button(key, extra_class=""):
+    if key not in films:
+        return ""
+    filename, title, duration = films[key]
+    return f'<button type="button" class="film-button {extra_class}" data-film="{key}" aria-haspopup="dialog"><span class="film-play" aria-hidden="true">▶</span> {title} <span class="film-duration">· {duration}</span></button>'
+
+def film_popup(body):
+    selected = {key: value for key, value in films.items() if f'data-film="{key}"' in body}
+    if not selected:
+        return ""
+    videos = "".join(f'<video hidden controls playsinline preload="none" data-film-player="{key}" data-title="{escape(title)}" aria-label="{escape(title)}"><source src="videos/{filename}" type="video/mp4">Din browser kan ikke afspille filmen. <a href="videos/{filename}">Åbn MP4</a>.</video>' for key,(filename,title,duration) in selected.items())
+    return f'<dialog id="film-dialog" aria-labelledby="film-title"><div class="dialog-head"><h2 id="film-title">Film fra GEA</h2><button type="button" class="close" aria-label="Luk film">×</button></div><div class="film-stage">{videos}</div><p id="film-status" role="status"></p></dialog>'
+
 def layout(title, description, body, page):
     return f"""<!doctype html>
 <html lang="da">
@@ -129,14 +158,14 @@ def layout(title, description, body, page):
 <a class="btn call" href="tel:+4528969860">{icon("phone")} Ring til Kim</a></header>
 {body}
 <footer class="footer"><div><strong>Skal vi se på jeres ejendom?</strong><a class="footer-phone" href="tel:+4528969860">28 96 98 60</a></div><div class="footer-contact"><button class="btn" data-contact>Få et tilbud <span aria-hidden="true">↗</span></button><a href="mailto:info@g-e-a.dk">info@g-e-a.dk</a></div><div class="address">GEA · Porschevej 14, 7100 Vejle<br>Hovedvejen 7, 5500 Middelfart<br><a href="privatliv.html">Privatliv &amp; kontakt</a> <span class="preview-label">· Testversion</span></div></footer>
-{contact}</body></html>"""
+{contact}{film_popup(body)}</body></html>"""
 
 services = [
     ("property","building","Ejendomsservice","Faste serviceaftaler til erhverv og private.","serviceaftaler"),
     ("green","leaf","Grøn pleje","Pleje og vedligeholdelse af grønne områder.","groen-pleje"),
     ("paving","paving","Anlæg & brolægning","Gråt anlæg, belægninger og anlægsarbejde.","anlaeg"),
 ]
-cards = "".join(f'<article class="service-card"><button type="button" class="gallery-trigger" data-gallery="{photo}" aria-label="Åbn galleri: {escape(name)}" aria-haspopup="dialog"><span class="gallery-cover">{img(photo)}<span class="gallery-badge" aria-hidden="true">▧ Se {len(gallery_data[photo])} billeder</span></span><span class="card-copy">{icon(symbol)}<span class="card-text"><span class="card-title">{escape(name)}</span><span class="card-description">{escape(desc)}</span></span><span class="card-arrow" aria-hidden="true">↗</span></span></button></article>' for photo,symbol,name,desc,anchor in services)
+cards = "".join(f'<article class="service-card"><button type="button" class="gallery-trigger" data-gallery="{photo}" aria-label="Åbn galleri: {escape(name)}" aria-haspopup="dialog"><span class="gallery-cover">{img(photo)}<span class="gallery-badge" aria-hidden="true">▧ Se {len(gallery_data[photo])} billeder</span></span><span class="card-copy">{icon(symbol)}<span class="card-text"><span class="card-title">{escape(name)}</span><span class="card-description">{escape(desc)}</span></span><span class="card-arrow" aria-hidden="true">↗</span></span></button>' + (film_button("anlaeg", "film-card-button") if photo == "paving" else "") + "</article>" for photo,symbol,name,desc,anchor in services)
 gallery_dialog = """
 <dialog id="gallery" aria-labelledby="gallery-title">
   <div class="dialog-head"><h2 id="gallery-title">Galleri</h2><button type="button" class="close" aria-label="Luk galleri">×</button></div>
@@ -158,7 +187,7 @@ home = f"""<main id="main" class="home-main">
 <div class="hero-shade"></div><div class="hero-copy"><p class="eyebrow">GEA · Grøn ejendomsservice &amp; anlægsgartner</p>
 <h1>Fast ejendomsservice til erhverv og private <span>i hele Region Syddanmark</span></h1>
 <p class="intro">Faste aftaler, grøn pleje, brolægning og anlægsarbejde. Én samarbejdspartner til dine udearealer.</p>
-<button class="btn hero-btn" data-contact>Tal med Kim om en aftale <span aria-hidden="true">↗</span></button></div>
+<div class="hero-actions"><button class="btn hero-btn" data-contact>Tal med Kim om en aftale <span aria-hidden="true">↗</span></button>{film_button("kim")}</div></div>
 <div class="slider-controls" aria-label="Billedslider"><button type="button" data-prev aria-label="Forrige billede">‹</button><div class="dots">{''.join(f'<button type="button" data-slide="{i}" aria-label="Vis billede {i+1}" aria-pressed="{"true" if i==0 else "false"}"></button>' for i in range(4))}</div><button type="button" data-next aria-label="Næste billede">›</button><button type="button" data-pause aria-label="Sæt billedskift på pause" aria-pressed="false">Ⅱ</button></div>
 </section>
 <section class="service-section" aria-labelledby="services-title"><div class="section-head"><h2 id="services-title">Tre stærke kompetencer</h2><div class="section-actions"><button type="button" class="gallery-all" data-gallery="all">Se hele galleriet <span aria-hidden="true">↗</span></button></div></div><div class="service-grid">{cards}</div></section>
@@ -166,9 +195,9 @@ home = f"""<main id="main" class="home-main">
 service_content = f"""<main id="main" class="inner"><p class="eyebrow">GEA · Region Syddanmark</p><h1>Ejendomsservice, grøn pleje og anlæg</h1><p class="lede">Til erhverv og private i hele Region Syddanmark. Få en fast aftale eller kontakt os om en konkret opgave.</p>
 <section class="detail" id="serviceaftaler">{img("property")}<div><h2>Ejendomsservice og faste serviceaftaler</h2><p>Et fast samarbejde om pleje og vedligeholdelse af ejendommens udearealer. Kontakt Kim om en løsning tilpasset ejendommens behov.</p><button class="btn" data-contact data-service="Fast serviceaftale">Tal med Kim om en aftale</button></div></section>
 <section class="detail" id="groen-pleje">{img("green")}<div><h2>Grøn pleje og vedligeholdelse</h2><p>Pleje af grønne områder, haver og udendørsarealer. Vi hjælper med at holde arealerne præsentable og anvendelige.</p><button class="btn" data-contact data-service="Grøn pleje">Få et tilbud på grøn pleje</button></div></section>
-<section class="detail" id="anlaeg">{img("paving","Buet flisebelægning ved en have")}<div><h2>Anlæg og brolægning</h2><p>Gråt anlæg og belægninger til udearealer. Kontakt GEA om anlægsarbejde, brolægning og dit næste projekt.</p><button class="btn" data-contact data-service="Brolægning og anlæg">Få et tilbud på anlæg</button></div></section>
+<section class="detail" id="anlaeg">{img("paving","Buet flisebelægning ved en have")}<div><h2>Anlæg og brolægning</h2><p>Gråt anlæg og belægninger til udearealer. Kontakt GEA om anlægsarbejde, brolægning og dit næste projekt.</p><button class="btn" data-contact data-service="Brolægning og anlæg">Få et tilbud på anlæg</button> {film_button("anlaeg")}</div></section>
 <section class="region"><h2>Hele Region Syddanmark</h2><p>Med adresser i Vejle og Middelfart ønsker GEA at servicere kunder i Trekantområdet, på Fyn, i Sydvestjylland og Sønderjylland. Kontakt os om din opgave og en aftale, der passer til din ejendom.</p></section></main>"""
-about = f"""<main id="main" class="inner"><p class="eyebrow">Om GEA</p><h1>Din samarbejdspartner til grønne og grå udearealer</h1><p class="lede">GEA Grøn Ejendomsservice &amp; Anlægsgartner har adresser i Vejle og Middelfart og henvender sig til erhverv og private i hele Region Syddanmark.</p>{trust}<section class="detail">{img("paving","Flisebelægning i en have")}<div><h2>Erfaring og engagement</h2><p>GEA blev kåret som Børsen Gazelle i 2017 og er sponsor i Vejen Golfklub. Se også kundernes anmeldelser på Trustpilot.</p><p><a href="https://dk.trustpilot.com/review/www.g-e-a.dk">Læs anmeldelser på Trustpilot</a></p><button class="btn" data-contact>Tal med Kim</button></div></section><section class="region"><h2>Kontakt</h2><p>GEA · Porschevej 14, 7100 Vejle<br>Hovedvejen 7, 5500 Middelfart<br><a href="tel:+4528969860">28 96 98 60</a> · <a href="mailto:info@g-e-a.dk">info@g-e-a.dk</a></p></section></main>"""
+about = f"""<main id="main" class="inner"><p class="eyebrow">Om GEA</p><h1>Din samarbejdspartner til grønne og grå udearealer</h1><p class="lede">GEA Grøn Ejendomsservice &amp; Anlægsgartner har adresser i Vejle og Middelfart og henvender sig til erhverv og private i hele Region Syddanmark.</p>{trust}<section class="detail">{img("paving","Flisebelægning i en have")}<div><h2>Erfaring og engagement</h2><p>GEA blev kåret som Børsen Gazelle i 2017 og er sponsor i Vejen Golfklub. Se også kundernes anmeldelser på Trustpilot.</p><p><a href="https://dk.trustpilot.com/review/www.g-e-a.dk">Læs anmeldelser på Trustpilot</a></p><button class="btn" data-contact>Tal med Kim</button> {film_button("kim")}</div></section><section class="region"><h2>Kontakt</h2><p>GEA · Porschevej 14, 7100 Vejle<br>Hovedvejen 7, 5500 Middelfart<br><a href="tel:+4528969860">28 96 98 60</a> · <a href="mailto:info@g-e-a.dk">info@g-e-a.dk</a></p></section></main>"""
 privacy = """<main id="main" class="inner"><p class="eyebrow">Testversion</p><h1>Privatliv og kontakt</h1><p>Dette er en offentlig design- og funktionstest på GitHub Pages. Kontaktformularen sender ikke oplysninger og er ikke tilsluttet en mailtjeneste. Indtast ikke rigtige personoplysninger i testformularen.</p><p>Ved direkte kontakt via telefon eller e-mail skal GEA håndtere henvendelsen. GitHub leverer testhosting. Der anvendes ingen analyseværktøjer eller tredjepartsindlejringer i denne version.</p><p>Den endelige privatlivspolitik skal færdiggøres, når kontaktformularens produktionsløsning og hosting er besluttet.</p><p>GEA · Porschevej 14, 7100 Vejle<br>Hovedvejen 7, 5500 Middelfart · <a href="mailto:info@g-e-a.dk">info@g-e-a.dk</a></p></main>"""
 pages = [
     ("index.html","GEA | Ejendomsservice, anlæg og brolægning i Region Syddanmark","Fast ejendomsservice til erhverv og private i hele Region Syddanmark. Grøn pleje, brolægning og anlæg. Tal med Kim.",home,"home"),

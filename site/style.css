@@ -92,3 +92,18 @@ dialog{border:1px solid var(--line);background:var(--green-deep);color:var(--cre
 .gallery-stage{height:min(62svh,640px);min-height:0;overflow:hidden}
 .gallery-stage img{width:100%;height:100%;max-height:none;object-fit:contain}
 @media(max-width:650px){.gallery-stage{height:min(56svh,480px)}.gallery-stage img{max-height:none}}
+
+/* M1.5: compact film buttons and native video dialogs, no extra homepage rows. */
+.hero-actions{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.film-button{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border:1px solid var(--lime);border-radius:7px;background:#0b2316e8;color:var(--cream);font-weight:700;font-size:.95rem;padding:.65rem .85rem;min-height:44px;text-decoration:none}
+.film-button:hover{background:#304721}
+.film-play{color:var(--lime);font-size:1.05em}
+.film-duration{font-size:.82em;white-space:nowrap;color:var(--muted)}
+.service-card{position:relative}
+.film-card-button{position:absolute;top:8px;left:8px;z-index:1;font-size:.8rem;padding:.35rem .55rem;min-height:40px}
+#film-dialog{width:min(980px,calc(100% - 24px));padding:clamp(.65rem,2vw,1.25rem)}
+.film-stage{margin-top:.75rem;background:#07170e}
+.film-stage video{display:block;width:100%;max-height:70svh;aspect-ratio:16/9;object-fit:contain;background:#000}
+.film-stage video[hidden]{display:none}
+#film-status:empty{display:none}
+@media(max-width:650px){.hero-actions{gap:.5rem}.hero-actions .film-button{font-size:.85rem;padding:.55rem .65rem}.film-card-button{min-height:44px}.film-stage video{max-height:65svh}}
