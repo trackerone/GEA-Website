@@ -5,6 +5,8 @@ from PIL import Image, ImageOps
 import shutil
 import json
 import hashlib
+import os
+import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "dist"
@@ -76,6 +78,25 @@ for file in ("style.css", "site.js"):
     name = f"{source.stem}-{digest}{source.suffix}"
     shutil.copyfile(source, OUT / name)
     asset_names[file] = name
+    # A cached HTML document can still reference an older hashed asset.
+    # Preserve all previously published versions, without changing their bytes.
+    commits = subprocess.check_output(
+        ["git", "log", "--format=%H", "--", f"site/{file}"], cwd=ROOT, text=True
+    ).splitlines()
+    for commit in commits:
+        old = subprocess.run(
+            ["git", "show", f"{commit}:site/{file}"], cwd=ROOT,
+            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL
+        )
+        if old.returncode:
+            continue
+        old_digest = hashlib.sha256(old.stdout).hexdigest()[:12]
+        (OUT / f"{source.stem}-{old_digest}{source.suffix}").write_bytes(old.stdout)
+    shutil.copyfile(source, OUT / file)
+build_revision = os.environ.get("GITHUB_SHA") or subprocess.check_output(
+    ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
+).strip()
+
 (OUT / ".nojekyll").touch()
 # Allow crawlers to read the noindex meta tag rather than blocking access via robots.txt.
 (OUT / "robots.txt").write_text("User-agent: *\nDisallow:\n", encoding="utf-8")
@@ -129,7 +150,7 @@ for key, (filename, title, duration) in film_specs.items():
         shutil.copyfile(source, OUT / "videos" / filename)
         films[key] = (filename, title, duration)
     else:
-        print("Film not yet uploaded:", filename)
+        raise FileNotFoundError(f"Required GEA film missing: {source}")
 
 def film_button(key, extra_class=""):
     if key not in films:
@@ -150,7 +171,7 @@ def layout(title, description, body, page):
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><meta name="description" content="{escape(description)}">
-<title>{escape(title)}</title><link rel="icon" href="images/favicon.png"><link rel="stylesheet" href="{asset_names['style.css']}"><script src="{asset_names['site.js']}" defer></script>
+<meta name="gea-build" content="{build_revision}"><title>{escape(title)}</title><link rel="icon" href="images/favicon.png"><link rel="stylesheet" href="{asset_names['style.css']}"><script src="{asset_names['site.js']}" defer></script>
 </head><body class="{page}">
 <a class="skip" href="#main">Gå til indhold</a>
 <header class="header"><a class="brand" href="index.html" aria-label="GEA – forside"><img src="images/logo.png" alt="GEA Grøn Ejendomsservice og Anlægsgartner" width="124" height="92"></a>
@@ -165,7 +186,7 @@ services = [
     ("green","leaf","Grøn pleje","Pleje og vedligeholdelse af grønne områder.","groen-pleje"),
     ("paving","paving","Anlæg & brolægning","Gråt anlæg, belægninger og anlægsarbejde.","anlaeg"),
 ]
-cards = "".join(f'<article class="service-card"><button type="button" class="gallery-trigger" data-gallery="{photo}" aria-label="Åbn galleri: {escape(name)}" aria-haspopup="dialog"><span class="gallery-cover">{img(photo)}<span class="gallery-badge" aria-hidden="true">▧ Se {len(gallery_data[photo])} billeder</span></span><span class="card-copy">{icon(symbol)}<span class="card-text"><span class="card-title">{escape(name)}</span><span class="card-description">{escape(desc)}</span></span><span class="card-arrow" aria-hidden="true">↗</span></span></button>' + (film_button("anlaeg", "film-card-button") if photo == "paving" else "") + "</article>" for photo,symbol,name,desc,anchor in services)
+cards = "".join(f'<article class="service-card"><button type="button" class="gallery-trigger" data-gallery="{photo}" aria-label="Åbn galleri: {escape(name)}" aria-haspopup="dialog"><span class="gallery-cover">{img(photo)}<span class="gallery-badge" aria-hidden="true">▧ Se {len(gallery_data[photo])} billeder</span></span><span class="card-copy">{icon(symbol)}<span class="card-text"><span class="card-title">{escape(name)}</span><span class="card-description">{escape(desc)}</span></span><span class="card-arrow" aria-hidden="true">↗</span></span></button>' + "</article>" for photo,symbol,name,desc,anchor in services)
 gallery_dialog = """
 <dialog id="gallery" aria-labelledby="gallery-title">
   <div class="dialog-head"><h2 id="gallery-title">Galleri</h2><button type="button" class="close" aria-label="Luk galleri">×</button></div>
@@ -187,7 +208,7 @@ home = f"""<main id="main" class="home-main">
 <div class="hero-shade"></div><div class="hero-copy"><p class="eyebrow">GEA · Grøn ejendomsservice &amp; anlægsgartner</p>
 <h1>Fast ejendomsservice til erhverv og private <span>i hele Region Syddanmark</span></h1>
 <p class="intro">Faste aftaler, grøn pleje, brolægning og anlægsarbejde. Én samarbejdspartner til dine udearealer.</p>
-<div class="hero-actions"><button class="btn hero-btn" data-contact>Tal med Kim om en aftale <span aria-hidden="true">↗</span></button>{film_button("kim")}</div></div>
+<div class="hero-actions"><button class="btn hero-btn" data-contact>Tal med Kim om en aftale <span aria-hidden="true">↗</span></button>{film_button("kim")}{film_button("anlaeg")}</div></div>
 <div class="slider-controls" aria-label="Billedslider"><button type="button" data-prev aria-label="Forrige billede">‹</button><div class="dots">{''.join(f'<button type="button" data-slide="{i}" aria-label="Vis billede {i+1}" aria-pressed="{"true" if i==0 else "false"}"></button>' for i in range(4))}</div><button type="button" data-next aria-label="Næste billede">›</button><button type="button" data-pause aria-label="Sæt billedskift på pause" aria-pressed="false">Ⅱ</button></div>
 </section>
 <section class="service-section" aria-labelledby="services-title"><div class="section-head"><h2 id="services-title">Tre stærke kompetencer</h2><div class="section-actions"><button type="button" class="gallery-all" data-gallery="all">Se hele galleriet <span aria-hidden="true">↗</span></button></div></div><div class="service-grid">{cards}</div></section>

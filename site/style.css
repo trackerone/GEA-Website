@@ -107,3 +107,7 @@ dialog{border:1px solid var(--line);background:var(--green-deep);color:var(--cre
 .film-stage video[hidden]{display:none}
 #film-status:empty{display:none}
 @media(max-width:650px){.hero-actions{gap:.5rem}.hero-actions .film-button{font-size:.85rem;padding:.55rem .65rem}.film-card-button{min-height:44px}.film-stage video{max-height:65svh}}
+
+/* M1.5.1: both films have their own visible controls; no button overlays a gallery image. */
+.hero-actions .film-button{flex:none}
+@media(max-width:650px){.hero-actions .hero-btn{flex-basis:100%}.hero-actions .film-button{flex:1;min-width:0;white-space:nowrap;gap:.25rem;padding-inline:.5rem}}

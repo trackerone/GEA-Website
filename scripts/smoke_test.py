@@ -5,18 +5,39 @@ from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright
 import shutil
+import os
+import time
+from urllib.request import urlopen
 
 root = Path(__file__).resolve().parents[1]
 # Serve under the actual project-style URL prefix to catch root-relative links.
-sandbox = root / ".preview"
-sandbox.mkdir(exist_ok=True)
-target = sandbox / "GEA-Website"
-if target.exists():
-    shutil.rmtree(target)
-shutil.copytree(root / "dist", target)
-server = ThreadingHTTPServer(("127.0.0.1",0), partial(SimpleHTTPRequestHandler,directory=sandbox))
-Thread(target=server.serve_forever,daemon=True).start()
-base=f"http://127.0.0.1:{server.server_port}/GEA-Website/"
+live = os.environ.get("GEA_LIVE_URL")
+server = None
+if live:
+    base = live.rstrip("/") + "/"
+    revision = os.environ["GITHUB_SHA"]
+    # Allow Pages edge caches to converge before testing the actual deployed URL.
+    for attempt in range(24):
+        try:
+            with urlopen(base + "?verify=" + revision, timeout=15) as response:
+                html = response.read().decode("utf-8")
+            if f'<meta name="gea-build" content="{revision}">' in html:
+                break
+        except Exception as exc:
+            print("Waiting for deployed revision:", exc)
+        time.sleep(5)
+    else:
+        raise AssertionError("Live Pages does not serve the expected revision")
+else:
+    sandbox = root / ".preview"
+    sandbox.mkdir(exist_ok=True)
+    target = sandbox / "GEA-Website"
+    if target.exists():
+        shutil.rmtree(target)
+    shutil.copytree(root / "dist", target)
+    server = ThreadingHTTPServer(("127.0.0.1",0), partial(SimpleHTTPRequestHandler,directory=sandbox))
+    Thread(target=server.serve_forever,daemon=True).start()
+    base=f"http://127.0.0.1:{server.server_port}/GEA-Website/"
 screens=root/"screenshots"
 screens.mkdir(exist_ok=True)
 with sync_playwright() as p:
@@ -34,7 +55,13 @@ with sync_playwright() as p:
             for image in page.locator("img").all():
                 image.scroll_into_view_if_needed()
                 assert image.evaluate("(i) => i.complete && i.naturalWidth > 0"), (name,path,"image failed")
-        page.goto(base+"index.html")
+        assert page.goto(base+"index.html").ok
+        assert page.locator('meta[name="gea-build"]').get_attribute("content") == os.environ.get("GITHUB_SHA",page.locator('meta[name="gea-build"]').get_attribute("content"))
+        for key in ("kim","anlaeg"):
+            assert page.locator(f'[data-film="{key}"]').count() == 1
+            assert page.locator(f'[data-film="{key}"]').is_visible()
+        for key in ("property","green","paving","all"):
+            assert page.locator(f'[data-gallery="{key}"]').is_visible()
         page.wait_for_timeout(200)
         spacing = page.evaluate("""() => { const a=document.querySelector(".service-section"), b=a.querySelector(".section-head"), c=a.querySelector(".service-grid"); return { top:b.getBoundingClientRect().top-a.getBoundingClientRect().top, bottom:a.getBoundingClientRect().bottom-c.getBoundingClientRect().bottom }; }""")
         assert max(spacing.values()) <= 36, (name, "excess service whitespace", spacing)
@@ -95,8 +122,8 @@ with sync_playwright() as p:
         # Run film checks on all intended placements once the original MP4s exist.
         for path, key in [("index.html","kim"),("index.html","anlaeg"),("om-gea.html","kim"),("ydelser.html","anlaeg")]:
             filename = {"kim":"moed-kim.mp4","anlaeg":"anlaeg-brolaegning.mp4"}[key]
-            if not (root/"dist"/"videos"/filename).exists():
-                continue
+            if not live:
+                assert (root/"dist"/"videos"/filename).is_file(), filename
             assert page.goto(base+path).ok
             trigger = page.locator(f'[data-film="{key}"]')
             trigger.tap() if touch else trigger.click()
@@ -112,8 +139,25 @@ with sync_playwright() as p:
             assert player.evaluate("(v)=>v.paused")
             page.wait_for_function("key => document.activeElement?.dataset.film === key",arg=key)
             assert page.url == base+path
+        # Open each gallery again AFTER playing both films; catch interaction regressions.
+        assert page.goto(base+"index.html").ok
+        for key in ("kim","anlaeg"):
+            trigger = page.locator(f'[data-film="{key}"]')
+            trigger.tap() if touch else trigger.click()
+            assert page.locator("#film-dialog").is_visible()
+            page.locator("#film-dialog .close").click()
+            page.wait_for_function("key => document.activeElement?.dataset.film === key",arg=key)
+        for key in ("property","green","paving","all"):
+            trigger = page.locator(f'[data-gallery="{key}"]')
+            target = trigger if key == "all" else trigger.locator(".gallery-cover img")
+            target.tap() if touch else target.click()
+            assert page.locator("#gallery").is_visible()
+            page.wait_for_function("url => document.querySelector('.gallery-stage').dataset.currentImage === url",arg=data[key][0])
+            page.locator("#gallery .close").click()
+            assert not page.locator("#gallery").is_visible()
         assert not errors,errors
         print(name,"homepage height",page.evaluate("document.documentElement.scrollHeight"),"viewport",h)
         page.close()
     browser.close()
-server.shutdown()
+if server:
+    server.shutdown()
