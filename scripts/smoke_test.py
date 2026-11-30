@@ -110,7 +110,7 @@ with sync_playwright() as p:
             page.wait_for_function("key => document.querySelector('[data-film-player='+key+']').currentTime > 0",arg=key)
             page.locator("#film-dialog .close").click()
             assert player.evaluate("(v)=>v.paused")
-            assert trigger.evaluate("(el)=>el===document.activeElement")
+            page.wait_for_function("key => document.activeElement?.dataset.film === key",arg=key)
             assert page.url == base+path
         assert not errors,errors
         print(name,"homepage height",page.evaluate("document.documentElement.scrollHeight"),"viewport",h)

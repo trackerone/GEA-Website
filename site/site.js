@@ -53,7 +53,9 @@
         if (filmDialog.open && currentFilm === player) status.textContent = "Filmen kunne ikke indlæses. Prøv igen.";
       });
     });
-    filmDialog.querySelector(".close").addEventListener("click",() => filmDialog.close());
+    function pauseFilms() { players.forEach(p => p.pause()); }
+    filmDialog.querySelector(".close").addEventListener("click",() => { pauseFilms(); filmDialog.close(); });
+    filmDialog.addEventListener("cancel",pauseFilms);
     filmDialog.addEventListener("close",() => {
       players.forEach(p => { p.pause(); p.hidden = true; });
       filmOpener?.focus();
