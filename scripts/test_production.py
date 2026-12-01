@@ -127,6 +127,7 @@ with TemporaryDirectory() as temp:
                             assert phrase in page.locator(".about-content").inner_text(), (device,phrase)
                         assert page.locator('#about-anmeldelser a[href="https://dk.trustpilot.com/review/www.g-e-a.dk"]').is_visible()
                         if device == "desktop":
+                            print(device,"About layout",page.evaluate("()=>Object.fromEntries(['.header','.about-content','.about-grid','.about-lead-row','.about-detail-row','.about-recognition','#moed-kim','.trust','.footer'].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return [s,[Math.round(r.top+scrollY),Math.round(r.height)]]}))"),flush=True)
                             assert page.evaluate("document.documentElement.scrollHeight <= innerHeight + 4")
                             page.evaluate("window.scrollTo(0,0)")
                             about_height = page.evaluate("document.documentElement.scrollHeight")

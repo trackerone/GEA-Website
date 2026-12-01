@@ -208,11 +208,11 @@ home = f"""<main id="main" class="home-main">
 {trust}{gallery_dialog}</main>"""
 about = f"""<main id="main" class="about-page"><div class="about-content">
 <div class="about-grid">
-<section id="faglighed" class="about-intro"><p class="eyebrow">Om GEA</p><h1>Faglighed, erfaring og ordentlighed</h1>
+<div class="about-lead-row"><section id="faglighed" class="about-intro"><p class="eyebrow">Om GEA</p><h1>Faglighed, erfaring og ordentlighed</h1>
 <p class="lede">GEA Grøn Ejendomsservice &amp; Anlægsgartner er en alsidig virksomhed, der løser både store og små opgaver for virksomheder, grundejerforeninger, institutioner og private.</p>
-<p>Vi er faguddannede ejendomsserviceteknikere og anlægsgartnere. Med over 15 års brancheerfaring leverer vi konkurrencedygtige, omhyggeligt udførte løsninger, der tager udgangspunkt i kundens individuelle behov. Vi er til rådighed fra enkeltopgaver til faste aftaler i hele Region Syddanmark.</p></section>
-<div class="about-photos" aria-label="GEA's medarbejdere i arbejde">{img("about-turf","GEA-medarbejdere lægger rullegræs")}{img("about-paving","GEA-medarbejder arbejder med belægning")}{img("about-planting","GEA-medarbejder planter ved en ejendom")}</div>
-<section id="vaerdier" class="about-section"><h2>Fire principper i vores samarbejde</h2><p class="principle-intro">Vi tilpasser vores indsats til jeres individuelle behov.</p><div class="about-values">
+<p>Vi er faguddannede ejendomsserviceteknikere og anlægsgartnere. Med over 15 års brancheerfaring leverer vi konkurrencedygtige, omhyggeligt udførte løsninger, der tager udgangspunkt i kundens individuelle behov. Vi er til rådighed fra enkeltopgaver til faste aftaler i hele Region Syddanmark – Trekantområdet, Fyn, Sydvestjylland og Sønderjylland.</p></section>
+<div class="about-photos" aria-label="GEA's medarbejdere i arbejde">{img("about-turf","GEA-medarbejdere lægger rullegræs")}{img("about-paving","GEA-medarbejder arbejder med belægning")}{img("about-planting","GEA-medarbejder planter ved en ejendom")}</div></div>
+<div class="about-detail-row"><section id="vaerdier" class="about-section"><h2>Fire principper i vores samarbejde</h2><p class="principle-intro">Vi tilpasser vores indsats til jeres individuelle behov.</p><div class="about-values">
 <article>{icon("building")}<div><h3>Service</h3><p>God service og et tæt samarbejde.</p></div></article>
 <article>{icon("star")}<div><h3>Pris</h3><p>En konkurrencedygtig pris tilpasset opgaven.</p></div></article>
 <article>{icon("leaf")}<div><h3>Kvalitet</h3><p>Den rette kvalitet og omhyggelig udførelse.</p></div></article>
@@ -220,7 +220,7 @@ about = f"""<main id="main" class="about-page"><div class="about-content">
 </div></section>
 <section id="garanti" class="about-section"><h2>Tryghed og engagement</h2>
 <div class="about-guarantee"><div class="guarantee-marks"><a class="association-link" href="https://www.dag.dk/" aria-label="Besøg Danske Anlægsgartnere"><img class="association-logo" src="images/dag-logo.png" alt="Danske Anlægsgartnere" width="187" height="83"></a><img src="images/about-guarantee.png" alt="Håndværkergaranti" width="210" height="165"></div><div><h3>Garantidækning</h3><p>Som medlem af Danske Anlægsgartnere er GEA omfattet af Håndværkergaranti. Private kunder kan være dækket med op til 150.000 kr. inkl. moms pr. sag ved fejl og mangler, når vilkårene er opfyldt.</p><div class="guarantee-links"><a href="https://www.dag.dk/">Danske Anlægsgartnere ↗</a><a class="guarantee-secondary" href="https://www.xn--hndvrkergaranti-hlbu.dk/">Garantiens vilkår ↗</a></div></div></div>
-</section>
+</section></div>
 <section class="about-recognition" aria-label="Udmærkelser, sponsorat og anmeldelser">
 <article id="about-gazelle"><img src="images/about-gazelle.png" alt="Børsen Gazelle 2017" width="260" height="146"><div><h3>Gazellevirksomhed 2017</h3><p>En betroet partner gennem mange år, hædret af Børsen i 2017.</p></div></article>
 <article id="about-sponsor"><img src="images/about-golf.png" alt="Vejen Golfklub" width="204" height="192"><div><h3>Vejen Golfklub</h3><p>Stolt sponsor og støtte til lokalt foreningsliv.</p></div></article>

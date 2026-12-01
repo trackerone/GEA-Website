@@ -108,7 +108,12 @@ with sync_playwright() as p:
                 assert page.locator("main [data-film=kim]").is_visible()
                 assert "39009307" in page.locator("#virksomhedsoplysninger").inner_text()
             if path == "om-gea.html":
+                page.screenshot(path=str(screens/f"about-{name}.png"),full_page=True)
                 if name in ("desktop","laptop"):
+                    layout = page.evaluate("()=>Object.fromEntries(['.header','.about-content','.about-grid','.about-lead-row','.about-detail-row','.about-recognition','#moed-kim','.trust','.footer'].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return [s,[Math.round(r.top+scrollY),Math.round(r.height)]]}))")
+                    print(name,"About layout",layout,flush=True)
+                    assert page.locator(".about-grid").evaluate("el=>getComputedStyle(el).display==='flex' && getComputedStyle(el).flexDirection==='column'")
+                    assert page.locator(".about-lead-row, .about-detail-row").evaluate_all("els=>els.every(el=>getComputedStyle(el).alignItems==='start')")
                     assert page.evaluate("document.documentElement.scrollHeight <= innerHeight + 4"), (name,"About exceeds viewport",page.evaluate("document.documentElement.scrollHeight"),h)
                     page.evaluate("window.scrollTo(0,0)")
                     about_height = page.evaluate("document.documentElement.scrollHeight")
@@ -116,7 +121,6 @@ with sync_playwright() as p:
                     print(name,"home height",home_height,"about height",about_height,"home bottom",home_bottom,"about bottom",about_bottom,flush=True)
                     assert abs(about_height-home_height)<=4 and all(abs(a-b)<=4 for a,b in zip(home_bottom,about_bottom)), (name,home_height,about_height,home_bottom,about_bottom)
                     assert page.locator(".footer").evaluate("el=>Math.abs(el.getBoundingClientRect().bottom-innerHeight)<5")
-                page.screenshot(path=str(screens/f"about-{name}.png"),full_page=True)
             assert "noindex" in page.locator('meta[name="robots"]').get_attribute("content")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (name,path,"horizontal overflow")
             for image in page.locator("img").all():
