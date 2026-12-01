@@ -117,6 +117,7 @@ with TemporaryDirectory() as temp:
                         assert page.evaluate("""() => { const t=document.querySelector('.trust'), f=document.querySelector('.footer'), r=t.getBoundingClientRect(), c=getComputedStyle(t); return {width:r.width,x:r.x,height:r.height,gap:f.getBoundingClientRect().top-r.bottom,padding:c.padding,columns:c.gridTemplateColumns,lineHeight:c.lineHeight,radius:c.borderRadius} }""") == home_trust
                         assert page.locator(".about-content").evaluate("el=>Math.abs(el.getBoundingClientRect().width-innerWidth)<1")
                         assert page.locator(".about-values article").count() == 4
+                        assert page.locator("#vaerdier, #garanti, .about-values article").evaluate_all("els=>els.every(el=>getComputedStyle(el).borderTopWidth==='0px' && getComputedStyle(el).backgroundColor==='rgba(0, 0, 0, 0)')")
                         assert page.locator(".about-photos img").count() == 3
                         for topic in ("about-gazelle","about-sponsor","about-anmeldelser"):
                             assert page.locator("#"+topic+" h3").is_visible()

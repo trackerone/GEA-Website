@@ -91,7 +91,9 @@ with sync_playwright() as p:
                     for phrase in ("grundejerforeninger","institutioner","faguddannede ejendomsserviceteknikere","anlægsgartnere","15 års brancheerfaring","individuelle behov","150.000 kr.","kundecases","39009307"):
                         assert phrase in page.locator(".about-content").inner_text(), (name,phrase)
                     assert page.locator('#about-anmeldelser a[href="https://dk.trustpilot.com/review/www.g-e-a.dk"]').is_visible()
-                    assert page.locator(".about-values article").first.evaluate("el=>parseFloat(getComputedStyle(el).paddingTop)>=10")
+                    assert page.locator(".about-values article").first.evaluate("el=>getComputedStyle(el).borderTopWidth==='0px' && getComputedStyle(el).backgroundColor==='rgba(0, 0, 0, 0)'")
+                    assert page.locator(".about-section").count() == 3
+                    assert page.locator("#vaerdier, #garanti").evaluate_all("els=>els.every(el=>getComputedStyle(el).borderTopWidth==='0px' && getComputedStyle(el).backgroundColor==='rgba(0, 0, 0, 0)')")
                     assert page.locator(".about-values").evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length") == 2
                     if name in ("desktop","laptop"):
                         assert page.evaluate("()=>{const a=document.querySelector('#vaerdier').getBoundingClientRect(),b=document.querySelector('#garanti').getBoundingClientRect();return Math.abs(a.top-b.top)<1 && a.right<b.left}")

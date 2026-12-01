@@ -16,7 +16,7 @@ Read [MASTER.md](MASTER.md) before making changes. It defines product requiremen
 5. Test locally or in CI; review actual rendered desktop and mobile views when possible. Commit meaningful changes with descriptive messages. Verify deployment independently; never equate a successful commit with a successful release.
 
 ## UI and accessibility
-- Apply a consistent visual system via CSS custom properties; reuse navigation, buttons and typography.
+- Apply a consistent visual system via CSS custom properties; reuse navigation, buttons and typography. On About, prefer open editorial columns and restrained separators; no nested cards or redundant frames. Retain all source-derived content.
 - Mobile-first responsive rules; no horizontal scrolling, clipped text or fixed desktop-only layouts.
 - On desktop prioritize a compact, full-width homepage and About page with all required content visible in the initial viewport. Compare actual page dimensions and trust/footer positions; never satisfy a height test by removing approved content, clipping or reducing text below the shared type scale. Verify legacy content coverage against its source and retain approved images, links and factual sections. Allow natural overflow at smaller heights.
 - Use semantic landmarks, keyboard navigation, visible focus, sufficient contrast, meaningful alt text, reduced-motion support and labeled form controls.
