@@ -201,7 +201,32 @@ service_content = f"""<main id="main" class="inner"><p class="eyebrow">GEA · Re
 <section class="detail" id="groen-pleje">{img("green")}<div><h2>Grøn pleje og vedligeholdelse</h2><p>Pleje af grønne områder, haver og udendørsarealer. Vi hjælper med at holde arealerne præsentable og anvendelige.</p><button class="btn" data-contact data-service="Grøn pleje">Få et tilbud på grøn pleje</button></div></section>
 <section class="detail" id="anlaeg">{img("paving","Buet flisebelægning ved en have")}<div><h2>Anlæg og brolægning</h2><p>Gråt anlæg og belægninger til udearealer. Kontakt GEA om anlægsarbejde, brolægning og dit næste projekt.</p><button class="btn" data-contact data-service="Brolægning og anlæg">Få et tilbud på anlæg</button> {film_button("anlaeg")}</div></section>
 <section class="region"><h2>Hele Region Syddanmark</h2><p>Med adresser i Vejle og Middelfart ønsker GEA at servicere kunder i Trekantområdet, på Fyn, i Sydvestjylland og Sønderjylland. Kontakt os om din opgave og en aftale, der passer til din ejendom.</p></section></main>"""
-about = f"""<main id="main" class="inner"><p class="eyebrow">Om GEA</p><h1>Din samarbejdspartner til grønne og grå udearealer</h1><p class="lede">GEA Grøn Ejendomsservice &amp; Anlægsgartner har adresser i Vejle og Middelfart og henvender sig til erhverv og private i hele Region Syddanmark.</p>{trust}<section class="detail">{img("paving","Flisebelægning i en have")}<div><h2>Erfaring og engagement</h2><p>GEA blev kåret som Børsen Gazelle i 2017 og er sponsor i Vejen Golfklub. Se også kundernes anmeldelser på Trustpilot.</p><p><a href="https://dk.trustpilot.com/review/www.g-e-a.dk">Læs anmeldelser på Trustpilot</a></p><button class="btn" data-contact>Tal med Kim</button> {film_button("kim")}</div></section><section class="region"><h2>Kontakt</h2><p>GEA · Porschevej 14, 7100 Vejle<br>Hovedvejen 7, 5500 Middelfart<br><a href="tel:+4528969860">28 96 98 60</a> · <a href="mailto:info@g-e-a.dk">info@g-e-a.dk</a></p></section></main>"""
+about = f"""<main id="main" class="inner about-page"><p class="eyebrow">Om GEA</p>
+<h1>Faglighed, ordentlighed og grønne og grå løsninger</h1>
+<p class="lede">GEA Grøn Ejendomsservice &amp; Anlægsgartner løser store og små opgaver for virksomheder, grundejerforeninger, institutioner og private. Med adresser i Vejle og Middelfart tilbyder vi løsninger i hele Region Syddanmark.</p>
+{trust}
+<section class="detail" id="faglighed">{img("paving","Flisebelægning i en have")}<div>
+<h2>Faguddannede medarbejdere og praktisk erfaring</h2>
+<p>Hos GEA arbejder faguddannede ejendomsserviceteknikere og anlægsgartnere. Med mere end 15 års brancheerfaring lægger vi vægt på grundigt håndværk, konkurrencedygtige løsninger og aftaler, der passer til den enkelte kunde.</p>
+<p>Fra en enkelt anlægsopgave til løbende pasning af udearealer: vi tilpasser indsatsen til ejendommen og jeres behov.</p>
+<div class="about-actions"><a class="btn" href="ydelser.html">Se vores ydelser</a><button type="button" class="film-button" data-contact>Tal med Kim</button></div></div></section>
+<section class="region" id="vaerdier"><h2>Fire principper i vores samarbejde</h2><div class="about-values">
+<article>{icon("building")}<h3>Service</h3><p>En løsning med udgangspunkt i kundens behov.</p></article>
+<article>{icon("star")}<h3>Pris</h3><p>En konkurrencedygtig pris, der passer til opgaven.</p></article>
+<article>{icon("leaf")}<h3>Kvalitet</h3><p>Fagligt funderet og omhyggeligt udført arbejde.</p></article>
+<article>{icon("clock")}<h3>Levering</h3><p>Vi lægger vægt på at holde den aftalte tidsplan.</p></article>
+</div></section>
+<section class="region" id="troværdighed"><h2>Tryghed og engagement</h2><div class="about-facts">
+<article id="garanti"><h3>Håndværkergaranti</h3><p>GEA har på sin hidtidige hjemmeside oplyst en håndværkergaranti på op til 150.000 kr. for omfattede opgaver. Kontakt os for at få bekræftet det aktuelle medlemskab, dækningsomfang og vilkår for din opgave.</p></article>
+<article id="gazelle"><h3>Børsen Gazelle 2017</h3><p>GEA modtog Gazelle-udmærkelsen i 2017 – en milepæl i virksomhedens udvikling.</p></article>
+<article id="sponsor"><h3>Vejen Golfklub</h3><p>Vi er sponsor i Vejen Golfklub og bakker op om det lokale foreningsliv.</p></article>
+<article id="anmeldelser"><h3>Kundernes erfaringer</h3><p>Læs kundernes egne vurderinger af GEA og vores arbejde på Trustpilot.</p><a href="https://dk.trustpilot.com/review/www.g-e-a.dk">Læs anmeldelser på Trustpilot ↗</a></article>
+</div></section>
+<section class="region about-follow" id="moed-kim"><h2>Mød Kim og følg GEA</h2><p>Se præsentationsfilmen, følg Kims faglige netværk på LinkedIn, eller find inspiration og eksempler på vores opgaver på Facebook.</p>
+<div class="about-actions">{film_button("kim")}<a class="film-button" href="https://www.linkedin.com/in/kimolsengea" rel="noopener noreferrer"><span class="social-mark" aria-hidden="true">in</span> Kim på LinkedIn ↗</a><a class="film-button" href="https://www.facebook.com/profile.php?id=100064471968807&amp;sk=photos" rel="noopener noreferrer"><span class="social-mark" aria-hidden="true">f</span> GEA på Facebook ↗</a></div>
+</section>
+<section class="region" id="kontakt"><h2>Kontakt GEA</h2><p>GEA Grøn Ejendomsservice &amp; Anlægsgartner<br>Porschevej 14, 7100 Vejle<br>Hovedvejen 7, 5500 Middelfart<br>CVR: 39009307<br><a href="tel:+4528969860">28 96 98 60</a> · <a href="mailto:info@g-e-a.dk">info@g-e-a.dk</a></p><button class="btn" data-contact>Tal med Kim om din opgave</button></section>
+</main>"""
 privacy = """<main id="main" class="inner"><p class="eyebrow">Testversion</p><h1>Privatliv og kontakt</h1><p>Dette er en offentlig design- og funktionstest på GitHub Pages. Kontaktformularen sender ikke oplysninger og er ikke tilsluttet en mailtjeneste. Indtast ikke rigtige personoplysninger i testformularen.</p><p>Ved direkte kontakt via telefon eller e-mail skal GEA håndtere henvendelsen. GitHub leverer testhosting. Der anvendes ingen analyseværktøjer eller tredjepartsindlejringer i denne version.</p><p>Den endelige privatlivspolitik skal færdiggøres, når kontaktformularens produktionsløsning og hosting er besluttet.</p><p>GEA · Porschevej 14, 7100 Vejle<br>Hovedvejen 7, 5500 Middelfart · <a href="mailto:info@g-e-a.dk">info@g-e-a.dk</a></p></main>"""
 pages = [
     ("index.html","GEA | Ejendomsservice, anlæg og brolægning i Region Syddanmark","Fast ejendomsservice til erhverv og private i hele Region Syddanmark. Grøn pleje, brolægning og anlæg. Tal med Kim.",home,"home"),

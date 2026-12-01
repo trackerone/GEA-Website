@@ -111,3 +111,17 @@ dialog{border:1px solid var(--line);background:var(--green-deep);color:var(--cre
 /* M1.5.1: both films have their own visible controls; no button overlays a gallery image. */
 .hero-actions .film-button{flex:none}
 @media(max-width:650px){.hero-actions .hero-btn{flex-basis:100%}.hero-actions .film-button{flex:1;min-width:0;white-space:nowrap;gap:.25rem;padding-inline:.5rem}}
+
+/* M2.1: About-page content, scoped so the compact homepage remains unchanged. */
+.about-page .about-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin-top:1rem}
+.about-page .about-values,.about-page .about-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.about-page .about-values{grid-template-columns:repeat(4,minmax(0,1fr))}
+.about-page .about-values article,.about-page .about-facts article{background:var(--green-deep);border:1px solid var(--line);border-radius:7px;padding:1.15rem;min-width:0}
+.about-page .about-values svg{width:30px;height:30px;color:var(--lime)}
+.about-page article h3{margin:.5rem 0;line-height:1.25;color:var(--cream)}
+.about-page article p{margin:.4rem 0;color:var(--muted)}
+.about-page article a{color:var(--lime);font-weight:700}
+.about-page .about-follow{margin-top:2rem;padding:1.5rem;background:var(--olive);border-radius:7px}
+.about-page .social-mark{display:inline-flex;align-items:center;justify-content:center;min-width:1.4em;font-size:1.1em;font-weight:800;color:var(--lime)}
+@media(max-width:850px){.about-page .about-values{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.about-page .about-facts{grid-template-columns:1fr}.about-page .about-values article{padding:.75rem}.about-page .about-follow{padding:1rem}}

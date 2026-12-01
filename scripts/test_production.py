@@ -95,6 +95,12 @@ with TemporaryDirectory() as temp:
                 for path in ("ydelser.php","om-gea.php","privatliv.php"):
                     assert page.goto(base+path).ok
                     assert page.locator("h1").count()==1
+                    if path == "om-gea.php":
+                        assert page.locator('main a[href="https://www.linkedin.com/in/kimolsengea"]').is_visible()
+                        assert page.locator('main a[href*="facebook.com/profile.php"]').is_visible()
+                        assert page.locator("#garanti").is_visible()
+                        assert page.locator("main [data-film=kim]").is_visible()
+                        assert "39009307" in page.locator("#kontakt").inner_text()
                 assert not errors,errors
                 page.close()
                 print(device,"PHP galleries, films and pages passed",flush=True)

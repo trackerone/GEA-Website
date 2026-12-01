@@ -52,6 +52,13 @@ with sync_playwright() as p:
         for path in ["index.html","ydelser.html","om-gea.html","privatliv.html"]:
             assert page.goto(base+path).ok
             assert page.locator("h1").count()==1
+            if path == "om-gea.html":
+                for section in ("faglighed","vaerdier","garanti","gazelle","sponsor","anmeldelser","moed-kim","kontakt"):
+                    assert page.locator("#"+section).is_visible()
+                for url in ("https://www.linkedin.com/in/kimolsengea","https://www.facebook.com/profile.php?id=100064471968807&sk=photos","https://dk.trustpilot.com/review/www.g-e-a.dk"):
+                    assert page.locator(f'main a[href="{url}"]').first.is_visible()
+                assert page.locator("main [data-film=kim]").is_visible()
+                assert "39009307" in page.locator("#kontakt").inner_text()
             assert "noindex" in page.locator('meta[name="robots"]').get_attribute("content")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (name,path,"horizontal overflow")
             for image in page.locator("img").all():

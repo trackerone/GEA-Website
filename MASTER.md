@@ -1,4 +1,4 @@
-# GEA Website — MASTER v1.14
+# GEA Website — MASTER v1.15
 Status: arbejdsgrundlag, afventer endelig godkendelse af Kim
 Dato: 2026-12-01
 
@@ -19,7 +19,7 @@ Arbejdshypotese: højst tre primære sider plus privatlivspolitik. Ingen separat
 | --- | --- |
 | Forside | Værditilbud, erhvervsservice, faste aftaler, geografisk dækning, kort ydelsesoverblik, udvalgte billeder og verificeret social proof, direkte kontakt |
 | Ydelser | Faste serviceaftaler, ejendomsservice, anlægsgartner og brolægning, pleje og vedligehold. Vinterservice kun efter bekræftelse. Integrer billeder og relevante cases. |
-| Om GEA | Historie, kompetencer, maskinpark, referencer, virksomhedsoplysninger og verificerede anmeldelser/garantioplysninger |
+| Om GEA | Faguddannelser, brancheerfaring, kundegrupper, fire serviceprincipper, garanti, Gazelle 2017, Vejen Golfklub, Trustpilot, Facebook, Kims LinkedIn, præsentationsfilm og kontakt/CVR. |
 | Privatlivspolitik | Nødvendige oplysninger om behandling af henvendelser, hosting og eventuelle eksterne tjenester |
 
 Kontakt skal være tilgængelig direkte på alle primære sider. Korteste mulige vej til telefon, e-mail og formular. Undgå klikhelvede. Ingen brugerlogin, kundeportal, database eller unødvendige funktioner.
@@ -55,7 +55,7 @@ GitHub Pages er statisk: testformular må ikke foregive afsendelse. M2-produktio
 5. Produktionshosting, formular, privatlivspolitik, omdirigeringer, SEO og DNS afklares og testes. Eksisterende side må ikke ændres uden udtrykkelig godkendelse.
 
 ## 8. Udeståender
-- Bekræft kontaktdata, CVR, historie, eventuelle garantier og navngivne kundereferencer mod Kim. Sponsoratet er allerede bekræftet. Trustpilot-tal hentes fra den offentlige profil; ingen yderligere bekræftelse fra Kim kræves. Trustpilot viser en ældre Odense-adresse, som ikke skal genbruges på hjemmesiden; anbefal at GEA opdaterer profilen til den bekræftede Vejle-adresse.
+- M2.1: Om GEA er udvidet efter den eksisterende Om os-side (https://g-e-a.dk/index.php/om-os/, gennemgået 2026-12-01). Den beskriver faguddannede ejendomsserviceteknikere/anlægsgartnere, mere end 15 års brancheerfaring, kundegrupper, pris/service/kvalitet/tid, Gazelle 2017, sponsorat, Facebook og Trustpilot. Kims LinkedIn tilføjes efter brugerens ønske som direkte link https://www.linkedin.com/in/kimolsengea uden sporingsparametre. Ingen nye eksterne embeds eller ændring af forsiden. Den gamle side oplyser CVR 39009307 og Håndværkergaranti op til 150.000 kr.; garantien beskrives foreløbigt med tydeligt forbehold. Bekræft aktuelt medlemskab, dækningsvilkår, juridisk virksomhedsnavn/CVR og historik inden lancering. Bekræft øvrige kontaktdata og navngivne kundereferencer mod Kim. Sponsoratet er allerede bekræftet. Trustpilot-tal hentes fra den offentlige profil; ingen yderligere bekræftelse fra Kim kræves. Trustpilot viser en ældre Odense-adresse, som ikke skal genbruges på hjemmesiden; anbefal at GEA opdaterer profilen til den bekræftede Vejle-adresse.
 - Afklar vinterservice og konkrete serviceaftaler. Regionalt dækningsmål er bekræftet; eventuelle praktiske begrænsninger på specifikke opgaver afklares med Kim.
 - Visuel vurdering og kategorisering af de importerede billeder; tredjepartslogoer er ikke automatisk GEA-ejede.
 - GitHub Pages er aktiveret og live-testes automatisk. Bekræft webhotellets SFTP, PHP-version og GD/Imagick/WebP-understøttelse, og implementér og test selvstændig produktionsløsning før overdragelse. GitHub-baseret galleri er kun preview og må ikke være Kims driftsløsning.
