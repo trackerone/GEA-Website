@@ -52,7 +52,7 @@ with sync_playwright() as p:
         for path in ["index.html","om-gea.html","privatliv.html"]:
             assert page.goto(base+path).ok
             assert page.locator("h1").count()==1
-            assert page.locator(".header nav > *").all_inner_texts() == ["Forside","Vores kompetencer","Om GEA","Kontakt"]
+            assert page.locator(".header nav > *").all_inner_texts() == ["Forside","Om GEA","Kontakt"]
             assert page.locator("[data-contact]").count() == (2 if path == "index.html" else 1)
             assert page.locator("footer [data-contact]").count() == 0
             assert page.locator('a[href^="ydelser.html"]').count() == 0
@@ -93,8 +93,8 @@ with sync_playwright() as p:
                     details = image.evaluate("(i) => ({src:i.currentSrc || i.src, complete:i.complete, naturalWidth:i.naturalWidth, loading:i.loading})")
                     raise AssertionError((name,path,"image failed to load within 15 seconds",details)) from exc
         # Navigation from an inner page and legacy deep links must reach the home cards.
-        page.locator('.header nav a[href="index.html#kompetencer"]').click()
-        page.wait_for_url(base+"index.html#kompetencer")
+        page.locator('.header nav a[href="index.html"]').click()
+        page.wait_for_url(base+"index.html")
         assert page.locator("#kompetencer").is_visible()
         for anchor in ("serviceaftaler","groen-pleje","anlaeg"):
             page.goto(base+"ydelser.html#"+anchor)

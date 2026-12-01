@@ -17,5 +17,5 @@ Kontrollér PHP, SMTP, SFTP, WebP/GD, HTTPS, HTTP-adgang til private filer (skal
 
 Kilder: https://www.simply.com/dk/support/faq/php/18-stier-og-mapper/ og https://www.simply.com/dk/support/faq/mail/23-udgaende-mailserver-til-scripts/
 
-## M2.5: forenklet navigation og gamle links
-Kun Forside, Om GEA og privatlivspolitik har indholdssider. Hovedmenuens Vores kompetencer går til forsiden. De gamle WordPress-ydelseslinks omdirigeres via .htaccess til de tilsvarende kompetencekort. Det tidligere ydelser.php er kun en kompatibilitetsredirect; ingen ydelsesskabelon. Test 301-reglerne på Simply.com (PHP's indbyggede testserver håndhæver ikke .htaccess). Ved opdatering skal eventuelle gamle ydelsesskabeloner og ydelser.html fjernes fra webroden uden at slette Kims mediemapper.
+## M2.6: forenklet navigation og gamle links
+Kun Forside, Om GEA og privatlivspolitik har indholdssider. Hovedmenuen indeholder Forside, Om GEA og Kontakt. Kompetencerne vises direkte på forsiden. De gamle WordPress-ydelseslinks omdirigeres via .htaccess til de tilsvarende kompetencekort. Det tidligere ydelser.php er kun en kompatibilitetsredirect; ingen ydelsesskabelon. Test 301-reglerne på Simply.com (PHP's indbyggede testserver håndhæver ikke .htaccess). Ved opdatering skal eventuelle gamle ydelsesskabeloner og ydelser.html fjernes fra webroden uden at slette Kims mediemapper.

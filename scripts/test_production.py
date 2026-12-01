@@ -70,7 +70,7 @@ with TemporaryDirectory() as temp:
                 page.on("pageerror",lambda e: errors.append(str(e)))
                 assert page.goto(base).ok
                 assert page.locator("[data-contact]").count()==2
-                assert page.locator(".header nav > *").all_inner_texts()==["Forside","Vores kompetencer","Om GEA","Kontakt"]
+                assert page.locator(".header nav > *").all_inner_texts()==["Forside","Om GEA","Kontakt"]
                 assert page.locator("footer [data-contact]").count()==0
                 assert page.locator(".nav-contact").is_visible()
                 assert page.locator(".brand img").get_attribute("src") == "images/logo-header.png"
@@ -117,8 +117,8 @@ with TemporaryDirectory() as temp:
                         assert page.locator('#garanti a[href="https://www.xn--hndvrkergaranti-hlbu.dk/"]').is_visible()
                         assert page.locator("main [data-film=kim]").is_visible()
                         assert "39009307" in page.locator("#virksomhedsoplysninger").inner_text()
-                page.locator('.header nav a[href="index.php#kompetencer"]').click()
-                page.wait_for_url(base+"index.php#kompetencer")
+                page.locator('.header nav a[href="index.php"]').click()
+                page.wait_for_url(base+"index.php")
                 assert page.locator("#kompetencer").is_visible()
                 page.goto(base+"ydelser.php#anlaeg")
                 page.wait_for_url(base+"index.php#anlaeg")

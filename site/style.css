@@ -143,10 +143,12 @@ dialog{border:1px solid var(--line);background:var(--green-deep);color:var(--cre
 .about-page #garanti .guarantee-secondary{font-size:.9em;font-weight:400}
 @media(max-width:900px){.trust{grid-template-columns:repeat(2,minmax(0,1fr))}.trust>:nth-child(even){border:0}.trust .trust-membership{grid-column:1/-1;justify-content:center}.trust .association-logo{width:110px}}
 
-/* M2.5: Four simple navigation items, only one global contact control. */
+/* M2.6: Three navigation items, only one global contact control. */
 .header nav .nav-contact{appearance:none;background:transparent;border:0;padding:0;color:#102d1c;font:inherit;font-weight:700;font-size:clamp(.9rem,1.3vw,1.1rem);text-align:left;white-space:nowrap;min-height:44px}
 .header nav .nav-contact:hover{text-decoration:underline;text-underline-offset:.25em}
 .header nav .nav-contact:focus-visible{outline-color:#102d1c}
 #kompetencer,.service-card[id]{scroll-margin-top:1rem}
 @media(min-width:901px){.header nav{justify-content:flex-end}}
 @media(max-width:650px){.header nav .nav-contact{display:flex;align-items:center;font-size:.85rem;min-height:40px}}
+
+@media(max-width:650px){.header nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 .5rem}.header nav a,.header nav .nav-contact{justify-content:center;text-align:center}}

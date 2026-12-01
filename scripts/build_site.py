@@ -160,7 +160,7 @@ def layout(title, description, body, page):
 </head><body class="{page}">
 <a class="skip" href="#main">Gå til indhold</a>
 <header class="header"><a class="brand" href="index.html" aria-label="GEA – forside"><img src="images/logo-header.png" alt="GEA Grøn Ejendomsservice og Anlægsgartner" width="124" height="64"></a>
-<nav aria-label="Hovedmenu"><a href="index.html">Forside</a><a href="index.html#kompetencer">Vores kompetencer</a><a href="om-gea.html">Om GEA</a><button type="button" class="nav-contact" data-contact aria-haspopup="dialog">Kontakt</button></nav></header>
+<nav aria-label="Hovedmenu"><a href="index.html">Forside</a><a href="om-gea.html">Om GEA</a><button type="button" class="nav-contact" data-contact aria-haspopup="dialog">Kontakt</button></nav></header>
 {body}
 <footer class="footer" id="kontaktoplysninger"><div><strong>Kontakt GEA</strong><a class="footer-phone" href="tel:+4528969860">28 96 98 60</a></div><div class="footer-contact"><a href="mailto:info@g-e-a.dk">info@g-e-a.dk</a></div><div class="address">GEA · Porschevej 14, 7100 Vejle<br>Hovedvejen 7, 5500 Middelfart<br><a href="privatliv.html">Privatliv &amp; kontakt</a> <span class="preview-label">· Testversion</span></div></footer>
 {contact}{film_popup(body)}</body></html>"""
