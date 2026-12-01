@@ -103,7 +103,7 @@ with TemporaryDirectory() as temp:
                     page.wait_for_function("key=>{const v=document.querySelector('[data-film-player='+key+']'); return !v.paused && v.currentTime>0 && !v.muted}",arg=film,timeout=20000)
                     page.locator("#film-dialog .close").click()
                     assert player.evaluate("v=>v.paused")
-                for path in ("om-gea.php","privatliv.php"):
+                for path in ("om-gea.php","privatliv.php","ejendomsservice.php","groen-pleje.php","anlaeg-og-brolaegning.php"):
                     assert page.goto(base+path).ok
                     assert page.locator("h1").count()==1
                     assert page.locator("[data-contact]").count()==1
@@ -224,6 +224,35 @@ with TemporaryDirectory() as temp:
             assert not send(429)["ok"]
             assert len(mailbox.messages)==1
             print("TLS SMTP acceptance, reply-to, disabled transport, CSRF, honeypot, SMTP rejection and rate limiting passed",flush=True)
+            # Verify production SEO metadata and XML are gated by the same config switch.
+            with urlopen(base+"robots.php") as response:
+                assert b"Sitemap:" not in response.read()
+            try:
+                urlopen(base+"sitemap.php")
+                raise AssertionError("Staging sitemap must not be public")
+            except HTTPError as exc:
+                assert exc.code==404
+            config_file=private/"config.php"
+            original_config=config_file.read_text()
+            config_file.write_text("<?php return ['indexing'=>true];")
+            try:
+                import xml.etree.ElementTree as ET
+                with urlopen(base+"sitemap.php") as response:
+                    urls=[x.text for x in ET.fromstring(response.read()).findall(".//{*}loc")]
+                assert len(urls)==6 and len(set(urls))==6
+                with urlopen(base+"robots.php") as response:
+                    assert b"https://g-e-a.dk/sitemap.xml" in response.read()
+                for target in ("","om-gea.php","privatliv.php","ejendomsservice.php","groen-pleje.php","anlaeg-og-brolaegning.php"):
+                    with urlopen(base+target) as response:
+                        html=response.read().decode()
+                    assert 'content="index, follow"' in html
+                    assert f'rel="canonical" href="https://g-e-a.dk/{target}"' in html
+                    assert '%%GEA_SEO_' not in html
+                    if not target:
+                        assert 'application/ld+json' in html and 'Porschevej 14' in html and 'Hovedvejen 7' in html
+                        assert 'aggregateRating' not in html
+            finally:
+                config_file.write_text(original_config)
             browser.close()
     except Exception:
         log.seek(0)

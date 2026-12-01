@@ -1,12 +1,17 @@
 DirectoryIndex index.php
 Options -Indexes
 RewriteEngine On
+# Crawl controls are generated from the private indexing switch.
+RewriteRule ^robots\.txt$ robots.php [L]
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+# Retired WordPress sample post and its comment/feed descendants.
+RewriteRule ^(?:index\.php/)?2025/02/13/hello-world(?:/.*)?$ - [G,L]
 # Legacy WordPress URLs, applied only when this package is installed in place of the old site.
-RewriteRule ^index\.php/ejendomsservice/?$ /index.php#serviceaftaler [R=301,L,NE]
-RewriteRule ^index\.php/brolaegning/?$ /index.php#anlaeg [R=301,L,NE]
-RewriteRule ^index\.php/pleje-og-vedligehold/?$ /index.php#groen-pleje [R=301,L,NE]
+RewriteRule ^index\.php/ejendomsservice/?$ /ejendomsservice.php [R=301,L]
+RewriteRule ^index\.php/brolaegning/?$ /anlaeg-og-brolaegning.php [R=301,L]
+RewriteRule ^index\.php/pleje-og-vedligehold/?$ /groen-pleje.php [R=301,L]
 RewriteRule ^index\.php/om-os/?$ /om-gea.php [R=301,L]
 RewriteRule ^index\.php/galleri/?$ /index.php#kompetencer [R=301,L,NE]
 RewriteRule ^index\.php/kontakt/?$ /index.php#kontaktoplysninger [R=301,L,NE]
-RewriteRule ^(index|om-gea|privatliv)\.html$ /$1.php [R=301,L]
+RewriteRule ^(index|om-gea|privatliv|ejendomsservice|groen-pleje|anlaeg-og-brolaegning)\.html$ /$1.php [R=301,L]
 RewriteRule ^ydelser\.(html|php)$ /index.php [R=301,L]

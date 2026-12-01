@@ -212,3 +212,13 @@ dialog{border:1px solid var(--line);background:var(--green-deep);color:var(--cre
  .about-values{margin-top:.4rem;row-gap:.45rem}
  .about-detail-row,.about-recognition,#moed-kim{padding-top:.45rem}
 }
+
+/* Service information remains separate from the full-card gallery action. */
+.section-actions{display:flex;align-items:center;justify-content:flex-end;gap:clamp(.45rem,1.3vw,1.3rem);flex-wrap:wrap}
+.section-actions .services-link{color:var(--lime);text-decoration:underline;text-underline-offset:.2em}
+.service-detail{width:100%;max-width:1200px}
+.service-lead{display:grid;grid-template-columns:1.2fr 1fr;align-items:start;gap:2rem;margin-bottom:1.5rem}
+.service-lead>img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px}
+.service-explanation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;border-block:1px solid var(--line);padding-block:1.4rem}
+.service-detail h2{line-height:1.25;font-size:1.2rem}.service-detail a{color:var(--lime)}
+@media(max-width:700px){.section-actions{gap:.15rem .65rem}.service-lead,.service-explanation{grid-template-columns:1fr;gap:1rem}}

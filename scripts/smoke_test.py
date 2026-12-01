@@ -52,7 +52,7 @@ with sync_playwright() as p:
         home_trust = None
         home_height = None
         home_bottom = None
-        for path in ["index.html","om-gea.html","privatliv.html"]:
+        for path in ["index.html","om-gea.html","privatliv.html","ejendomsservice.html","groen-pleje.html","anlaeg-og-brolaegning.html"]:
             assert page.goto(base+path).ok
             assert page.locator("h1").count()==1
             assert page.locator(".header nav > *").all_inner_texts() == ["Forside","Om GEA","Kontakt"]
@@ -133,10 +133,13 @@ with sync_playwright() as p:
                 except PlaywrightTimeout as exc:
                     details = image.evaluate("(i) => ({src:i.currentSrc || i.src, complete:i.complete, naturalWidth:i.naturalWidth, loading:i.loading})")
                     raise AssertionError((name,path,"image failed to load within 15 seconds",details)) from exc
+        assert page.locator("main .related-services a").count() == 3
+        assert page.locator('link[rel="canonical"]').count() == 0
         # Navigation from an inner page and legacy deep links must reach the home cards.
         page.locator('.header nav a[href="index.html"]').click()
         page.wait_for_url(base+"index.html")
         assert page.locator("#kompetencer").is_visible()
+        assert page.locator('a.services-link[href="ejendomsservice.html"]').is_visible()
         for anchor in ("serviceaftaler","groen-pleje","anlaeg"):
             page.goto(base+"ydelser.html#"+anchor)
             page.wait_for_url(base+"index.html#"+anchor)

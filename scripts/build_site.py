@@ -204,7 +204,7 @@ home = f"""<main id="main" class="home-main">
 <div class="hero-actions"><button class="btn hero-btn" data-contact>Tal med Kim om en aftale <span aria-hidden="true">↗</span></button>{film_button("kim")}{film_button("anlaeg")}</div></div>
 <div class="slider-controls" aria-label="Billedslider"><button type="button" data-prev aria-label="Forrige billede">‹</button><div class="dots">{''.join(f'<button type="button" data-slide="{i}" aria-label="Vis billede {i+1}" aria-pressed="{"true" if i==0 else "false"}"></button>' for i in range(4))}</div><button type="button" data-next aria-label="Næste billede">›</button><button type="button" data-pause aria-label="Sæt billedskift på pause" aria-pressed="false">Ⅱ</button></div>
 </section>
-<section class="service-section" id="kompetencer" aria-labelledby="services-title"><div class="section-head"><h2 id="services-title">Tre stærke kompetencer</h2><div class="section-actions"><button type="button" class="gallery-all" data-gallery="all">Se hele galleriet <span aria-hidden="true">↗</span></button></div></div><div class="service-grid">{cards}</div></section>
+<section class="service-section" id="kompetencer" aria-labelledby="services-title"><div class="section-head"><h2 id="services-title">Tre stærke kompetencer</h2><div class="section-actions"><a class="services-link" href="ejendomsservice.html">Læs om ydelserne ↗</a><button type="button" class="gallery-all" data-gallery="all">Se hele galleriet <span aria-hidden="true">↗</span></button></div></div><div class="service-grid">{cards}</div></section>
 {trust}{gallery_dialog}</main>"""
 about = f"""<main id="main" class="about-page"><div class="about-content">
 <div class="about-grid">
@@ -231,9 +231,49 @@ about = f"""<main id="main" class="about-page"><div class="about-content">
 privacy = """<main id="main" class="inner"><p class="eyebrow">Testversion</p><h1>Privatliv og kontakt</h1><p>Dette er en offentlig design- og funktionstest på GitHub Pages. Kontaktformularen sender ikke oplysninger og er ikke tilsluttet en mailtjeneste. Indtast ikke rigtige personoplysninger i testformularen.</p><p>Ved direkte kontakt via telefon eller e-mail skal GEA håndtere henvendelsen. GitHub leverer testhosting. Der anvendes ingen analyseværktøjer eller tredjepartsindlejringer i denne version.</p><p>Den endelige privatlivspolitik skal færdiggøres, når kontaktformularens produktionsløsning og hosting er besluttet.</p><p>GEA · Porschevej 14, 7100 Vejle<br>Hovedvejen 7, 5500 Middelfart · <a href="mailto:info@g-e-a.dk">info@g-e-a.dk</a></p></main>"""
 pages = [
     ("index.html","GEA | Ejendomsservice, anlæg og brolægning i Region Syddanmark","Fast ejendomsservice til erhverv og private i hele Region Syddanmark. Grøn pleje, brolægning og anlæg. Tal med Kim.",home,"home"),
-    ("om-gea.html","Om GEA | Grøn ejendomsservice og anlægsgartner","GEA i Vejle: ejendomsservice og anlæg til erhverv og private i Region Syddanmark.",about,"about-view"),
+    ("om-gea.html","Om GEA | Grøn ejendomsservice og anlægsgartner","GEA i Vejle og Middelfart: faguddannede anlægsgartnere og ejendomsserviceteknikere til erhverv og private i Region Syddanmark.",about,"about-view"),
     ("privatliv.html","Privatliv og kontakt | GEA","Information om GEA's testhjemmeside og kontakt.",privacy,"subpage"),
 ]
+# Substantive service pages, separate from the compact homepage and its galleries.
+service_details = [
+    ("ejendomsservice", "property", "Ejendomsservice og faste serviceaftaler",
+     "Fast ejendomsservice i Region Syddanmark | GEA",
+     "GEA tilbyder ejendomsservice og faste serviceaftaler til erhverv, boligforeninger og private fra Vejle og Middelfart.",
+     "Få en fast samarbejdspartner til den løbende pasning af ejendommens udearealer. GEA tilpasser opgaver og hyppighed til den enkelte ejendom, så udendørsarealer fremstår velholdte året rundt.",
+     [
+       ("Faste aftaler til virksomheder og boligforeninger", "En serviceaftale gør det lettere at planlægge tilbagevendende opgaver og samle ansvaret hos én leverandør. Vi afstemmer de konkrete opgaver, forventninger til kvalitet og intervaller med jer. Det kan eksempelvis være pleje af fællesarealer, græsslåning, ukrudtsbekæmpelse og løbende vedligeholdelse af belægninger."),
+       ("Ejendommens praktiske vedligeholdelse", "GEA kan hjælpe med praktiske ejendomsopgaver som rensning af tagrender, algebekæmpelse og flyttesyn. Vi aftaler omfanget ud fra ejendommens behov. Grøn pleje og anlægsarbejde kan kombineres med den løbende service, så forskellige opgaver kan planlægges samlet."),
+       ("Vintervedligeholdelse", "Snerydning og glatførebekæmpelse kan indgå efter nærmere aftale om arealer, adgangsforhold, responstid og omfang. Kontakt os, hvis I ønsker at samle sommer- og vintervedligeholdelsen hos samme leverandør.")
+     ]),
+    ("groen-pleje", "green", "Grøn pleje og vedligeholdelse",
+     "Grøn pleje og anlægsgartner i Region Syddanmark | GEA",
+     "Grøn vedligeholdelse, græsslåning, beskæring og pleje af udearealer for virksomheder, foreninger og private. Kontakt GEA.",
+     "Velplejede grønne områder giver et godt førstehåndsindtryk af en ejendom. GEA hjælper med den løbende vedligeholdelse af græs, beplantning og fællesarealer, både som enkeltopgaver og som en del af en fast aftale.",
+     [
+       ("Græsslåning og pleje af grønne fællesarealer", "Vi tilpasser plejen til arealernes anvendelse og årstiden. Græsslåning og vertikalskæring kan indgå i vedligeholdelsen af græsarealer ved erhvervsejendomme, institutioner og boligforeninger."),
+       ("Hækklipning, beskæring og træarbejde", "GEA tilbyder beskæring af træer og buske, hækklipning og træfældning efter aftale. Omfanget fastlægges ud fra beplantning, adgangsforhold og den ønskede vedligeholdelsesstandard."),
+       ("Ukrudtsbekæmpelse og sæsonpleje", "Lugning, ukrudtsbekæmpelse og pasning af bede kan planlægges gennem sæsonen. Vi afklarer metode og behov med kunden, så grøn pleje passer til ejendommens anvendelse. Ønsker I en fast løsning, kan opgaverne samles med ejendomsservice.")
+     ]),
+    ("anlaeg-og-brolaegning", "paving", "Brolægning og anlægsarbejde",
+     "Brolægning og anlægsarbejde i Region Syddanmark | GEA",
+     "GEA udfører brolægning og anlægsarbejde for erhverv og private i Region Syddanmark. Belægninger i betonsten, klinker og granit.",
+     "GEA udfører gråt anlæg og brolægning med fokus på funktion, materialevalg og omhyggelig udførelse. Vi hjælper både virksomheder og private med at etablere eller forny udearealer.",
+     [
+       ("Belægninger til erhvervsarealer og private ejendomme", "Fra adgangsveje, indgangspartier og gangarealer til terrasser og indkørsler. Vi afstemmer belægningens anvendelse, belastning og det ønskede udtryk, så løsningen passer til opgaven."),
+       ("Materialevalg: betonsten, klinker og granit", "Valg af sten og belægning har betydning for både udtryk, anvendelse og den efterfølgende vedligeholdelse. Vi tager udgangspunkt i jeres ønsker og de praktiske forhold på stedet, når løsningen planlægges."),
+       ("Underlag, fald og afvanding", "En velfungerende belægning kræver et egnet underlag og hensyn til terræn og overfladevand. Vi afklarer opbygning, gravearbejde og afvanding i forhold til projektet. Eventuelle autorisationskrævende arbejder skal aftales særskilt med en relevant autoriseret virksomhed.")
+     ]),
+]
+for slug, photo, heading, title, description, intro, sections in service_details:
+    sections_html = "".join(f'<section><h2>{escape(h)}</h2><p>{escape(p)}</p></section>' for h,p in sections)
+    related = " · ".join(f'<a href="{other}.html">{escape(label)}</a>' for other,_,label,*_ in service_details if other != slug)
+    body = f"""<main id="main" class="inner service-detail">
+<p class="eyebrow">GEA · Kompetencer</p><h1>{escape(heading)}</h1>
+<div class="service-lead"><div><p class="lede">{escape(intro)}</p><p>Med adresser i Vejle og Middelfart ønsker GEA at servicere hele Region Syddanmark, herunder Trekantområdet, Fyn, Sydvestjylland og Sønderjylland. Vi aftaler den konkrete opgave og dækning med jer.</p></div>{img(photo)}</div>
+<div class="service-explanation">{sections_html}</div>
+<section><h2>Få en løsning til jeres ejendom</h2><p>Kontakt Kim på <a href="tel:+4528969860">28 96 98 60</a> eller <a href="mailto:info@g-e-a.dk">info@g-e-a.dk</a> for at afklare omfang og en mulig aftale. Se GEA's egne billeder i <a href="index.html#kompetencer">gallerierne på forsiden</a>.</p></section>
+<section class="related-services"><h2>Andre kompetencer</h2><p>{related} · <a href="om-gea.html">Om GEA</a></p></section></main>"""
+    pages.append((slug+".html",title,description,body,"subpage"))
 for filename,title,desc,body,cls in pages:
     (OUT / filename).write_text(layout(title,desc,body,cls),encoding="utf-8")
 # GitHub Pages cannot issue HTTP redirects. Preserve old bookmarks with a tiny

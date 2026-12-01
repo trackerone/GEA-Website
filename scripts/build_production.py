@@ -36,12 +36,31 @@ contact_name="contact-live-"+hashlib.sha256(contact_js).hexdigest()[:12]+".js"
 (public/contact_name).write_bytes(contact_js)
 (public/"contact-live.js").unlink()
 data = json.loads((DIST / "gallery.json").read_text())
-for page in ("index","om-gea","privatliv"):
+pages = ("index","om-gea","privatliv","ejendomsservice","groen-pleje","anlaeg-og-brolaegning")
+domain = "https://g-e-a.dk"
+canonical = {page: domain + ("/" if page == "index" else "/" + page + ".php") for page in pages}
+address = lambda street,city,postcode: {"@type":"PostalAddress","streetAddress":street,"addressLocality":city,"postalCode":postcode,"addressCountry":"DK"}
+vejle = address("Porschevej 14","Vejle","7100")
+middelfart = address("Hovedvejen 7","Middelfart","5500")
+business = {"@context":"https://schema.org","@type":"LocalBusiness","@id":domain+"/#gea","name":"GEA Grøn Ejendomsservice & Anlægsgartner","url":domain+"/","telephone":"+4528969860","email":"info@g-e-a.dk","address":middelfart,"location":[{"@type":"Place","address":vejle},{"@type":"Place","address":middelfart}],"areaServed":{"@type":"AdministrativeArea","name":"Region Syddanmark"},"image":domain+"/images/hero-1-1600.webp","logo":domain+"/images/logo.png","sameAs":["https://dk.trustpilot.com/review/www.g-e-a.dk","https://www.facebook.com/profile.php?id=100064471968807&sk=photos"]}
+for page in pages:
     html=(DIST / (page+".html")).read_text()
     html=re.sub(r'src="site-[a-f0-9]+\.js"',f'src="{scriptname}"',html,count=1)
     html=html.replace('</head>',f'<script src="{contact_name}" defer></script></head>')
     html=html.replace('content="noindex, nofollow"','content="%%GEA_ROBOTS%%"')
-    for target in ("index","om-gea","privatliv"):
+    if page=="privatliv":
+        html=html.replace("Information om GEA&#x27;s testhjemmeside og kontakt.","Læs om GEA's kontaktformular og behandling af henvendelser.")
+    # Only emit production-domain metadata when indexing is explicitly enabled.
+    seo = f'<link rel="canonical" href="{canonical[page]}"><meta property="og:url" content="{canonical[page]}"><meta property="og:type" content="website"><meta property="og:locale" content="da_DK"><meta property="og:site_name" content="GEA">'
+    title = re.search(r'<title>(.*?)</title>',html).group(1)
+    description = re.search(r'<meta name="description" content="([^"]*)">',html).group(1)
+    seo += f'<meta property="og:title" content="{title}"><meta property="og:description" content="{description}">'
+    cover = {"ejendomsservice":"property-1000","groen-pleje":"green-1000","anlaeg-og-brolaegning":"paving-1000"}.get(page,"hero-1-1600")
+    seo += f'<meta property="og:image" content="{domain}/images/{cover}.webp">'
+    if page=="index":
+        seo += '<script type="application/ld+json">'+json.dumps(business,ensure_ascii=False).replace("<","\\u003c")+'</script>'
+    html=html.replace('</head>', '%%GEA_SEO_START%%'+seo+'%%GEA_SEO_END%%</head>')
+    for target in pages:
         html=html.replace(f'href="{target}.html',f'href="{target}.php')
     html=html.replace('· Testversion','%%GEA_STAGE%%')
     html=html.replace('Testversion: formularen sender ikke oplysninger. Du kan prøve layoutet uden at indtaste rigtige personoplysninger.','Oplysningerne bruges til at besvare din henvendelse. Læs mere under privatliv og kontakt.')
@@ -64,6 +83,10 @@ for page in ("index","om-gea","privatliv"):
     assert 'data-live="true"' in html and '%%GEA_CSRF%%' in html and 'Afprøv formular' not in html
     (private/"templates"/(page+".html")).write_text(html,encoding="utf-8")
     (public/(page+".php")).write_text("<?php\nrequire dirname(__DIR__) . '/gea-private/bootstrap.php';\ngea_render('"+page+"');\n")
-(public/"robots.txt").write_text("User-agent: *\nDisallow:\n")
+# The sitemap and robots directive follow the same launch switch as HTML.
+urls = "".join("<url><loc>"+url+"</loc></url>" for url in canonical.values())
+xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls+'</urlset>'
+(public/"sitemap.php").write_text("<?php\nrequire dirname(__DIR__).'/gea-private/bootstrap.php';\nif (!gea_config()['indexing']) { http_response_code(404); exit; }\nheader('Content-Type: application/xml; charset=UTF-8');\nheader('Cache-Control: no-store');\necho '"+xml+"';\n")
+(public/"robots.php").write_text("<?php\nrequire dirname(__DIR__).'/gea-private/bootstrap.php';\nheader('Content-Type: text/plain; charset=UTF-8');\nheader('Cache-Control: no-store');\necho \"User-agent: *\\nDisallow:\\n\";\nif (gea_config()['indexing']) echo \"Sitemap: https://g-e-a.dk/sitemap.xml\\n\";\n")
 shutil.copy2(ROOT/"production/INSTALLATION.md",OUT/"INSTALLATION.md")
 print("Production package staged; install Composer dependencies in gea-private before distribution.")

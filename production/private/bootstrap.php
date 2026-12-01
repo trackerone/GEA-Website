@@ -57,7 +57,7 @@ function gea_gallery(): array {
     return $data;
 }
 function gea_render(string $page): void {
-    if (!in_array($page, ['index','om-gea','privatliv'], true)) { http_response_code(404); return; }
+    if (!in_array($page, ['index','om-gea','privatliv','ejendomsservice','groen-pleje','anlaeg-og-brolaegning'], true)) { http_response_code(404); return; }
     gea_session();
     $token = $_SESSION['csrf'];
     session_write_close();
@@ -79,6 +79,11 @@ function gea_render(string $page): void {
             $count = count($gallery[$group]);
             $replace['%%GEA_COUNT_'.$group.'%%'] = $count . ($count === 1 ? ' billede' : ' billeder');
         }
+    }
+    if ($config['indexing']) {
+        $html = str_replace(['%%GEA_SEO_START%%','%%GEA_SEO_END%%'], '', $html);
+    } else {
+        $html = preg_replace('/%%GEA_SEO_START%%.*?%%GEA_SEO_END%%/s', '', $html);
     }
     echo strtr($html, $replace);
 }
