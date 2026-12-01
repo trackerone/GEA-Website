@@ -209,8 +209,8 @@ home = f"""<main id="main" class="home-main">
 about = f"""<main id="main" class="about-page"><div class="about-content">
 <div class="about-grid">
 <div class="about-lead-row"><section id="faglighed" class="about-intro"><p class="eyebrow">Om GEA</p><h1>Faglighed, erfaring og ordentlighed</h1>
-<p class="lede">GEA Grøn Ejendomsservice &amp; Anlægsgartner er en alsidig virksomhed, der løser både store og små opgaver for virksomheder, grundejerforeninger, institutioner og private.</p>
-<p>Vi er faguddannede ejendomsserviceteknikere og anlægsgartnere. Med over 15 års brancheerfaring leverer vi konkurrencedygtige, omhyggeligt udførte løsninger, der tager udgangspunkt i kundens individuelle behov. Vi er til rådighed fra enkeltopgaver til faste aftaler i hele Region Syddanmark – Trekantområdet, Fyn, Sydvestjylland og Sønderjylland.</p></section>
+<p class="lede">GEA Grøn Ejendomsservice &amp; Anlægsgartner løser store og små opgaver for virksomheder, grundejerforeninger, institutioner og private.</p>
+<p>Vores faguddannede ejendomsserviceteknikere og anlægsgartnere har over 15 års brancheerfaring. Vi leverer omhyggeligt håndværk til konkurrencedygtige priser og tilpasset kundens individuelle behov – fra enkeltopgaver til faste aftaler i hele Region Syddanmark: Trekantområdet, Fyn, Sydvestjylland og Sønderjylland.</p></section>
 <div class="about-photos" aria-label="GEA's medarbejdere i arbejde">{img("about-turf","GEA-medarbejdere lægger rullegræs")}{img("about-paving","GEA-medarbejder arbejder med belægning")}{img("about-planting","GEA-medarbejder planter ved en ejendom")}</div></div>
 <div class="about-detail-row"><section id="vaerdier" class="about-section"><h2>Fire principper i vores samarbejde</h2><p class="principle-intro">Vi tilpasser vores indsats til jeres individuelle behov.</p><div class="about-values">
 <article>{icon("building")}<div><h3>Service</h3><p>God service og et tæt samarbejde.</p></div></article>

@@ -139,7 +139,7 @@ dialog{border:1px solid var(--line);background:var(--green-deep);color:var(--cre
 
 @media(max-width:650px){.header nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 .5rem}.header nav a,.header nav .nav-contact{justify-content:center;text-align:center}}
 
-/* M2.12: approved editorial wireframe. Natural-height rows; shared page shell. */
+/* M2.13: approved editorial wireframe, compact desktop rows. Natural-height rows; shared page shell. */
 .about-page{width:100%;margin:0;min-width:0}
 .about-content{width:100%;padding:clamp(.8rem,1.8vh,1.4rem) var(--pad)}
 .about-grid{display:flex;flex-direction:column;gap:clamp(.65rem,1.5vh,1rem)}
@@ -192,4 +192,23 @@ dialog{border:1px solid var(--line);background:var(--green-deep);color:var(--cre
   .about-grid{gap:.65rem}
   .about-photos img{height:132px}
   .about-detail-row,.about-recognition,#moed-kim{padding-top:.55rem}
+}
+
+/* Layout measured in Chromium at 1440x900 and 1366x768 before committing.
+   Keep the approved content and font sizes; use width and reduce line wrapping. */
+@media(min-width:901px) and (orientation:landscape){
+ .about-lead-row{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+ .about-lead-row,.about-detail-row{column-gap:clamp(1.25rem,2vw,2rem)}
+ .about-values article div{min-width:0}
+ .about-values article h3,.about-values article p{display:inline;line-height:1.35}
+ .about-values article h3{margin-right:.35rem}
+ .about-values{row-gap:.8rem}
+ .about-photos{align-self:center}
+ .about-grid{gap:clamp(.65rem,1.4vh,.9rem)}
+}
+@media(min-width:901px) and (orientation:landscape) and (max-height:820px){
+ .about-lead-row{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+ .about-grid{gap:.55rem}
+ .about-values{margin-top:.4rem;row-gap:.45rem}
+ .about-detail-row,.about-recognition,#moed-kim{padding-top:.45rem}
 }
