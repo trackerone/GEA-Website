@@ -283,6 +283,25 @@ with sync_playwright() as p:
     for name,w,h in [("full-hd",1920,1080),("qhd-32-inch",2560,1440),("uhd",3840,2160),("desktop-mode-portrait",980,1880)]:
         page=browser.new_page(viewport={"width":w,"height":h},reduced_motion="reduce")
         assert page.goto(base+"index.html").ok
+        for image in page.locator(".gallery-cover img").all():
+            image.scroll_into_view_if_needed()
+            page.wait_for_function("(i)=>i.complete && i.naturalWidth>0",arg=image.element_handle())
+        page.evaluate("window.scrollTo(0,0)")
+        home_metrics=page.evaluate("""()=>({height:document.documentElement.scrollHeight,width:document.documentElement.scrollWidth,footer:document.querySelector('.footer').getBoundingClientRect().bottom,body:parseFloat(getComputedStyle(document.querySelector('.intro')).fontSize),card:parseFloat(getComputedStyle(document.querySelector('.card-description')).fontSize),photo:document.querySelector('.gallery-cover img').getBoundingClientRect().height,hero:document.querySelector('.hero').getBoundingClientRect().height,heading:parseFloat(getComputedStyle(document.querySelector('.hero h1')).fontSize),columns:getComputedStyle(document.querySelector('.service-grid')).gridTemplateColumns.split(' ').length})""")
+        print(name,"Home responsive metrics",home_metrics,flush=True)
+        page.screenshot(path=str(screens/f"home-{name}.png"),full_page=True)
+        assert home_metrics["width"]<=w
+        assert abs(home_metrics["footer"]-home_metrics["height"])<=4 and home_metrics["footer"]>=h-4
+        if w>=1920:
+            assert home_metrics["height"]<=h+4,(name,home_metrics)
+            assert home_metrics["body"]>= (20 if w==1920 else 26 if w==2560 else 32)
+            assert home_metrics["card"]>= (16 if w==1920 else 21 if w==2560 else 27)
+            assert home_metrics["photo"]>=h*.16,(name,home_metrics)
+            assert home_metrics["hero"]>=h*.32,(name,home_metrics)
+            assert home_metrics["columns"]==3
+            assert page.evaluate("""()=>{const a=document.querySelector('.hero-actions').getBoundingClientRect(),b=document.querySelector('.slider-controls').getBoundingClientRect(),h=document.querySelector('.hero').getBoundingClientRect();return a.bottom<=h.bottom && (a.right<=b.left || a.bottom<=b.top || b.right<=a.left)}"""),(name,"hero controls overlap")
+        else:
+            assert home_metrics["columns"]==1 and home_metrics["body"]>=20
         home_bottom=page.evaluate("()=>[document.querySelector('.trust').getBoundingClientRect().top,document.querySelector('.footer').getBoundingClientRect().top]")
         assert page.goto(base+"om-gea.html").ok
         assert page.locator('meta[name="gea-build"]').get_attribute("content")==os.environ.get("GITHUB_SHA",page.locator('meta[name="gea-build"]').get_attribute("content"))

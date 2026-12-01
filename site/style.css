@@ -231,3 +231,64 @@ dialog{border:1px solid var(--line);background:var(--green-deep);color:var(--cre
 .service-explanation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;border-block:1px solid var(--line);padding-block:1.4rem}
 .service-detail h2{line-height:1.25;font-size:1.2rem}.service-detail a{color:var(--lime)}
 @media(max-width:700px){.section-actions{gap:.15rem .65rem}.service-lead,.service-explanation{grid-template-columns:1fr;gap:1rem}}
+
+/* M3.2: shared primary-page scale, including the homepage and portrait desktop mode.
+   Keep the compact laptop layout; large screens grow the content as well as images. */
+.home{min-height:100svh}
+.home-main{flex:1}
+.home>.header,.home>.footer,.home-main>.trust{flex:none}
+.home .hero{flex:1}
+@media(min-width:1600px) and (orientation:landscape) and (min-height:900px){
+  :is(.home,.about-view){--shell-type:clamp(1rem,min(1vw,1.8svh),2rem)}
+  :is(.home,.about-view)>.header{font-size:var(--shell-type);padding-block:.45em;min-height:84px}
+  :is(.home,.about-view) .brand img{height:clamp(64px,6.5svh,140px)}
+  :is(.home,.about-view) .header nav a,:is(.home,.about-view) .header .nav-contact{font-size:1em}
+  :is(.home,.about-view) .trust{font-size:var(--shell-type);padding-block:.6em}
+  :is(.home,.about-view) .trust>div,:is(.home,.about-view) .trust>a{gap:.65em;padding:.15em .55em}
+  :is(.home,.about-view) .trust strong{font-size:.92em}
+  :is(.home,.about-view) .trust small{font-size:.73em}
+  :is(.home,.about-view) .trust .association-logo{width:5.7em}
+  :is(.home,.about-view)>.footer{font-size:var(--shell-type);padding-block:.6em;gap:1.25em}
+  :is(.home,.about-view) .footer strong{font-size:1em}
+  :is(.home,.about-view) .footer-phone{font-size:1.9em}
+  :is(.home,.about-view) .footer-contact>a,:is(.home,.about-view) .address{font-size:.84em}
+  .home .hero{min-height:clamp(300px,32svh,700px)}
+  .home .hero-copy{font-size:clamp(1.2rem,min(1.1vw,2svh),2.2rem);width:76%;padding-block:1.1em 2em}
+  .home .hero .eyebrow{font-size:.75em;margin-bottom:.6em}
+  .home .hero h1{font-size:clamp(3.2rem,min(3.55vw,6.3svh),8.5rem);max-width:none;line-height:1.04;margin-bottom:.3em}
+  .home .intro{font-size:1em;max-width:65ch;margin-bottom:.8em}
+  .home .hero-actions{gap:.6em}
+  .home .hero-btn,.home .hero-actions .film-button{font-size:.92em;padding:.7em 1em}
+  .home .slider-controls{font-size:var(--shell-type);bottom:.6em}
+  .home .slider-controls button{height:max(36px,1.9em);min-width:max(36px,1.9em)}
+  .home .dots button{min-width:max(25px,1.4em)}
+  .home .service-section{font-size:var(--shell-type);padding-block:.6em}
+  .home .section-head{margin-bottom:.55em}
+  .home .section-head h2{font-size:1.6em}
+  .home .section-head a,.home .gallery-all{font-size:.87em}
+  .home .service-grid{gap:1.05em}
+  .home .gallery-cover>img{height:clamp(150px,17svh,420px)}
+  .home .card-copy{padding:.65em .8em;gap:.7em}
+  .home .card-copy .card-title{font-size:1.25em}
+  .home .card-copy .card-description{font-size:.92em;line-height:1.3}
+  .home .gallery-badge{font-size:.76em;padding:.4em .6em}
+  .home .card-arrow{font-size:1.2em}
+}
+/* A phone's "desktop site" mode often reports 980 CSS px in portrait.
+   Give it a real stacked layout instead of a shrunken landscape page. */
+@media(min-width:901px) and (orientation:portrait){
+  :is(.home,.about-view) .trust{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+  :is(.home,.about-view) .trust>:nth-child(even){border:0}
+  :is(.home,.about-view) .trust>div,:is(.home,.about-view) .trust>a{justify-content:flex-start}
+  :is(.home,.about-view) .trust .trust-membership{grid-column:1/-1;justify-content:center}
+  :is(.home,.about-view) .header nav a,:is(.home,.about-view) .header .nav-contact{font-size:1.15rem}
+  .home .hero{min-height:clamp(380px,46vw,650px)}
+  .home .hero-copy{width:100%;padding-block:1.5rem 4rem}
+  .home .hero h1{font-size:clamp(2.2rem,5vw,4.5rem);max-width:100%}
+  .home .intro{font-size:clamp(1.1rem,2.1vw,1.5rem);max-width:65ch}
+  .home .service-grid{grid-template-columns:1fr}
+  .home .gallery-cover>img{height:clamp(170px,23vw,300px)}
+  .home .card-copy .card-title{font-size:clamp(1.25rem,2.4vw,1.7rem)}
+  .home .card-copy .card-description{font-size:clamp(1rem,1.9vw,1.3rem)}
+  .home .section-head h2{font-size:clamp(1.5rem,3vw,2.2rem)}
+}
