@@ -217,7 +217,7 @@ about = f"""<main id="main" class="inner about-page"><p class="eyebrow">Om GEA</
 <article>{icon("clock")}<h3>Levering</h3><p>Vi lægger vægt på at holde den aftalte tidsplan.</p></article>
 </div></section>
 <section class="region" id="troværdighed"><h2>Tryghed og engagement</h2><div class="about-facts">
-<article id="garanti"><h3>Håndværkergaranti</h3><p>GEA er omfattet af Håndværkergaranti, som giver private kunder ekstra tryghed. Ordningen kan dække op til 150.000 kr. inkl. moms pr. sag ved fejl og mangler, når garantiordningens betingelser er opfyldt.</p><p><a href="https://www.dag.dk/haandvaerkergaranti/" rel="noopener noreferrer">Læs om garantiordningen og dens vilkår ↗</a></p></article>
+<article id="garanti"><h3>Håndværkergaranti</h3><p>GEA er omfattet af Håndværkergaranti, som giver private kunder ekstra tryghed. Ordningen kan dække op til 150.000 kr. inkl. moms pr. sag ved fejl og mangler, når garantiordningens betingelser er opfyldt.</p><p><a href="https://www.xn--hndvrkergaranti-hlbu.dk/" rel="noopener noreferrer">Læs om garantiordningen og dens vilkår ↗</a></p></article>
 <article id="gazelle"><h3>Børsen Gazelle 2017</h3><p>GEA modtog Gazelle-udmærkelsen i 2017 – en milepæl i virksomhedens udvikling.</p></article>
 <article id="sponsor"><h3>Vejen Golfklub</h3><p>Vi er sponsor i Vejen Golfklub og bakker op om det lokale foreningsliv.</p></article>
 <article id="anmeldelser"><h3>Kundernes erfaringer</h3><p>Læs kundernes egne vurderinger af GEA og vores arbejde på Trustpilot.</p><a href="https://dk.trustpilot.com/review/www.g-e-a.dk">Læs anmeldelser på Trustpilot ↗</a></article>
