@@ -119,6 +119,8 @@ with TemporaryDirectory() as temp:
                         assert page.locator(".about-values article").count() == 4
                         assert page.locator("#vaerdier, #garanti, .about-values article").evaluate_all("els=>els.every(el=>getComputedStyle(el).borderTopWidth==='0px' && getComputedStyle(el).backgroundColor==='rgba(0, 0, 0, 0)')")
                         assert page.locator(".about-photos img").count() == 3
+                        assert page.locator(".about-photo").count() == 3
+                        assert page.locator(".about-intro h1 span").is_visible()
                         for topic in ("about-gazelle","about-sponsor","about-anmeldelser"):
                             assert page.locator("#"+topic+" h3").is_visible()
                             assert page.locator("#"+topic+" p").inner_text().strip()

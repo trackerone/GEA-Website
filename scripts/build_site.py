@@ -208,10 +208,10 @@ home = f"""<main id="main" class="home-main">
 {trust}{gallery_dialog}</main>"""
 about = f"""<main id="main" class="about-page"><div class="about-content">
 <div class="about-grid">
-<div class="about-lead-row"><section id="faglighed" class="about-intro"><p class="eyebrow">Om GEA</p><h1>Faglighed, erfaring og ordentlighed</h1>
+<div class="about-lead-row"><section id="faglighed" class="about-intro"><p class="eyebrow">Om GEA</p><h1>Faglighed, erfaring <span>og ordentlighed</span></h1>
 <p class="lede">GEA Grøn Ejendomsservice &amp; Anlægsgartner løser store og små opgaver for virksomheder, grundejerforeninger, institutioner og private.</p>
 <p>Vores faguddannede ejendomsserviceteknikere og anlægsgartnere har over 15 års brancheerfaring. Vi leverer omhyggeligt håndværk til konkurrencedygtige priser og tilpasset kundens individuelle behov – fra enkeltopgaver til faste aftaler i hele Region Syddanmark: Trekantområdet, Fyn, Sydvestjylland og Sønderjylland.</p></section>
-<div class="about-photos" aria-label="GEA's medarbejdere i arbejde">{img("about-turf","GEA-medarbejdere lægger rullegræs")}{img("about-paving","GEA-medarbejder arbejder med belægning")}{img("about-planting","GEA-medarbejder planter ved en ejendom")}</div></div>
+<div class="about-photos" aria-label="GEA's medarbejdere i arbejde"><figure class="about-photo">{img("about-turf","GEA-medarbejdere lægger rullegræs")}</figure><figure class="about-photo">{img("about-paving","GEA-medarbejder arbejder med belægning")}</figure><figure class="about-photo">{img("about-planting","GEA-medarbejder planter ved en ejendom")}</figure></div></div>
 <div class="about-detail-row"><section id="vaerdier" class="about-section"><h2>Fire principper i vores samarbejde</h2><p class="principle-intro">Vi tilpasser vores indsats til jeres individuelle behov.</p><div class="about-values">
 <article>{icon("building")}<div><h3>Service</h3><p>God service og et tæt samarbejde.</p></div></article>
 <article>{icon("star")}<div><h3>Pris</h3><p>En konkurrencedygtig pris tilpasset opgaven.</p></div></article>

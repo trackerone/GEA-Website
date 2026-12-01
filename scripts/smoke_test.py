@@ -279,6 +279,31 @@ with sync_playwright() as p:
         assert not errors,errors
         print(name,"galleries and both films passed; homepage height",page.evaluate("document.documentElement.scrollHeight"),"viewport",h,flush=True)
         page.close()
+    # Large-screen visual regression: actual originals, same footer rails, fluid type and photos.
+    for name,w,h in [("full-hd",1920,1080),("qhd-32-inch",2560,1440),("uhd",3840,2160),("desktop-mode-portrait",980,1880)]:
+        page=browser.new_page(viewport={"width":w,"height":h},reduced_motion="reduce")
+        assert page.goto(base+"index.html").ok
+        home_bottom=page.evaluate("()=>[document.querySelector('.trust').getBoundingClientRect().top,document.querySelector('.footer').getBoundingClientRect().top]")
+        assert page.goto(base+"om-gea.html").ok
+        assert page.locator('meta[name="gea-build"]').get_attribute("content")==os.environ.get("GITHUB_SHA",page.locator('meta[name="gea-build"]').get_attribute("content"))
+        for image in page.locator(".about-photos img").all():
+            image.scroll_into_view_if_needed()
+            page.wait_for_function("(i)=>i.complete && i.naturalWidth>0",arg=image.element_handle())
+        page.evaluate("window.scrollTo(0,0)")
+        metrics=page.evaluate("""()=>({height:document.documentElement.scrollHeight,width:document.documentElement.scrollWidth,footer:document.querySelector('.footer').getBoundingClientRect().bottom,body:parseFloat(getComputedStyle(document.querySelector('.about-intro .lede')).fontSize),photo:document.querySelector('.about-photo').getBoundingClientRect().height,band:document.querySelector('.trust').getBoundingClientRect().top,footerTop:document.querySelector('.footer').getBoundingClientRect().top})""")
+        print(name,"About responsive metrics",metrics,flush=True)
+        page.screenshot(path=str(screens/f"about-{name}.png"),full_page=True)
+        assert metrics["width"]<=w
+        assert abs(metrics["footer"]-metrics["height"])<=4 and metrics["footer"]>=h-4
+        if w>=1920:
+            assert metrics["height"]<=h+4,(name,metrics)
+            assert all(abs(a-b)<=4 for a,b in zip(home_bottom,[metrics["band"],metrics["footerTop"]])),(name,home_bottom,metrics)
+            assert metrics["body"]>= (19 if w==1920 else 25 if w==2560 else 30)
+            assert metrics["photo"]>=h*.22,(name,metrics)
+        else:
+            assert metrics["body"]>=20
+            assert page.locator(".about-lead-row").evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length")==1
+        page.close()
     browser.close()
 if server:
     server.shutdown()
