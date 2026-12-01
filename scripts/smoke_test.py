@@ -50,6 +50,8 @@ with sync_playwright() as p:
         errors=[]
         page.on("pageerror",lambda exc: errors.append(str(exc)))
         home_trust = None
+        home_height = None
+        home_bottom = None
         for path in ["index.html","om-gea.html","privatliv.html"]:
             assert page.goto(base+path).ok
             assert page.locator("h1").count()==1
@@ -75,12 +77,16 @@ with sync_playwright() as p:
                 assert abs(metrics["gap"]) < 1 and abs(metrics["width"]-w) < 1 and abs(metrics["x"]) < 1, (name,path,metrics)
                 if path == "index.html":
                     home_trust = metrics
+                    home_height = page.evaluate("document.documentElement.scrollHeight")
+                    home_bottom = page.evaluate("()=>[document.querySelector('.trust').getBoundingClientRect().top+scrollY,document.querySelector('.footer').getBoundingClientRect().top+scrollY]")
                 else:
                     assert home_trust == metrics, (name,"trust band differs",home_trust,metrics)
                     assert page.locator(".about-content").evaluate("el=>Math.abs(el.getBoundingClientRect().width-innerWidth)<1")
                     assert page.locator(".about-values article").count() == 4
                     assert page.locator(".about-values article").first.evaluate("el=>parseFloat(getComputedStyle(el).paddingTop)>=10")
                     assert page.locator(".about-values").evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length") == 2
+                    if name in ("desktop","laptop"):
+                        assert page.evaluate("()=>{const a=document.querySelector('#vaerdier').getBoundingClientRect(),b=document.querySelector('#garanti').getBoundingClientRect();return Math.abs(a.top-b.top)<1 && a.right<b.left}")
             if path == "om-gea.html":
                 assert page.locator('#garanti a[href="https://www.dag.dk/"]').count() == 2
                 assert page.locator('#garanti a[href="https://www.xn--hndvrkergaranti-hlbu.dk/"]').is_visible()
@@ -94,6 +100,11 @@ with sync_playwright() as p:
             if path == "om-gea.html":
                 if name in ("desktop","laptop"):
                     assert page.evaluate("document.documentElement.scrollHeight <= innerHeight + 4"), (name,"About exceeds viewport",page.evaluate("document.documentElement.scrollHeight"),h)
+                    page.evaluate("window.scrollTo(0,0)")
+                    about_height = page.evaluate("document.documentElement.scrollHeight")
+                    about_bottom = page.evaluate("()=>[document.querySelector('.trust').getBoundingClientRect().top+scrollY,document.querySelector('.footer').getBoundingClientRect().top+scrollY]")
+                    print(name,"home height",home_height,"about height",about_height,"home bottom",home_bottom,"about bottom",about_bottom,flush=True)
+                    assert abs(about_height-home_height)<=4 and all(abs(a-b)<=4 for a,b in zip(home_bottom,about_bottom)), (name,home_height,about_height,home_bottom,about_bottom)
                     assert page.locator(".footer").evaluate("el=>Math.abs(el.getBoundingClientRect().bottom-innerHeight)<5")
                 page.screenshot(path=str(screens/f"about-{name}.png"),full_page=True)
             assert "noindex" in page.locator('meta[name="robots"]').get_attribute("content")

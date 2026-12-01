@@ -80,6 +80,8 @@ with TemporaryDirectory() as temp:
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 home_trust = page.evaluate("""() => { const t=document.querySelector('.trust'), f=document.querySelector('.footer'), r=t.getBoundingClientRect(), c=getComputedStyle(t); return {width:r.width,x:r.x,height:r.height,gap:f.getBoundingClientRect().top-r.bottom,padding:c.padding,columns:c.gridTemplateColumns,lineHeight:c.lineHeight,radius:c.borderRadius} }""")
                 assert abs(home_trust["gap"]) < 1
+                home_height = page.evaluate("document.documentElement.scrollHeight")
+                home_bottom = page.evaluate("()=>[document.querySelector('.trust').getBoundingClientRect().top+scrollY,document.querySelector('.footer').getBoundingClientRect().top+scrollY]")
                 data=page.evaluate("JSON.parse(document.querySelector('#gallery-data').textContent)")
                 for group in ("property","green","paving","all"):
                     trigger=page.locator(f'[data-gallery="{group}"]')
@@ -117,6 +119,11 @@ with TemporaryDirectory() as temp:
                         assert page.locator(".about-values article").count() == 4
                         if device == "desktop":
                             assert page.evaluate("document.documentElement.scrollHeight <= innerHeight + 4")
+                            page.evaluate("window.scrollTo(0,0)")
+                            about_height = page.evaluate("document.documentElement.scrollHeight")
+                            about_bottom = page.evaluate("()=>[document.querySelector('.trust').getBoundingClientRect().top+scrollY,document.querySelector('.footer').getBoundingClientRect().top+scrollY]")
+                            assert abs(about_height-home_height)<=4 and all(abs(a-b)<=4 for a,b in zip(home_bottom,about_bottom)), (home_height,about_height,home_bottom,about_bottom)
+                            assert page.evaluate("()=>{const a=document.querySelector('#vaerdier').getBoundingClientRect(),b=document.querySelector('#garanti').getBoundingClientRect();return Math.abs(a.top-b.top)<1 && a.right<b.left}")
                             assert page.locator(".footer").evaluate("el=>Math.abs(el.getBoundingClientRect().bottom-innerHeight)<5")
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                         assert page.locator('main a[href="https://www.linkedin.com/in/kimolsengea"]').is_visible()
