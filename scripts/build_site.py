@@ -198,10 +198,9 @@ home = f"""<main id="main" class="home-main">
 </section>
 <section class="service-section" id="kompetencer" aria-labelledby="services-title"><div class="section-head"><h2 id="services-title">Tre stærke kompetencer</h2><div class="section-actions"><button type="button" class="gallery-all" data-gallery="all">Se hele galleriet <span aria-hidden="true">↗</span></button></div></div><div class="service-grid">{cards}</div></section>
 {trust}{gallery_dialog}</main>"""
-about = f"""<main id="main" class="inner about-page"><p class="eyebrow">Om GEA</p>
+about = f"""<main id="main" class="about-page"><div class="inner about-content"><p class="eyebrow">Om GEA</p>
 <h1>Faglighed, ordentlighed og grønne og grå løsninger</h1>
 <p class="lede">GEA Grøn Ejendomsservice &amp; Anlægsgartner løser store og små opgaver for virksomheder, grundejerforeninger, institutioner og private. Med adresser i Vejle og Middelfart tilbyder vi løsninger i hele Region Syddanmark – Trekantområdet, Fyn, Sydvestjylland og Sønderjylland.</p>
-{trust}
 <section class="detail" id="faglighed">{img("paving","Flisebelægning i en have")}<div>
 <h2>Faguddannede medarbejdere og praktisk erfaring</h2>
 <p>Hos GEA arbejder faguddannede ejendomsserviceteknikere og anlægsgartnere. Med mere end 15 års brancheerfaring lægger vi vægt på grundigt håndværk, konkurrencedygtige løsninger og aftaler, der passer til den enkelte kunde.</p>
@@ -223,11 +222,11 @@ about = f"""<main id="main" class="inner about-page"><p class="eyebrow">Om GEA</
 <div class="about-actions">{film_button("kim")}<a class="film-button" href="https://www.linkedin.com/in/kimolsengea" rel="noopener noreferrer"><span class="social-mark" aria-hidden="true">in</span> Kim på LinkedIn ↗</a><a class="film-button" href="https://www.facebook.com/profile.php?id=100064471968807&amp;sk=photos" rel="noopener noreferrer"><span class="social-mark" aria-hidden="true">f</span> GEA på Facebook ↗</a></div>
 </section>
 <section class="region" id="virksomhedsoplysninger"><h2>Virksomhedsoplysninger</h2><p>GEA Grøn Ejendomsservice &amp; Anlægsgartner<br>CVR: 39009307</p></section>
-</main>"""
+</div>{trust}</main>"""
 privacy = """<main id="main" class="inner"><p class="eyebrow">Testversion</p><h1>Privatliv og kontakt</h1><p>Dette er en offentlig design- og funktionstest på GitHub Pages. Kontaktformularen sender ikke oplysninger og er ikke tilsluttet en mailtjeneste. Indtast ikke rigtige personoplysninger i testformularen.</p><p>Ved direkte kontakt via telefon eller e-mail skal GEA håndtere henvendelsen. GitHub leverer testhosting. Der anvendes ingen analyseværktøjer eller tredjepartsindlejringer i denne version.</p><p>Den endelige privatlivspolitik skal færdiggøres, når kontaktformularens produktionsløsning og hosting er besluttet.</p><p>GEA · Porschevej 14, 7100 Vejle<br>Hovedvejen 7, 5500 Middelfart · <a href="mailto:info@g-e-a.dk">info@g-e-a.dk</a></p></main>"""
 pages = [
     ("index.html","GEA | Ejendomsservice, anlæg og brolægning i Region Syddanmark","Fast ejendomsservice til erhverv og private i hele Region Syddanmark. Grøn pleje, brolægning og anlæg. Tal med Kim.",home,"home"),
-    ("om-gea.html","Om GEA | Grøn ejendomsservice og anlægsgartner","GEA i Vejle: ejendomsservice og anlæg til erhverv og private i Region Syddanmark.",about,"subpage"),
+    ("om-gea.html","Om GEA | Grøn ejendomsservice og anlægsgartner","GEA i Vejle: ejendomsservice og anlæg til erhverv og private i Region Syddanmark.",about,"about-view"),
     ("privatliv.html","Privatliv og kontakt | GEA","Information om GEA's testhjemmeside og kontakt.",privacy,"subpage"),
 ]
 for filename,title,desc,body,cls in pages:

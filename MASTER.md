@@ -1,4 +1,4 @@
-# GEA Website — MASTER v1.20
+# GEA Website — MASTER v1.21
 Status: arbejdsgrundlag, afventer endelig godkendelse af Kim
 Dato: 2026-12-01
 
@@ -29,7 +29,7 @@ Hovedmenu: Forside, Om GEA, Kontakt. Intet særskilt kompetencemenupunkt, da kom
 - Fast H1 på forsiden, godkendt formulering: **Fast ejendomsservice til erhverv og private i hele Region Syddanmark**. Geografidelen kan fremhæves i limegrøn på en separat visuel linje, men er del af samme H1.
 - Hero: GEA's egne billeder i en vandret slider med fast overskrift og kontaktknap. Brugerens forslag om flere billeder uden sideskift er accepteret som designretning. Tilgængelige manuelle kontroller, pause, swipe og respekt for reduceret bevægelse; automatisk skift er en foreløbig implementeringsbeslutning.
 - Følg Kims valgte reference; professionelt grønt visuelt udtryk, GEA's originale logo og autentiske projektbilleder. Brug den simple originale grønne logoform (GEA-logo-simpel-1.png) direkte på lys grøn header uden lys logoboks; mørkegrøn navigation med god kontrast. Undgå overdrevne hvide flader og generiske stockfotos.
-- Fuld bredde, sammenhængende layout.
+- Fuld bredde, sammenhængende layout på begge primære sider. M2.7: Om GEA må ikke begrænses til 1200 px; anvend forsidens fælles vandrette padding (var(--pad)) og full-width indholdsflade. Troværdighedsbåndet skal være identisk i dimensioner og placering i sidestrukturen på Forside og Om GEA (direkte før footer), også responsivt. Ikke fastlåst til samme skærmkoordinat ved forskellig indholdslængde. Fire serviceprincipper får større kort, padding, mellemrum og tydelig typografi; 4 kolonner på desktop, 2 på tablet, 1 på smal mobil.
 - Forsidens kerneindhold og primære handling skal kunne ses uden scrolling på almindelige desktopskærme. Ingen tvungen viewport-låsning eller beskæring af nødvendigt indhold. Mobil må scrolle naturligt.
 - God læsbarhed, tydelig navigation, responsivitet og tilgængelighed.
 

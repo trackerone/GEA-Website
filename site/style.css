@@ -23,8 +23,8 @@ dialog{border:1px solid var(--line);background:var(--green-deep);color:var(--cre
   .home .section-head{margin-bottom:.45rem}
 }
 @media(min-width:901px) and (orientation:landscape) and (max-height:820px){
-  .home .header{min-height:70px;padding-block:.35rem}
-  .home .brand img{height:52px}
+  .home .header,.about-view .header{min-height:70px;padding-block:.35rem}
+  .home .brand img,.about-view .brand img{height:52px}
   .home .hero{min-height:235px}
   .home .hero-copy{padding-top:1rem;padding-bottom:2.25rem}
   .home .hero h1{font-size:clamp(2rem,3.2vw,3.6rem);margin-bottom:.55rem}
@@ -32,8 +32,8 @@ dialog{border:1px solid var(--line);background:var(--green-deep);color:var(--cre
   .home .service-section{padding-block:.65rem}
   .home .gallery-cover>img{height:clamp(88px,14vh,140px)}
   .home .card-copy{padding:.55rem .7rem}
-  .home .trust{padding-block:.55rem}
-  .home .footer{padding-block:.55rem}
+  .trust{padding-block:.55rem}
+  .home .footer,.about-view .footer{padding-block:.55rem}
 }
 @media(min-width:901px) and (orientation:portrait){
   .home .hero{min-height:clamp(300px,48vw,600px)}
@@ -152,3 +152,19 @@ dialog{border:1px solid var(--line);background:var(--green-deep);color:var(--cre
 @media(max-width:650px){.header nav .nav-contact{display:flex;align-items:center;font-size:.85rem;min-height:40px}}
 
 @media(max-width:650px){.header nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 .5rem}.header nav a,.header nav .nav-contact{justify-content:center;text-align:center}}
+
+/* M2.7: Om GEA uses the same full-width page rails and trust band as the homepage. */
+.about-page{width:100%;margin:0;padding:0;min-width:0}
+.about-page .about-content{width:100%;max-width:none;margin:0;padding:clamp(1.5rem,3vw,3rem) var(--pad);min-height:0}
+.about-page .about-content .lede{max-width:none}
+.about-page .detail{gap:clamp(1.25rem,3vw,3rem)}
+.about-page .detail>img{height:clamp(230px,24vw,380px)}
+.about-page #vaerdier{padding-block:clamp(2rem,4vw,4rem);border-bottom:1px solid var(--line)}
+.about-page #vaerdier h2{margin-bottom:1.5rem}
+.about-page .about-values{gap:clamp(1rem,2vw,2rem)}
+.about-page .about-values article{padding:clamp(1.5rem,2.4vw,2.75rem);min-height:200px}
+.about-page .about-values svg{width:36px;height:36px}
+.about-page .about-values h3{font-size:clamp(1.2rem,1.7vw,1.65rem);margin:.9rem 0 .65rem}
+.about-page .about-values p{line-height:1.55}
+@media(max-width:850px){.about-page .about-values article{min-height:0}}
+@media(max-width:480px){.about-page .about-values{grid-template-columns:1fr}.about-page .about-values article{padding:1.5rem}.about-page #vaerdier{padding-block:2rem}}

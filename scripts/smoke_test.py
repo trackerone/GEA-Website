@@ -49,6 +49,7 @@ with sync_playwright() as p:
         page=browser.new_page(viewport={"width":w,"height":h},reduced_motion="reduce",is_mobile=touch,has_touch=touch,device_scale_factor=2 if touch else 1)
         errors=[]
         page.on("pageerror",lambda exc: errors.append(str(exc)))
+        home_trust = None
         for path in ["index.html","om-gea.html","privatliv.html"]:
             assert page.goto(base+path).ok
             assert page.locator("h1").count()==1
@@ -70,6 +71,16 @@ with sync_playwright() as p:
                 member = page.locator(".trust-membership")
                 assert member.is_visible() and member.get_attribute("href") == "https://www.dag.dk/"
                 assert page.locator(".trust > *").count() == 5
+                metrics = page.evaluate("""() => { const t=document.querySelector('.trust'), f=document.querySelector('.footer'), r=t.getBoundingClientRect(), c=getComputedStyle(t); return {width:r.width,x:r.x,height:r.height,gap:f.getBoundingClientRect().top-r.bottom,padding:c.padding,columns:c.gridTemplateColumns,lineHeight:c.lineHeight,radius:c.borderRadius} }""")
+                assert abs(metrics["gap"]) < 1 and abs(metrics["width"]-w) < 1 and abs(metrics["x"]) < 1, (name,path,metrics)
+                if path == "index.html":
+                    home_trust = metrics
+                else:
+                    assert home_trust == metrics, (name,"trust band differs",home_trust,metrics)
+                    assert page.locator(".about-content").evaluate("el=>Math.abs(el.getBoundingClientRect().width-innerWidth)<1")
+                    assert page.locator(".about-values article").count() == 4
+                    assert page.locator(".about-values article").first.evaluate("el=>parseFloat(getComputedStyle(el).paddingTop)>=24")
+                    assert page.locator(".about-values").evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length") == (4 if w>850 else 2 if w>480 else 1)
             if path == "om-gea.html":
                 assert page.locator('#garanti a[href="https://www.dag.dk/"]').count() == 2
                 assert page.locator('#garanti a[href="https://www.xn--hndvrkergaranti-hlbu.dk/"]').is_visible()
@@ -80,6 +91,8 @@ with sync_playwright() as p:
                     assert page.locator(f'main a[href="{url}"]').first.is_visible()
                 assert page.locator("main [data-film=kim]").is_visible()
                 assert "39009307" in page.locator("#virksomhedsoplysninger").inner_text()
+            if path == "om-gea.html":
+                page.screenshot(path=str(screens/f"about-{name}.png"),full_page=True)
             assert "noindex" in page.locator('meta[name="robots"]').get_attribute("content")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (name,path,"horizontal overflow")
             for image in page.locator("img").all():

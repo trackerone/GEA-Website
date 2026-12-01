@@ -78,6 +78,8 @@ with TemporaryDirectory() as temp:
                 assert page.locator(".trust-membership img").is_visible()
                 assert "noindex" in page.locator('meta[name="robots"]').get_attribute("content")
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                home_trust = page.evaluate("""() => { const t=document.querySelector('.trust'), f=document.querySelector('.footer'), r=t.getBoundingClientRect(), c=getComputedStyle(t); return {width:r.width,x:r.x,height:r.height,gap:f.getBoundingClientRect().top-r.bottom,padding:c.padding,columns:c.gridTemplateColumns,lineHeight:c.lineHeight,radius:c.borderRadius} }""")
+                assert abs(home_trust["gap"]) < 1
                 data=page.evaluate("JSON.parse(document.querySelector('#gallery-data').textContent)")
                 for group in ("property","green","paving","all"):
                     trigger=page.locator(f'[data-gallery="{group}"]')
@@ -110,6 +112,10 @@ with TemporaryDirectory() as temp:
                     page.locator("#contact .close").click()
                     page.wait_for_function("()=>document.activeElement?.classList.contains('nav-contact')")
                     if path == "om-gea.php":
+                        assert page.evaluate("""() => { const t=document.querySelector('.trust'), f=document.querySelector('.footer'), r=t.getBoundingClientRect(), c=getComputedStyle(t); return {width:r.width,x:r.x,height:r.height,gap:f.getBoundingClientRect().top-r.bottom,padding:c.padding,columns:c.gridTemplateColumns,lineHeight:c.lineHeight,radius:c.borderRadius} }""") == home_trust
+                        assert page.locator(".about-content").evaluate("el=>Math.abs(el.getBoundingClientRect().width-innerWidth)<1")
+                        assert page.locator(".about-values article").count() == 4
+                        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                         assert page.locator('main a[href="https://www.linkedin.com/in/kimolsengea"]').is_visible()
                         assert page.locator('main a[href*="facebook.com/profile.php"]').is_visible()
                         assert page.locator("#garanti").is_visible()
