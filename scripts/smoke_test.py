@@ -79,8 +79,8 @@ with sync_playwright() as p:
                     assert home_trust == metrics, (name,"trust band differs",home_trust,metrics)
                     assert page.locator(".about-content").evaluate("el=>Math.abs(el.getBoundingClientRect().width-innerWidth)<1")
                     assert page.locator(".about-values article").count() == 4
-                    assert page.locator(".about-values article").first.evaluate("el=>parseFloat(getComputedStyle(el).paddingTop)>=24")
-                    assert page.locator(".about-values").evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length") == (4 if w>850 else 2 if w>480 else 1)
+                    assert page.locator(".about-values article").first.evaluate("el=>parseFloat(getComputedStyle(el).paddingTop)>=10")
+                    assert page.locator(".about-values").evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length") == 2
             if path == "om-gea.html":
                 assert page.locator('#garanti a[href="https://www.dag.dk/"]').count() == 2
                 assert page.locator('#garanti a[href="https://www.xn--hndvrkergaranti-hlbu.dk/"]').is_visible()
@@ -92,6 +92,9 @@ with sync_playwright() as p:
                 assert page.locator("main [data-film=kim]").is_visible()
                 assert "39009307" in page.locator("#virksomhedsoplysninger").inner_text()
             if path == "om-gea.html":
+                if name in ("desktop","laptop"):
+                    assert page.evaluate("document.documentElement.scrollHeight <= innerHeight + 4"), (name,"About exceeds viewport",page.evaluate("document.documentElement.scrollHeight"),h)
+                    assert page.locator(".footer").evaluate("el=>Math.abs(el.getBoundingClientRect().bottom-innerHeight)<5")
                 page.screenshot(path=str(screens/f"about-{name}.png"),full_page=True)
             assert "noindex" in page.locator('meta[name="robots"]').get_attribute("content")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (name,path,"horizontal overflow")

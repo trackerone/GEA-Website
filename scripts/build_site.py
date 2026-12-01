@@ -181,9 +181,9 @@ gallery_dialog = """
 
 slides = "".join(f'<div class="slide">{img("hero-"+str(i), hero=True, first=i==1)}</div>' for i in range(1,5))
 trust = f"""<aside class="trust" aria-label="Derfor GEA">
-<div>{icon("trophy")}<span><strong>Børsen Gazelle</strong><small>2017</small></span></div>
-<div>{icon("flag")}<span><strong>Vejen Golfklub</strong><small>Stolt sponsor</small></span></div>
-<a href="https://dk.trustpilot.com/review/www.g-e-a.dk">{icon("star")}<span><strong>Trustpilot 4,7 / 5</strong><small>Se anmeldelser</small></span></a>
+<div id="gazelle">{icon("trophy")}<span><strong>Børsen Gazelle</strong><small>2017</small></span></div>
+<div id="sponsor">{icon("flag")}<span><strong>Vejen Golfklub</strong><small>Stolt sponsor</small></span></div>
+<a id="anmeldelser" href="https://dk.trustpilot.com/review/www.g-e-a.dk">{icon("star")}<span><strong>Trustpilot 4,7 / 5</strong><small>Se anmeldelser</small></span></a>
 <div>{icon("clock")}<span><strong>Erfaring siden 2008</strong><small>Grønne og grå løsninger</small></span></div>
 <a class="trust-membership" href="https://www.dag.dk/" aria-label="Medlem af Danske Anlægsgartnere – besøg dag.dk"><img class="association-logo" src="images/dag-logo.png" alt="Danske Anlægsgartnere" width="187" height="83"><span><small>Medlem</small></span></a>
 </aside>"""
@@ -198,31 +198,21 @@ home = f"""<main id="main" class="home-main">
 </section>
 <section class="service-section" id="kompetencer" aria-labelledby="services-title"><div class="section-head"><h2 id="services-title">Tre stærke kompetencer</h2><div class="section-actions"><button type="button" class="gallery-all" data-gallery="all">Se hele galleriet <span aria-hidden="true">↗</span></button></div></div><div class="service-grid">{cards}</div></section>
 {trust}{gallery_dialog}</main>"""
-about = f"""<main id="main" class="about-page"><div class="inner about-content"><p class="eyebrow">Om GEA</p>
-<h1>Faglighed, ordentlighed og grønne og grå løsninger</h1>
-<p class="lede">GEA Grøn Ejendomsservice &amp; Anlægsgartner løser store og små opgaver for virksomheder, grundejerforeninger, institutioner og private. Med adresser i Vejle og Middelfart tilbyder vi løsninger i hele Region Syddanmark – Trekantområdet, Fyn, Sydvestjylland og Sønderjylland.</p>
-<section class="detail" id="faglighed">{img("paving","Flisebelægning i en have")}<div>
-<h2>Faguddannede medarbejdere og praktisk erfaring</h2>
-<p>Hos GEA arbejder faguddannede ejendomsserviceteknikere og anlægsgartnere. Med mere end 15 års brancheerfaring lægger vi vægt på grundigt håndværk, konkurrencedygtige løsninger og aftaler, der passer til den enkelte kunde.</p>
-<p>Fra en enkelt anlægsopgave til løbende pasning af udearealer: vi tilpasser indsatsen til ejendommen og jeres behov.</p>
+about = f"""<main id="main" class="about-page"><div class="about-content">
+<header class="about-intro"><p class="eyebrow">Om GEA</p><h1>Faglighed, ordentlighed og grønne og grå løsninger</h1>
+<p class="lede">GEA Grøn Ejendomsservice &amp; Anlægsgartner løser store og små opgaver for virksomheder, grundejerforeninger, institutioner og private i hele Region Syddanmark – Trekantområdet, Fyn, Sydvestjylland og Sønderjylland.</p></header>
+<div class="about-grid">
+<section id="faglighed" class="about-panel"><h2>Faglighed og erfaring</h2><div class="about-profile">{img("paving","Flisebelægning i en have")}<div><p>Hos GEA arbejder faguddannede ejendomsserviceteknikere og anlægsgartnere med mere end 15 års brancheerfaring.</p><p>Vi lægger vægt på grundigt håndværk og løsninger tilpasset kunden – fra enkelte anlægsopgaver til faste serviceaftaler.</p></div></div></section>
+<section id="vaerdier" class="about-panel"><h2>Fire principper i vores samarbejde</h2><div class="about-values">
+<article>{icon("building")}<div><h3>Service</h3><p>Med udgangspunkt i kundens behov.</p></div></article>
+<article>{icon("star")}<div><h3>Pris</h3><p>Konkurrencedygtig pris tilpasset opgaven.</p></div></article>
+<article>{icon("leaf")}<div><h3>Kvalitet</h3><p>Fagligt funderet, omhyggeligt arbejde.</p></div></article>
+<article>{icon("clock")}<div><h3>Levering</h3><p>Vi lægger vægt på den aftalte tidsplan.</p></div></article>
 </div></section>
-<section class="region" id="vaerdier"><h2>Fire principper i vores samarbejde</h2><div class="about-values">
-<article>{icon("building")}<h3>Service</h3><p>En løsning med udgangspunkt i kundens behov.</p></article>
-<article>{icon("star")}<h3>Pris</h3><p>En konkurrencedygtig pris, der passer til opgaven.</p></article>
-<article>{icon("leaf")}<h3>Kvalitet</h3><p>Fagligt funderet og omhyggeligt udført arbejde.</p></article>
-<article>{icon("clock")}<h3>Levering</h3><p>Vi lægger vægt på at holde den aftalte tidsplan.</p></article>
-</div></section>
-<section class="region" id="troværdighed"><h2>Tryghed og engagement</h2><div class="about-facts">
-<article id="garanti"><a class="association-link" href="https://www.dag.dk/" aria-label="Besøg Danske Anlægsgartnere"><img class="association-logo" src="images/dag-logo.png" alt="Danske Anlægsgartnere" width="187" height="83"></a><h3>Medlem af Danske Anlægsgartnere</h3><p>GEA er medlem af brancheforeningen Danske Anlægsgartnere og omfattet af Håndværkergaranti. Ordningen giver private kunder ekstra tryghed og kan dække op til 150.000 kr. inkl. moms pr. sag ved fejl og mangler, når garantiordningens betingelser er opfyldt.</p><p><a href="https://www.dag.dk/">Læs mere hos Danske Anlægsgartnere ↗</a></p><p><a class="guarantee-secondary" href="https://www.xn--hndvrkergaranti-hlbu.dk/">Se garantiordningens vilkår ↗</a></p></article>
-<article id="gazelle"><h3>Børsen Gazelle 2017</h3><p>GEA modtog Gazelle-udmærkelsen i 2017 – en milepæl i virksomhedens udvikling.</p></article>
-<article id="sponsor"><h3>Vejen Golfklub</h3><p>Vi er sponsor i Vejen Golfklub og bakker op om det lokale foreningsliv.</p></article>
-<article id="anmeldelser"><h3>Kundernes erfaringer</h3><p>Læs kundernes egne vurderinger af GEA og vores arbejde på Trustpilot.</p><a href="https://dk.trustpilot.com/review/www.g-e-a.dk">Læs anmeldelser på Trustpilot ↗</a></article>
-</div></section>
-<section class="region about-follow" id="moed-kim"><h2>Mød Kim og følg GEA</h2><p>Se præsentationsfilmen, følg Kims faglige netværk på LinkedIn, eller find inspiration og eksempler på vores opgaver på Facebook.</p>
-<div class="about-actions">{film_button("kim")}<a class="film-button" href="https://www.linkedin.com/in/kimolsengea" rel="noopener noreferrer"><span class="social-mark" aria-hidden="true">in</span> Kim på LinkedIn ↗</a><a class="film-button" href="https://www.facebook.com/profile.php?id=100064471968807&amp;sk=photos" rel="noopener noreferrer"><span class="social-mark" aria-hidden="true">f</span> GEA på Facebook ↗</a></div>
-</section>
-<section class="region" id="virksomhedsoplysninger"><h2>Virksomhedsoplysninger</h2><p>GEA Grøn Ejendomsservice &amp; Anlægsgartner<br>CVR: 39009307</p></section>
-</div>{trust}</main>"""
+<section id="garanti" class="about-panel"><h2>Tryghed og håndværkergaranti</h2><div class="about-guarantee"><a class="association-link" href="https://www.dag.dk/" aria-label="Besøg Danske Anlægsgartnere"><img class="association-logo" src="images/dag-logo.png" alt="Danske Anlægsgartnere" width="187" height="83"></a><div><p>GEA er medlem af Danske Anlægsgartnere og omfattet af Håndværkergaranti. Private kunder kan være dækket med op til 150.000 kr. inkl. moms pr. sag ved fejl og mangler under ordningens betingelser.</p><div class="guarantee-links"><a href="https://www.dag.dk/">Danske Anlægsgartnere ↗</a><a class="guarantee-secondary" href="https://www.xn--hndvrkergaranti-hlbu.dk/">Garantiens vilkår ↗</a></div></div></div></section>
+<section id="moed-kim" class="about-panel"><h2>Mød Kim og følg GEA</h2><p>Se præsentationsfilmen, følg Kims faglige netværk på LinkedIn eller se eksempler på GEA's arbejde på Facebook.</p><div class="about-actions">{film_button("kim")}<a class="film-button" href="https://www.linkedin.com/in/kimolsengea" rel="noopener noreferrer"><span class="social-mark" aria-hidden="true">in</span> LinkedIn ↗</a><a class="film-button" href="https://www.facebook.com/profile.php?id=100064471968807&amp;sk=photos" rel="noopener noreferrer"><span class="social-mark" aria-hidden="true">f</span> Facebook ↗</a></div>
+<p id="virksomhedsoplysninger" class="about-cvr">GEA Grøn Ejendomsservice &amp; Anlægsgartner · CVR: 39009307</p></section>
+</div></div>{trust}</main>"""
 privacy = """<main id="main" class="inner"><p class="eyebrow">Testversion</p><h1>Privatliv og kontakt</h1><p>Dette er en offentlig design- og funktionstest på GitHub Pages. Kontaktformularen sender ikke oplysninger og er ikke tilsluttet en mailtjeneste. Indtast ikke rigtige personoplysninger i testformularen.</p><p>Ved direkte kontakt via telefon eller e-mail skal GEA håndtere henvendelsen. GitHub leverer testhosting. Der anvendes ingen analyseværktøjer eller tredjepartsindlejringer i denne version.</p><p>Den endelige privatlivspolitik skal færdiggøres, når kontaktformularens produktionsløsning og hosting er besluttet.</p><p>GEA · Porschevej 14, 7100 Vejle<br>Hovedvejen 7, 5500 Middelfart · <a href="mailto:info@g-e-a.dk">info@g-e-a.dk</a></p></main>"""
 pages = [
     ("index.html","GEA | Ejendomsservice, anlæg og brolægning i Region Syddanmark","Fast ejendomsservice til erhverv og private i hele Region Syddanmark. Grøn pleje, brolægning og anlæg. Tal med Kim.",home,"home"),

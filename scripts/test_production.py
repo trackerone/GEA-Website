@@ -115,6 +115,9 @@ with TemporaryDirectory() as temp:
                         assert page.evaluate("""() => { const t=document.querySelector('.trust'), f=document.querySelector('.footer'), r=t.getBoundingClientRect(), c=getComputedStyle(t); return {width:r.width,x:r.x,height:r.height,gap:f.getBoundingClientRect().top-r.bottom,padding:c.padding,columns:c.gridTemplateColumns,lineHeight:c.lineHeight,radius:c.borderRadius} }""") == home_trust
                         assert page.locator(".about-content").evaluate("el=>Math.abs(el.getBoundingClientRect().width-innerWidth)<1")
                         assert page.locator(".about-values article").count() == 4
+                        if device == "desktop":
+                            assert page.evaluate("document.documentElement.scrollHeight <= innerHeight + 4")
+                            assert page.locator(".footer").evaluate("el=>Math.abs(el.getBoundingClientRect().bottom-innerHeight)<5")
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                         assert page.locator('main a[href="https://www.linkedin.com/in/kimolsengea"]').is_visible()
                         assert page.locator('main a[href*="facebook.com/profile.php"]').is_visible()
