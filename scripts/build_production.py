@@ -36,12 +36,12 @@ contact_name="contact-live-"+hashlib.sha256(contact_js).hexdigest()[:12]+".js"
 (public/contact_name).write_bytes(contact_js)
 (public/"contact-live.js").unlink()
 data = json.loads((DIST / "gallery.json").read_text())
-for page in ("index","ydelser","om-gea","privatliv"):
+for page in ("index","om-gea","privatliv"):
     html=(DIST / (page+".html")).read_text()
     html=re.sub(r'src="site-[a-f0-9]+\.js"',f'src="{scriptname}"',html,count=1)
     html=html.replace('</head>',f'<script src="{contact_name}" defer></script></head>')
     html=html.replace('content="noindex, nofollow"','content="%%GEA_ROBOTS%%"')
-    for target in ("index","ydelser","om-gea","privatliv"):
+    for target in ("index","om-gea","privatliv"):
         html=html.replace(f'href="{target}.html',f'href="{target}.php')
     html=html.replace('· Testversion','%%GEA_STAGE%%')
     html=html.replace('Testversion: formularen sender ikke oplysninger. Du kan prøve layoutet uden at indtaste rigtige personoplysninger.','Oplysningerne bruges til at besvare din henvendelse. Læs mere under privatliv og kontakt.')

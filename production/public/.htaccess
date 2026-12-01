@@ -2,10 +2,11 @@ DirectoryIndex index.php
 Options -Indexes
 RewriteEngine On
 # Legacy WordPress URLs, applied only when this package is installed in place of the old site.
-RewriteRule ^index\.php/ejendomsservice/?$ /ydelser.php#serviceaftaler [R=301,L,NE]
-RewriteRule ^index\.php/brolaegning/?$ /ydelser.php#anlaeg [R=301,L,NE]
-RewriteRule ^index\.php/pleje-og-vedligehold/?$ /ydelser.php#groen-pleje [R=301,L,NE]
+RewriteRule ^index\.php/ejendomsservice/?$ /index.php#serviceaftaler [R=301,L,NE]
+RewriteRule ^index\.php/brolaegning/?$ /index.php#anlaeg [R=301,L,NE]
+RewriteRule ^index\.php/pleje-og-vedligehold/?$ /index.php#groen-pleje [R=301,L,NE]
 RewriteRule ^index\.php/om-os/?$ /om-gea.php [R=301,L]
-RewriteRule ^index\.php/galleri/?$ / [R=301,L]
-RewriteRule ^index\.php/kontakt/?$ / [R=301,L]
-RewriteRule ^(index|ydelser|om-gea|privatliv)\.html$ /$1.php [R=301,L]
+RewriteRule ^index\.php/galleri/?$ /index.php#kompetencer [R=301,L,NE]
+RewriteRule ^index\.php/kontakt/?$ /index.php#kontaktoplysninger [R=301,L,NE]
+RewriteRule ^(index|om-gea|privatliv)\.html$ /$1.php [R=301,L]
+RewriteRule ^ydelser\.(html|php)$ /index.php [R=301,L]

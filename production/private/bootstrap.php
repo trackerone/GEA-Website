@@ -57,7 +57,7 @@ function gea_gallery(): array {
     return $data;
 }
 function gea_render(string $page): void {
-    if (!in_array($page, ['index','ydelser','om-gea','privatliv'], true)) { http_response_code(404); return; }
+    if (!in_array($page, ['index','om-gea','privatliv'], true)) { http_response_code(404); return; }
     gea_session();
     $token = $_SESSION['csrf'];
     session_write_close();

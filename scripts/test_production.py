@@ -69,6 +69,10 @@ with TemporaryDirectory() as temp:
                 errors=[]
                 page.on("pageerror",lambda e: errors.append(str(e)))
                 assert page.goto(base).ok
+                assert page.locator("[data-contact]").count()==2
+                assert page.locator(".header nav > *").all_inner_texts()==["Forside","Vores kompetencer","Om GEA","Kontakt"]
+                assert page.locator("footer [data-contact]").count()==0
+                assert page.locator(".nav-contact").is_visible()
                 assert page.locator(".brand img").get_attribute("src") == "images/logo-header.png"
                 assert page.locator(".trust-membership").get_attribute("href") == "https://www.dag.dk/"
                 assert page.locator(".trust-membership img").is_visible()
@@ -95,9 +99,16 @@ with TemporaryDirectory() as temp:
                     page.wait_for_function("key=>{const v=document.querySelector('[data-film-player='+key+']'); return !v.paused && v.currentTime>0 && !v.muted}",arg=film,timeout=20000)
                     page.locator("#film-dialog .close").click()
                     assert player.evaluate("v=>v.paused")
-                for path in ("ydelser.php","om-gea.php","privatliv.php"):
+                for path in ("om-gea.php","privatliv.php"):
                     assert page.goto(base+path).ok
                     assert page.locator("h1").count()==1
+                    assert page.locator("[data-contact]").count()==1
+                    assert page.locator("main [data-contact],footer [data-contact]").count()==0
+                    assert page.locator('a[href^="ydelser."]').count()==0
+                    page.locator(".nav-contact").click()
+                    assert page.locator("#contact").is_visible()
+                    page.locator("#contact .close").click()
+                    page.wait_for_function("()=>document.activeElement?.classList.contains('nav-contact')")
                     if path == "om-gea.php":
                         assert page.locator('main a[href="https://www.linkedin.com/in/kimolsengea"]').is_visible()
                         assert page.locator('main a[href*="facebook.com/profile.php"]').is_visible()
@@ -105,7 +116,13 @@ with TemporaryDirectory() as temp:
                         assert page.locator('#garanti a[href="https://www.dag.dk/"]').count() == 2
                         assert page.locator('#garanti a[href="https://www.xn--hndvrkergaranti-hlbu.dk/"]').is_visible()
                         assert page.locator("main [data-film=kim]").is_visible()
-                        assert "39009307" in page.locator("#kontakt").inner_text()
+                        assert "39009307" in page.locator("#virksomhedsoplysninger").inner_text()
+                page.locator('.header nav a[href="index.php#kompetencer"]').click()
+                page.wait_for_url(base+"index.php#kompetencer")
+                assert page.locator("#kompetencer").is_visible()
+                page.goto(base+"ydelser.php#anlaeg")
+                page.wait_for_url(base+"index.php#anlaeg")
+                assert page.locator("#anlaeg [data-gallery]").is_visible()
                 assert not errors,errors
                 page.close()
                 print(device,"PHP galleries, films and pages passed",flush=True)

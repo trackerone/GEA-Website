@@ -49,9 +49,21 @@ with sync_playwright() as p:
         page=browser.new_page(viewport={"width":w,"height":h},reduced_motion="reduce",is_mobile=touch,has_touch=touch,device_scale_factor=2 if touch else 1)
         errors=[]
         page.on("pageerror",lambda exc: errors.append(str(exc)))
-        for path in ["index.html","ydelser.html","om-gea.html","privatliv.html"]:
+        for path in ["index.html","om-gea.html","privatliv.html"]:
             assert page.goto(base+path).ok
             assert page.locator("h1").count()==1
+            assert page.locator(".header nav > *").all_inner_texts() == ["Forside","Vores kompetencer","Om GEA","Kontakt"]
+            assert page.locator("[data-contact]").count() == (2 if path == "index.html" else 1)
+            assert page.locator("footer [data-contact]").count() == 0
+            assert page.locator('a[href^="ydelser.html"]').count() == 0
+            assert page.locator("#contact").count() == 1
+            assert page.locator(".footer-phone").get_attribute("href") == "tel:+4528969860"
+            header_contact = page.locator(".nav-contact")
+            header_contact.tap() if touch else header_contact.click()
+            assert page.locator("#contact").is_visible()
+            page.locator("#contact .close").click()
+            page.wait_for_function("()=>document.activeElement?.classList.contains('nav-contact')")
+            assert not page.locator("#contact").is_visible()
             assert page.locator(".brand img").get_attribute("src") == "images/logo-header.png"
             assert page.locator(".brand").evaluate("el=>getComputedStyle(el).backgroundColor") == "rgba(0, 0, 0, 0)"
             if path in ("index.html","om-gea.html"):
@@ -62,12 +74,12 @@ with sync_playwright() as p:
                 assert page.locator('#garanti a[href="https://www.dag.dk/"]').count() == 2
                 assert page.locator('#garanti a[href="https://www.xn--hndvrkergaranti-hlbu.dk/"]').is_visible()
             if path == "om-gea.html":
-                for section in ("faglighed","vaerdier","garanti","gazelle","sponsor","anmeldelser","moed-kim","kontakt"):
+                for section in ("faglighed","vaerdier","garanti","gazelle","sponsor","anmeldelser","moed-kim","virksomhedsoplysninger"):
                     assert page.locator("#"+section).is_visible()
                 for url in ("https://www.linkedin.com/in/kimolsengea","https://www.facebook.com/profile.php?id=100064471968807&sk=photos","https://dk.trustpilot.com/review/www.g-e-a.dk"):
                     assert page.locator(f'main a[href="{url}"]').first.is_visible()
                 assert page.locator("main [data-film=kim]").is_visible()
-                assert "39009307" in page.locator("#kontakt").inner_text()
+                assert "39009307" in page.locator("#virksomhedsoplysninger").inner_text()
             assert "noindex" in page.locator('meta[name="robots"]').get_attribute("content")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (name,path,"horizontal overflow")
             for image in page.locator("img").all():
@@ -80,6 +92,16 @@ with sync_playwright() as p:
                 except PlaywrightTimeout as exc:
                     details = image.evaluate("(i) => ({src:i.currentSrc || i.src, complete:i.complete, naturalWidth:i.naturalWidth, loading:i.loading})")
                     raise AssertionError((name,path,"image failed to load within 15 seconds",details)) from exc
+        # Navigation from an inner page and legacy deep links must reach the home cards.
+        page.locator('.header nav a[href="index.html#kompetencer"]').click()
+        page.wait_for_url(base+"index.html#kompetencer")
+        assert page.locator("#kompetencer").is_visible()
+        for anchor in ("serviceaftaler","groen-pleje","anlaeg"):
+            page.goto(base+"ydelser.html#"+anchor)
+            page.wait_for_url(base+"index.html#"+anchor)
+            assert page.locator("#"+anchor+" [data-gallery]").is_visible()
+        page.goto(base+"ydelser.html")
+        page.wait_for_url(base+"index.html#kompetencer")
         assert page.goto(base+"index.html").ok
         assert page.locator('meta[name="gea-build"]').get_attribute("content") == os.environ.get("GITHUB_SHA",page.locator('meta[name="gea-build"]').get_attribute("content"))
         for key in ("kim","anlaeg"):
@@ -169,7 +191,7 @@ with sync_playwright() as p:
                 page.locator("#gallery .close").click()
                 assert not page.locator("#gallery").is_visible()
         # Run film checks on all intended placements once the original MP4s exist.
-        for path, key in [("index.html","kim"),("index.html","anlaeg"),("om-gea.html","kim"),("ydelser.html","anlaeg")]:
+        for path, key in [("index.html","kim"),("index.html","anlaeg"),("om-gea.html","kim")]:
             filename = {"kim":"moed-kim.mp4","anlaeg":"anlaeg-brolaegning.mp4"}[key]
             if not live:
                 assert (root/"dist"/"videos"/filename).is_file(), filename

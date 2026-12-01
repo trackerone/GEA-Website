@@ -160,10 +160,9 @@ def layout(title, description, body, page):
 </head><body class="{page}">
 <a class="skip" href="#main">Gå til indhold</a>
 <header class="header"><a class="brand" href="index.html" aria-label="GEA – forside"><img src="images/logo-header.png" alt="GEA Grøn Ejendomsservice og Anlægsgartner" width="124" height="64"></a>
-<nav aria-label="Hovedmenu"><a href="ydelser.html#serviceaftaler">Serviceaftaler</a><a href="ydelser.html#groen-pleje">Grøn pleje</a><a href="ydelser.html#anlaeg">Anlæg &amp; brolægning</a><a href="om-gea.html">Om GEA</a></nav>
-<a class="btn call" href="tel:+4528969860">{icon("phone")} Ring til Kim</a></header>
+<nav aria-label="Hovedmenu"><a href="index.html">Forside</a><a href="index.html#kompetencer">Vores kompetencer</a><a href="om-gea.html">Om GEA</a><button type="button" class="nav-contact" data-contact aria-haspopup="dialog">Kontakt</button></nav></header>
 {body}
-<footer class="footer"><div><strong>Skal vi se på jeres ejendom?</strong><a class="footer-phone" href="tel:+4528969860">28 96 98 60</a></div><div class="footer-contact"><button class="btn" data-contact>Få et tilbud <span aria-hidden="true">↗</span></button><a href="mailto:info@g-e-a.dk">info@g-e-a.dk</a></div><div class="address">GEA · Porschevej 14, 7100 Vejle<br>Hovedvejen 7, 5500 Middelfart<br><a href="privatliv.html">Privatliv &amp; kontakt</a> <span class="preview-label">· Testversion</span></div></footer>
+<footer class="footer" id="kontaktoplysninger"><div><strong>Kontakt GEA</strong><a class="footer-phone" href="tel:+4528969860">28 96 98 60</a></div><div class="footer-contact"><a href="mailto:info@g-e-a.dk">info@g-e-a.dk</a></div><div class="address">GEA · Porschevej 14, 7100 Vejle<br>Hovedvejen 7, 5500 Middelfart<br><a href="privatliv.html">Privatliv &amp; kontakt</a> <span class="preview-label">· Testversion</span></div></footer>
 {contact}{film_popup(body)}</body></html>"""
 
 services = [
@@ -171,7 +170,7 @@ services = [
     ("green","leaf","Grøn pleje","Pleje og vedligeholdelse af grønne områder.","groen-pleje"),
     ("paving","paving","Anlæg & brolægning","Gråt anlæg, belægninger og anlægsarbejde.","anlaeg"),
 ]
-cards = "".join(f'<article class="service-card"><button type="button" class="gallery-trigger" data-gallery="{photo}" aria-label="Åbn galleri: {escape(name)} – {photo_count(photo)}" aria-haspopup="dialog"><span class="gallery-cover">{img(photo)}<span class="gallery-badge" aria-hidden="true">▧ Se {photo_count(photo)}</span></span><span class="card-copy">{icon(symbol)}<span class="card-text"><span class="card-title">{escape(name)}</span><span class="card-description">{escape(desc)}</span></span><span class="card-arrow" aria-hidden="true">↗</span></span></button>' + "</article>" for photo,symbol,name,desc,anchor in services)
+cards = "".join(f'<article class="service-card" id="{anchor}"><button type="button" class="gallery-trigger" data-gallery="{photo}" aria-label="Åbn galleri: {escape(name)} – {photo_count(photo)}" aria-haspopup="dialog"><span class="gallery-cover">{img(photo)}<span class="gallery-badge" aria-hidden="true">▧ Se {photo_count(photo)}</span></span><span class="card-copy">{icon(symbol)}<span class="card-text"><span class="card-title">{escape(name)}</span><span class="card-description">{escape(desc)}</span></span><span class="card-arrow" aria-hidden="true">↗</span></span></button>' + "</article>" for photo,symbol,name,desc,anchor in services)
 gallery_dialog = """
 <dialog id="gallery" aria-labelledby="gallery-title">
   <div class="dialog-head"><h2 id="gallery-title">Galleri</h2><button type="button" class="close" aria-label="Luk galleri">×</button></div>
@@ -197,22 +196,17 @@ home = f"""<main id="main" class="home-main">
 <div class="hero-actions"><button class="btn hero-btn" data-contact>Tal med Kim om en aftale <span aria-hidden="true">↗</span></button>{film_button("kim")}{film_button("anlaeg")}</div></div>
 <div class="slider-controls" aria-label="Billedslider"><button type="button" data-prev aria-label="Forrige billede">‹</button><div class="dots">{''.join(f'<button type="button" data-slide="{i}" aria-label="Vis billede {i+1}" aria-pressed="{"true" if i==0 else "false"}"></button>' for i in range(4))}</div><button type="button" data-next aria-label="Næste billede">›</button><button type="button" data-pause aria-label="Sæt billedskift på pause" aria-pressed="false">Ⅱ</button></div>
 </section>
-<section class="service-section" aria-labelledby="services-title"><div class="section-head"><h2 id="services-title">Tre stærke kompetencer</h2><div class="section-actions"><button type="button" class="gallery-all" data-gallery="all">Se hele galleriet <span aria-hidden="true">↗</span></button></div></div><div class="service-grid">{cards}</div></section>
+<section class="service-section" id="kompetencer" aria-labelledby="services-title"><div class="section-head"><h2 id="services-title">Tre stærke kompetencer</h2><div class="section-actions"><button type="button" class="gallery-all" data-gallery="all">Se hele galleriet <span aria-hidden="true">↗</span></button></div></div><div class="service-grid">{cards}</div></section>
 {trust}{gallery_dialog}</main>"""
-service_content = f"""<main id="main" class="inner"><p class="eyebrow">GEA · Region Syddanmark</p><h1>Ejendomsservice, grøn pleje og anlæg</h1><p class="lede">Til erhverv og private i hele Region Syddanmark. Få en fast aftale eller kontakt os om en konkret opgave.</p>
-<section class="detail" id="serviceaftaler">{img("property")}<div><h2>Ejendomsservice og faste serviceaftaler</h2><p>Et fast samarbejde om pleje og vedligeholdelse af ejendommens udearealer. Kontakt Kim om en løsning tilpasset ejendommens behov.</p><button class="btn" data-contact data-service="Fast serviceaftale">Tal med Kim om en aftale</button></div></section>
-<section class="detail" id="groen-pleje">{img("green")}<div><h2>Grøn pleje og vedligeholdelse</h2><p>Pleje af grønne områder, haver og udendørsarealer. Vi hjælper med at holde arealerne præsentable og anvendelige.</p><button class="btn" data-contact data-service="Grøn pleje">Få et tilbud på grøn pleje</button></div></section>
-<section class="detail" id="anlaeg">{img("paving","Buet flisebelægning ved en have")}<div><h2>Anlæg og brolægning</h2><p>Gråt anlæg og belægninger til udearealer. Kontakt GEA om anlægsarbejde, brolægning og dit næste projekt.</p><button class="btn" data-contact data-service="Brolægning og anlæg">Få et tilbud på anlæg</button> {film_button("anlaeg")}</div></section>
-<section class="region"><h2>Hele Region Syddanmark</h2><p>Med adresser i Vejle og Middelfart ønsker GEA at servicere kunder i Trekantområdet, på Fyn, i Sydvestjylland og Sønderjylland. Kontakt os om din opgave og en aftale, der passer til din ejendom.</p></section></main>"""
 about = f"""<main id="main" class="inner about-page"><p class="eyebrow">Om GEA</p>
 <h1>Faglighed, ordentlighed og grønne og grå løsninger</h1>
-<p class="lede">GEA Grøn Ejendomsservice &amp; Anlægsgartner løser store og små opgaver for virksomheder, grundejerforeninger, institutioner og private. Med adresser i Vejle og Middelfart tilbyder vi løsninger i hele Region Syddanmark.</p>
+<p class="lede">GEA Grøn Ejendomsservice &amp; Anlægsgartner løser store og små opgaver for virksomheder, grundejerforeninger, institutioner og private. Med adresser i Vejle og Middelfart tilbyder vi løsninger i hele Region Syddanmark – Trekantområdet, Fyn, Sydvestjylland og Sønderjylland.</p>
 {trust}
 <section class="detail" id="faglighed">{img("paving","Flisebelægning i en have")}<div>
 <h2>Faguddannede medarbejdere og praktisk erfaring</h2>
 <p>Hos GEA arbejder faguddannede ejendomsserviceteknikere og anlægsgartnere. Med mere end 15 års brancheerfaring lægger vi vægt på grundigt håndværk, konkurrencedygtige løsninger og aftaler, der passer til den enkelte kunde.</p>
 <p>Fra en enkelt anlægsopgave til løbende pasning af udearealer: vi tilpasser indsatsen til ejendommen og jeres behov.</p>
-<div class="about-actions"><a class="btn" href="ydelser.html">Se vores ydelser</a><button type="button" class="film-button" data-contact>Tal med Kim</button></div></div></section>
+</div></section>
 <section class="region" id="vaerdier"><h2>Fire principper i vores samarbejde</h2><div class="about-values">
 <article>{icon("building")}<h3>Service</h3><p>En løsning med udgangspunkt i kundens behov.</p></article>
 <article>{icon("star")}<h3>Pris</h3><p>En konkurrencedygtig pris, der passer til opgaven.</p></article>
@@ -228,15 +222,17 @@ about = f"""<main id="main" class="inner about-page"><p class="eyebrow">Om GEA</
 <section class="region about-follow" id="moed-kim"><h2>Mød Kim og følg GEA</h2><p>Se præsentationsfilmen, følg Kims faglige netværk på LinkedIn, eller find inspiration og eksempler på vores opgaver på Facebook.</p>
 <div class="about-actions">{film_button("kim")}<a class="film-button" href="https://www.linkedin.com/in/kimolsengea" rel="noopener noreferrer"><span class="social-mark" aria-hidden="true">in</span> Kim på LinkedIn ↗</a><a class="film-button" href="https://www.facebook.com/profile.php?id=100064471968807&amp;sk=photos" rel="noopener noreferrer"><span class="social-mark" aria-hidden="true">f</span> GEA på Facebook ↗</a></div>
 </section>
-<section class="region" id="kontakt"><h2>Kontakt GEA</h2><p>GEA Grøn Ejendomsservice &amp; Anlægsgartner<br>Porschevej 14, 7100 Vejle<br>Hovedvejen 7, 5500 Middelfart<br>CVR: 39009307<br><a href="tel:+4528969860">28 96 98 60</a> · <a href="mailto:info@g-e-a.dk">info@g-e-a.dk</a></p><button class="btn" data-contact>Tal med Kim om din opgave</button></section>
+<section class="region" id="virksomhedsoplysninger"><h2>Virksomhedsoplysninger</h2><p>GEA Grøn Ejendomsservice &amp; Anlægsgartner<br>CVR: 39009307</p></section>
 </main>"""
 privacy = """<main id="main" class="inner"><p class="eyebrow">Testversion</p><h1>Privatliv og kontakt</h1><p>Dette er en offentlig design- og funktionstest på GitHub Pages. Kontaktformularen sender ikke oplysninger og er ikke tilsluttet en mailtjeneste. Indtast ikke rigtige personoplysninger i testformularen.</p><p>Ved direkte kontakt via telefon eller e-mail skal GEA håndtere henvendelsen. GitHub leverer testhosting. Der anvendes ingen analyseværktøjer eller tredjepartsindlejringer i denne version.</p><p>Den endelige privatlivspolitik skal færdiggøres, når kontaktformularens produktionsløsning og hosting er besluttet.</p><p>GEA · Porschevej 14, 7100 Vejle<br>Hovedvejen 7, 5500 Middelfart · <a href="mailto:info@g-e-a.dk">info@g-e-a.dk</a></p></main>"""
 pages = [
     ("index.html","GEA | Ejendomsservice, anlæg og brolægning i Region Syddanmark","Fast ejendomsservice til erhverv og private i hele Region Syddanmark. Grøn pleje, brolægning og anlæg. Tal med Kim.",home,"home"),
-    ("ydelser.html","Ydelser | GEA – Ejendomsservice og anlæg","Faste serviceaftaler, grøn pleje, brolægning og anlægsarbejde i Region Syddanmark.",service_content,"subpage"),
     ("om-gea.html","Om GEA | Grøn ejendomsservice og anlægsgartner","GEA i Vejle: ejendomsservice og anlæg til erhverv og private i Region Syddanmark.",about,"subpage"),
     ("privatliv.html","Privatliv og kontakt | GEA","Information om GEA's testhjemmeside og kontakt.",privacy,"subpage"),
 ]
 for filename,title,desc,body,cls in pages:
     (OUT / filename).write_text(layout(title,desc,body,cls),encoding="utf-8")
+# GitHub Pages cannot issue HTTP redirects. Preserve old bookmarks with a tiny
+# compatibility document; never expose this as a separate content page.
+(OUT / "ydelser.html").write_text("""<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="2;url=index.html#kompetencer"><title>GEA – Vores kompetencer</title><script>const anchors=["#serviceaftaler","#groen-pleje","#anlaeg","#kompetencer"];location.replace("index.html"+(anchors.includes(location.hash)?location.hash:"#kompetencer"));</script></head><body><p>Siden er flyttet. <a href="index.html#kompetencer">Se vores kompetencer</a>.</p></body></html>""",encoding="utf-8")
 print("Built", len(pages), "pages and",len(list((OUT/"images").iterdir())),"image derivatives.")
