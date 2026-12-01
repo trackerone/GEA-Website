@@ -48,6 +48,8 @@ def photo_count(key):
 
 for name, source, size in [
     ("logo.png", "2025/02/GEA-Logo-fuld-transparant.png", 400),
+    ("logo-header.png", "2025/02/GEA-logo-simpel-1.png", 400),
+    ("dag-logo.png", "brand/danske-anlaegsgartnere.png", 187),
     ("favicon.png", "2025/02/GEA-Fav.png", 64),
 ]:
     with Image.open(originals / source) as original:
@@ -157,7 +159,7 @@ def layout(title, description, body, page):
 <meta name="gea-build" content="{build_revision}"><title>{escape(title)}</title><link rel="icon" href="images/favicon.png"><link rel="stylesheet" href="{asset_names['style.css']}"><script src="{asset_names['site.js']}" defer></script>
 </head><body class="{page}">
 <a class="skip" href="#main">Gå til indhold</a>
-<header class="header"><a class="brand" href="index.html" aria-label="GEA – forside"><img src="images/logo.png" alt="GEA Grøn Ejendomsservice og Anlægsgartner" width="124" height="92"></a>
+<header class="header"><a class="brand" href="index.html" aria-label="GEA – forside"><img src="images/logo-header.png" alt="GEA Grøn Ejendomsservice og Anlægsgartner" width="124" height="64"></a>
 <nav aria-label="Hovedmenu"><a href="ydelser.html#serviceaftaler">Serviceaftaler</a><a href="ydelser.html#groen-pleje">Grøn pleje</a><a href="ydelser.html#anlaeg">Anlæg &amp; brolægning</a><a href="om-gea.html">Om GEA</a></nav>
 <a class="btn call" href="tel:+4528969860">{icon("phone")} Ring til Kim</a></header>
 {body}
@@ -184,6 +186,7 @@ trust = f"""<aside class="trust" aria-label="Derfor GEA">
 <div>{icon("flag")}<span><strong>Vejen Golfklub</strong><small>Stolt sponsor</small></span></div>
 <a href="https://dk.trustpilot.com/review/www.g-e-a.dk">{icon("star")}<span><strong>Trustpilot 4,7 / 5</strong><small>Se anmeldelser</small></span></a>
 <div>{icon("clock")}<span><strong>Erfaring siden 2008</strong><small>Grønne og grå løsninger</small></span></div>
+<a class="trust-membership" href="https://www.dag.dk/" aria-label="Medlem af Danske Anlægsgartnere – besøg dag.dk"><img class="association-logo" src="images/dag-logo.png" alt="Danske Anlægsgartnere" width="187" height="83"><span><small>Medlem</small></span></a>
 </aside>"""
 home = f"""<main id="main" class="home-main">
 <section class="hero" aria-label="GEA i billeder">
@@ -217,7 +220,7 @@ about = f"""<main id="main" class="inner about-page"><p class="eyebrow">Om GEA</
 <article>{icon("clock")}<h3>Levering</h3><p>Vi lægger vægt på at holde den aftalte tidsplan.</p></article>
 </div></section>
 <section class="region" id="troværdighed"><h2>Tryghed og engagement</h2><div class="about-facts">
-<article id="garanti"><h3>Håndværkergaranti</h3><p>GEA er omfattet af Håndværkergaranti, som giver private kunder ekstra tryghed. Ordningen kan dække op til 150.000 kr. inkl. moms pr. sag ved fejl og mangler, når garantiordningens betingelser er opfyldt.</p><p><a href="https://www.xn--hndvrkergaranti-hlbu.dk/" rel="noopener noreferrer">Læs om garantiordningen og dens vilkår ↗</a></p></article>
+<article id="garanti"><a class="association-link" href="https://www.dag.dk/" aria-label="Besøg Danske Anlægsgartnere"><img class="association-logo" src="images/dag-logo.png" alt="Danske Anlægsgartnere" width="187" height="83"></a><h3>Medlem af Danske Anlægsgartnere</h3><p>GEA er medlem af brancheforeningen Danske Anlægsgartnere og omfattet af Håndværkergaranti. Ordningen giver private kunder ekstra tryghed og kan dække op til 150.000 kr. inkl. moms pr. sag ved fejl og mangler, når garantiordningens betingelser er opfyldt.</p><p><a href="https://www.dag.dk/">Læs mere hos Danske Anlægsgartnere ↗</a></p><p><a class="guarantee-secondary" href="https://www.xn--hndvrkergaranti-hlbu.dk/">Se garantiordningens vilkår ↗</a></p></article>
 <article id="gazelle"><h3>Børsen Gazelle 2017</h3><p>GEA modtog Gazelle-udmærkelsen i 2017 – en milepæl i virksomhedens udvikling.</p></article>
 <article id="sponsor"><h3>Vejen Golfklub</h3><p>Vi er sponsor i Vejen Golfklub og bakker op om det lokale foreningsliv.</p></article>
 <article id="anmeldelser"><h3>Kundernes erfaringer</h3><p>Læs kundernes egne vurderinger af GEA og vores arbejde på Trustpilot.</p><a href="https://dk.trustpilot.com/review/www.g-e-a.dk">Læs anmeldelser på Trustpilot ↗</a></article>

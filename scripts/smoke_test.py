@@ -52,6 +52,15 @@ with sync_playwright() as p:
         for path in ["index.html","ydelser.html","om-gea.html","privatliv.html"]:
             assert page.goto(base+path).ok
             assert page.locator("h1").count()==1
+            assert page.locator(".brand img").get_attribute("src") == "images/logo-header.png"
+            assert page.locator(".brand").evaluate("el=>getComputedStyle(el).backgroundColor") == "rgba(0, 0, 0, 0)"
+            if path in ("index.html","om-gea.html"):
+                member = page.locator(".trust-membership")
+                assert member.is_visible() and member.get_attribute("href") == "https://www.dag.dk/"
+                assert page.locator(".trust > *").count() == 5
+            if path == "om-gea.html":
+                assert page.locator('#garanti a[href="https://www.dag.dk/"]').count() == 2
+                assert page.locator('#garanti a[href="https://www.xn--hndvrkergaranti-hlbu.dk/"]').is_visible()
             if path == "om-gea.html":
                 for section in ("faglighed","vaerdier","garanti","gazelle","sponsor","anmeldelser","moed-kim","kontakt"):
                     assert page.locator("#"+section).is_visible()

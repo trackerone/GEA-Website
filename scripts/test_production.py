@@ -69,6 +69,9 @@ with TemporaryDirectory() as temp:
                 errors=[]
                 page.on("pageerror",lambda e: errors.append(str(e)))
                 assert page.goto(base).ok
+                assert page.locator(".brand img").get_attribute("src") == "images/logo-header.png"
+                assert page.locator(".trust-membership").get_attribute("href") == "https://www.dag.dk/"
+                assert page.locator(".trust-membership img").is_visible()
                 assert "noindex" in page.locator('meta[name="robots"]').get_attribute("content")
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 data=page.evaluate("JSON.parse(document.querySelector('#gallery-data').textContent)")
@@ -99,6 +102,8 @@ with TemporaryDirectory() as temp:
                         assert page.locator('main a[href="https://www.linkedin.com/in/kimolsengea"]').is_visible()
                         assert page.locator('main a[href*="facebook.com/profile.php"]').is_visible()
                         assert page.locator("#garanti").is_visible()
+                        assert page.locator('#garanti a[href="https://www.dag.dk/"]').count() == 2
+                        assert page.locator('#garanti a[href="https://www.xn--hndvrkergaranti-hlbu.dk/"]').is_visible()
                         assert page.locator("main [data-film=kim]").is_visible()
                         assert "39009307" in page.locator("#kontakt").inner_text()
                 assert not errors,errors
