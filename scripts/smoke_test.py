@@ -83,6 +83,14 @@ with sync_playwright() as p:
                     assert home_trust == metrics, (name,"trust band differs",home_trust,metrics)
                     assert page.locator(".about-content").evaluate("el=>Math.abs(el.getBoundingClientRect().width-innerWidth)<1")
                     assert page.locator(".about-values article").count() == 4
+                    assert page.locator(".about-photos img").count() == 3
+                    for topic in ("about-gazelle","about-sponsor","about-anmeldelser"):
+                        assert page.locator("#"+topic+" h3").is_visible()
+                        assert page.locator("#"+topic+" p").inner_text().strip()
+                        assert page.locator("#"+topic+" img").is_visible()
+                    for phrase in ("grundejerforeninger","institutioner","faguddannede ejendomsserviceteknikere","anlægsgartnere","15 års brancheerfaring","individuelle behov","150.000 kr.","kundecases","39009307"):
+                        assert phrase in page.locator(".about-content").inner_text(), (name,phrase)
+                    assert page.locator('#about-anmeldelser a[href="https://dk.trustpilot.com/review/www.g-e-a.dk"]').is_visible()
                     assert page.locator(".about-values article").first.evaluate("el=>parseFloat(getComputedStyle(el).paddingTop)>=10")
                     assert page.locator(".about-values").evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length") == 2
                     if name in ("desktop","laptop"):

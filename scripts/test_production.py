@@ -117,6 +117,14 @@ with TemporaryDirectory() as temp:
                         assert page.evaluate("""() => { const t=document.querySelector('.trust'), f=document.querySelector('.footer'), r=t.getBoundingClientRect(), c=getComputedStyle(t); return {width:r.width,x:r.x,height:r.height,gap:f.getBoundingClientRect().top-r.bottom,padding:c.padding,columns:c.gridTemplateColumns,lineHeight:c.lineHeight,radius:c.borderRadius} }""") == home_trust
                         assert page.locator(".about-content").evaluate("el=>Math.abs(el.getBoundingClientRect().width-innerWidth)<1")
                         assert page.locator(".about-values article").count() == 4
+                        assert page.locator(".about-photos img").count() == 3
+                        for topic in ("about-gazelle","about-sponsor","about-anmeldelser"):
+                            assert page.locator("#"+topic+" h3").is_visible()
+                            assert page.locator("#"+topic+" p").inner_text().strip()
+                            assert page.locator("#"+topic+" img").is_visible()
+                        for phrase in ("grundejerforeninger","institutioner","faguddannede ejendomsserviceteknikere","anlægsgartnere","15 års brancheerfaring","individuelle behov","150.000 kr.","kundecases","39009307"):
+                            assert phrase in page.locator(".about-content").inner_text(), (device,phrase)
+                        assert page.locator('#about-anmeldelser a[href="https://dk.trustpilot.com/review/www.g-e-a.dk"]').is_visible()
                         if device == "desktop":
                             assert page.evaluate("document.documentElement.scrollHeight <= innerHeight + 4")
                             page.evaluate("window.scrollTo(0,0)")
