@@ -154,6 +154,18 @@ with TemporaryDirectory() as temp:
                 assert not errors,errors
                 page.close()
                 print(device,"PHP galleries, films and pages passed",flush=True)
+            # The packaged PHP site must also satisfy the desktop height contract.
+            for w,h in ((1366,768),(1440,900),(1920,1080),(2560,1440),(3840,2160)):
+                review=browser.new_page(viewport={"width":w,"height":h},reduced_motion="reduce")
+                dimensions=[]
+                for path in ("","om-gea.php"):
+                    assert review.goto(base+path).ok
+                    measurements=review.evaluate("""()=>{const r=s=>document.querySelector(s).getBoundingClientRect();return {width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,header:r('.header').height,band:r('.trust').top,footerTop:r('.footer').top,footerBottom:r('.footer').bottom}}""")
+                    assert measurements["width"]<=w and abs(measurements["height"]-h)<=4 and abs(measurements["footerBottom"]-h)<=4,(w,h,path,measurements)
+                    dimensions.append(measurements)
+                assert all(abs(dimensions[0][k]-dimensions[1][k])<=4 for k in ("header","band","footerTop")),(w,h,dimensions)
+                print("Production layout",w,h,dimensions,flush=True)
+                review.close()
             page=browser.new_page()
             page.goto(base)
             def gallery():

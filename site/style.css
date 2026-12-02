@@ -292,3 +292,10 @@ dialog{border:1px solid var(--line);background:var(--green-deep);color:var(--cre
   .home .card-copy .card-description{font-size:clamp(1rem,1.9vw,1.3rem)}
   .home .section-head h2{font-size:clamp(1.5rem,3vw,2.2rem)}
 }
+
+/* M3.2.1: fit the About content to the remaining space after shared chrome. */
+@media(min-width:2101px) and (orientation:landscape) and (min-height:900px){
+ .about-content{--space:clamp(.65rem,.8svh,1.15rem)}
+ .about-lead-row{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+ .about-intro p{max-width:78ch}
+}
