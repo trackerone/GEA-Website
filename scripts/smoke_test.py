@@ -92,7 +92,7 @@ with sync_playwright() as p:
                     assert page.locator('#anmeldelser[href="https://dk.trustpilot.com/review/www.g-e-a.dk"]').is_visible()
                     assert page.locator(".about-values article").first.evaluate("el=>getComputedStyle(el).borderTopWidth==='0px' && getComputedStyle(el).backgroundColor==='rgba(0, 0, 0, 0)'")
                     assert page.locator(".about-section").count() == 3
-                    assert page.locator("#vaerdier, #garanti").evaluate_all("els=>els.every(el=>getComputedStyle(el).borderTopWidth==='0px' && getComputedStyle(el).backgroundColor==='rgba(0, 0, 0, 0)')")
+                    assert page.locator(".about-section, .about-values article").evaluate_all("els=>els.every(el=>{const s=getComputedStyle(el);return s.backgroundColor==='rgba(0, 0, 0, 0)' && s.boxShadow==='none' && s.borderRightWidth==='0px' && s.borderBottomWidth==='0px' && parseFloat(s.borderTopWidth)+parseFloat(s.borderLeftWidth)<=1 && parseFloat(s.borderRadius)===0})")
                     assert page.locator(".about-values").evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length") == 1
                     if name in ("desktop","laptop"):
                         assert page.evaluate("()=>{const a=document.querySelector('#vaerdier').getBoundingClientRect(),b=document.querySelector('#garanti').getBoundingClientRect();return Math.abs(a.top-b.top)<1 && a.right<b.left}")

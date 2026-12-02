@@ -117,7 +117,7 @@ with TemporaryDirectory() as temp:
                         assert page.evaluate("""() => { const t=document.querySelector('.trust'), f=document.querySelector('.footer'), r=t.getBoundingClientRect(), c=getComputedStyle(t); return {width:r.width,x:r.x,height:r.height,gap:f.getBoundingClientRect().top-r.bottom,padding:c.padding,columns:c.gridTemplateColumns,lineHeight:c.lineHeight,radius:c.borderRadius} }""") == home_trust
                         assert page.locator(".about-content").evaluate("el=>Math.abs(el.getBoundingClientRect().width-innerWidth)<1")
                         assert page.locator(".about-values article").count() == 4
-                        assert page.locator("#vaerdier, #garanti, .about-values article").evaluate_all("els=>els.every(el=>getComputedStyle(el).borderTopWidth==='0px' && getComputedStyle(el).backgroundColor==='rgba(0, 0, 0, 0)')")
+                        assert page.locator(".about-section, .about-values article").evaluate_all("els=>els.every(el=>{const s=getComputedStyle(el);return s.backgroundColor==='rgba(0, 0, 0, 0)' && s.boxShadow==='none' && s.borderRightWidth==='0px' && s.borderBottomWidth==='0px' && parseFloat(s.borderTopWidth)+parseFloat(s.borderLeftWidth)<=1 && parseFloat(s.borderRadius)===0})")
                         assert page.locator(".about-photo img").count() == 1
                         assert page.locator(".about-photo").count() == 1
                         assert page.locator(".about-intro h1 span").is_visible()
