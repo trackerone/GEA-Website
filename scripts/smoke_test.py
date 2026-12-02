@@ -83,18 +83,17 @@ with sync_playwright() as p:
                     assert home_trust == metrics, (name,"trust band differs",home_trust,metrics)
                     assert page.locator(".about-content").evaluate("el=>Math.abs(el.getBoundingClientRect().width-innerWidth)<1")
                     assert page.locator(".about-values article").count() == 4
-                    assert page.locator(".about-photos img").count() == 3
-                    for topic in ("about-gazelle","about-sponsor","about-anmeldelser"):
-                        assert page.locator("#"+topic+" h3").is_visible()
-                        assert page.locator("#"+topic+" p").inner_text().strip()
-                        assert page.locator("#"+topic+" img").is_visible()
+                    assert page.locator(".about-photo img").count() == 1
+                    assert page.locator(".about-recognition").count() == 0
+                    assert page.locator("#gazelle, #sponsor, #anmeldelser").count() == 3
+                    assert page.locator(".about-content [href*=trustpilot]").count() == 0
                     for phrase in ("grundejerforeninger","institutioner","faguddannede ejendomsserviceteknikere","anlægsgartnere","15 års brancheerfaring","individuelle behov","150.000 kr.","kundecases","39009307"):
                         assert phrase in page.locator(".about-content").inner_text(), (name,phrase)
-                    assert page.locator('#about-anmeldelser a[href="https://dk.trustpilot.com/review/www.g-e-a.dk"]').is_visible()
+                    assert page.locator('#anmeldelser[href="https://dk.trustpilot.com/review/www.g-e-a.dk"]').is_visible()
                     assert page.locator(".about-values article").first.evaluate("el=>getComputedStyle(el).borderTopWidth==='0px' && getComputedStyle(el).backgroundColor==='rgba(0, 0, 0, 0)'")
                     assert page.locator(".about-section").count() == 3
                     assert page.locator("#vaerdier, #garanti").evaluate_all("els=>els.every(el=>getComputedStyle(el).borderTopWidth==='0px' && getComputedStyle(el).backgroundColor==='rgba(0, 0, 0, 0)')")
-                    assert page.locator(".about-values").evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length") == 2
+                    assert page.locator(".about-values").evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length") == 1
                     if name in ("desktop","laptop"):
                         assert page.evaluate("()=>{const a=document.querySelector('#vaerdier').getBoundingClientRect(),b=document.querySelector('#garanti').getBoundingClientRect();return Math.abs(a.top-b.top)<1 && a.right<b.left}")
             if path == "om-gea.html":
@@ -110,10 +109,10 @@ with sync_playwright() as p:
             if path == "om-gea.html":
                 page.screenshot(path=str(screens/f"about-{name}.png"),full_page=True)
                 if name in ("desktop","laptop"):
-                    layout = page.evaluate("()=>Object.fromEntries(['.header','.about-content','.about-grid','.about-lead-row','.about-detail-row','.about-recognition','#moed-kim','.trust','.footer'].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return [s,[Math.round(r.top+scrollY),Math.round(r.height)]]}))")
+                    layout = page.evaluate("()=>Object.fromEntries(['.header','.about-content','.about-grid','.about-hero','.about-detail-row','#moed-kim','.trust','.footer'].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return [s,[Math.round(r.top+scrollY),Math.round(r.height)]]}))")
                     print(name,"About layout",layout,flush=True)
                     assert page.locator(".about-grid").evaluate("el=>getComputedStyle(el).display==='flex' && getComputedStyle(el).flexDirection==='column'")
-                    assert page.locator(".about-lead-row, .about-detail-row").evaluate_all("els=>els.every(el=>getComputedStyle(el).alignItems==='start')")
+                    assert page.locator(".about-detail-row").evaluate_all("els=>els.every(el=>getComputedStyle(el).alignItems==='start')")
                     assert page.evaluate("document.documentElement.scrollHeight <= innerHeight + 4"), (name,"About exceeds viewport",page.evaluate("document.documentElement.scrollHeight"),h)
                     page.evaluate("window.scrollTo(0,0)")
                     about_height = page.evaluate("document.documentElement.scrollHeight")
@@ -305,7 +304,7 @@ with sync_playwright() as p:
         home_bottom=page.evaluate("()=>[document.querySelector('.trust').getBoundingClientRect().top,document.querySelector('.footer').getBoundingClientRect().top]")
         assert page.goto(base+"om-gea.html").ok
         assert page.locator('meta[name="gea-build"]').get_attribute("content")==os.environ.get("GITHUB_SHA",page.locator('meta[name="gea-build"]').get_attribute("content"))
-        for image in page.locator(".about-photos img").all():
+        for image in page.locator(".about-photo img").all():
             image.scroll_into_view_if_needed()
             page.wait_for_function("(i)=>i.complete && i.naturalWidth>0",arg=image.element_handle())
         page.evaluate("window.scrollTo(0,0)")
@@ -319,9 +318,10 @@ with sync_playwright() as p:
             assert all(abs(a-b)<=4 for a,b in zip(home_bottom,[metrics["band"],metrics["footerTop"]])),(name,home_bottom,metrics)
             assert metrics["body"]>= (19 if w==1920 else 25 if w==2560 else 30)
             assert metrics["photo"]>=h*.22,(name,metrics)
+            assert page.locator(".about-detail-row").evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length")==3
         else:
             assert metrics["body"]>=20
-            assert page.locator(".about-lead-row").evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length")==1
+            assert page.locator(".about-detail-row").evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length")==1
         page.close()
     browser.close()
 if server:

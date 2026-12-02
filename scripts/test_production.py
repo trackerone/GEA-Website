@@ -118,18 +118,17 @@ with TemporaryDirectory() as temp:
                         assert page.locator(".about-content").evaluate("el=>Math.abs(el.getBoundingClientRect().width-innerWidth)<1")
                         assert page.locator(".about-values article").count() == 4
                         assert page.locator("#vaerdier, #garanti, .about-values article").evaluate_all("els=>els.every(el=>getComputedStyle(el).borderTopWidth==='0px' && getComputedStyle(el).backgroundColor==='rgba(0, 0, 0, 0)')")
-                        assert page.locator(".about-photos img").count() == 3
-                        assert page.locator(".about-photo").count() == 3
+                        assert page.locator(".about-photo img").count() == 1
+                        assert page.locator(".about-photo").count() == 1
                         assert page.locator(".about-intro h1 span").is_visible()
-                        for topic in ("about-gazelle","about-sponsor","about-anmeldelser"):
-                            assert page.locator("#"+topic+" h3").is_visible()
-                            assert page.locator("#"+topic+" p").inner_text().strip()
-                            assert page.locator("#"+topic+" img").is_visible()
+                        assert page.locator(".about-recognition").count() == 0
+                        assert page.locator("#gazelle, #sponsor, #anmeldelser").count() == 3
+                        assert page.locator(".about-content [href*=trustpilot]").count() == 0
                         for phrase in ("grundejerforeninger","institutioner","faguddannede ejendomsserviceteknikere","anlægsgartnere","15 års brancheerfaring","individuelle behov","150.000 kr.","kundecases","39009307"):
                             assert phrase in page.locator(".about-content").inner_text(), (device,phrase)
-                        assert page.locator('#about-anmeldelser a[href="https://dk.trustpilot.com/review/www.g-e-a.dk"]').is_visible()
+                        assert page.locator('#anmeldelser[href="https://dk.trustpilot.com/review/www.g-e-a.dk"]').is_visible()
                         if device == "desktop":
-                            print(device,"About layout",page.evaluate("()=>Object.fromEntries(['.header','.about-content','.about-grid','.about-lead-row','.about-detail-row','.about-recognition','#moed-kim','.trust','.footer'].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return [s,[Math.round(r.top+scrollY),Math.round(r.height)]]}))"),flush=True)
+                            print(device,"About layout",page.evaluate("()=>Object.fromEntries(['.header','.about-content','.about-grid','.about-hero','.about-detail-row','#moed-kim','.trust','.footer'].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return [s,[Math.round(r.top+scrollY),Math.round(r.height)]]}))"),flush=True)
                             assert page.evaluate("document.documentElement.scrollHeight <= innerHeight + 4")
                             page.evaluate("window.scrollTo(0,0)")
                             about_height = page.evaluate("document.documentElement.scrollHeight")
