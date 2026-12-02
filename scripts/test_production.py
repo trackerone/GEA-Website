@@ -141,7 +141,11 @@ with TemporaryDirectory() as temp:
                         assert page.locator('main a[href*="facebook.com/profile.php"]').is_visible()
                         assert page.locator("#garanti").is_visible()
                         assert page.locator('#garanti a[href="https://www.dag.dk/"]').count() == 2
-                        assert page.locator('#garanti a[href="https://www.xn--hndvrkergaranti-hlbu.dk/"]').is_visible()
+                        guarantee_links = page.locator('#garanti a[href="https://www.xn--hndvrkergaranti-hlbu.dk/"]')
+                        assert guarantee_links.count() == 2
+                        assert all(link.is_visible() for link in guarantee_links.all())
+                        assert guarantee_links.filter(has=page.locator("img")).count() == 1
+                        assert page.locator("#garanti a.guarantee-secondary").is_visible()
                         assert page.locator("main [data-film=kim]").is_visible()
                         assert "39009307" in page.locator("#virksomhedsoplysninger").inner_text()
                 page.locator('.header nav a[href="index.php"]').click()

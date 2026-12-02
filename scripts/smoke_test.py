@@ -98,7 +98,11 @@ with sync_playwright() as p:
                         assert page.evaluate("()=>{const a=document.querySelector('#vaerdier').getBoundingClientRect(),b=document.querySelector('#garanti').getBoundingClientRect();return Math.abs(a.top-b.top)<1 && a.right<b.left}")
             if path == "om-gea.html":
                 assert page.locator('#garanti a[href="https://www.dag.dk/"]').count() == 2
-                assert page.locator('#garanti a[href="https://www.xn--hndvrkergaranti-hlbu.dk/"]').is_visible()
+                guarantee_links = page.locator('#garanti a[href="https://www.xn--hndvrkergaranti-hlbu.dk/"]')
+                assert guarantee_links.count() == 2
+                assert all(link.is_visible() for link in guarantee_links.all())
+                assert guarantee_links.filter(has=page.locator("img")).count() == 1
+                assert page.locator("#garanti a.guarantee-secondary").is_visible()
             if path == "om-gea.html":
                 for section in ("faglighed","vaerdier","garanti","gazelle","sponsor","anmeldelser","moed-kim","virksomhedsoplysninger"):
                     assert page.locator("#"+section).is_visible()
