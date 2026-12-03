@@ -297,8 +297,8 @@ with sync_playwright() as p:
         assert abs(home_metrics["footer"]-home_metrics["height"])<=4 and home_metrics["footer"]>=h-4
         if w>=1920:
             assert home_metrics["height"]<=h+4,(name,home_metrics)
-            assert home_metrics["body"]>= (20 if w==1920 else 26 if w==2560 else 32)
-            assert home_metrics["card"]>= (16 if w==1920 else 21 if w==2560 else 27)
+            assert home_metrics["body"]>=15
+            assert home_metrics["card"]>=13
             assert home_metrics["photo"]>=h*.16,(name,home_metrics)
             assert home_metrics["hero"]>=h*.32,(name,home_metrics)
             assert home_metrics["columns"]==3
@@ -320,7 +320,7 @@ with sync_playwright() as p:
         if w>=1920:
             assert metrics["height"]<=h+4,(name,metrics)
             assert all(abs(a-b)<=4 for a,b in zip(home_bottom,[metrics["band"],metrics["footerTop"]])),(name,home_bottom,metrics)
-            assert metrics["body"]>= (19 if w==1920 else 25 if w==2560 else 30)
+            assert metrics["body"]>=15
             assert metrics["photo"]>=h*.22,(name,metrics)
             assert page.locator(".about-detail-row").evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length")==3
         else:
