@@ -74,8 +74,8 @@ with TemporaryDirectory() as temp:
                 assert page.locator("footer [data-contact]").count()==0
                 assert page.locator(".nav-contact").is_visible()
                 assert page.locator(".brand img").get_attribute("src") == "images/logo-header.png"
-                assert page.locator(".trust-membership").get_attribute("href") == "https://www.dag.dk/"
-                assert page.locator(".trust-membership img").is_visible()
+                assert page.locator(".trust-membership").count() == 0
+                assert page.locator(".trust > *").count() == 4
                 assert "noindex" in page.locator('meta[name="robots"]').get_attribute("content")
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 home_trust = page.evaluate("""() => { const t=document.querySelector('.trust'), f=document.querySelector('.footer'), r=t.getBoundingClientRect(), c=getComputedStyle(t); return {width:r.width,x:r.x,height:r.height,gap:f.getBoundingClientRect().top-r.bottom,padding:c.padding,columns:c.gridTemplateColumns,lineHeight:c.lineHeight,radius:c.borderRadius} }""")
@@ -124,7 +124,7 @@ with TemporaryDirectory() as temp:
                         assert page.locator(".about-recognition").count() == 0
                         assert page.locator("#gazelle, #sponsor, #anmeldelser").count() == 3
                         assert page.locator(".about-content [href*=trustpilot]").count() == 0
-                        for phrase in ("grundejerforeninger","institutioner","faguddannede ejendomsserviceteknikere","anlægsgartnere","15 års brancheerfaring","individuelle behov","150.000 kr.","kundecases","39009307"):
+                        for phrase in ("grundejerforeninger","institutioner","faguddannede ejendomsserviceteknikere","anlægsgartnere","15 års brancheerfaring","individuelle behov","kundecases","39009307"):
                             assert phrase in page.locator(".about-content").inner_text(), (device,phrase)
                         assert page.locator('#anmeldelser[href="https://dk.trustpilot.com/review/www.g-e-a.dk"]').is_visible()
                         if device == "desktop":
@@ -140,10 +140,8 @@ with TemporaryDirectory() as temp:
                         assert page.locator('main a[href="https://www.linkedin.com/in/kimolsengea"]').is_visible()
                         assert page.locator('main a[href*="facebook.com/profile.php"]').is_visible()
                         assert page.locator("#garanti").is_visible()
-                        assert page.locator('#garanti a[href="https://www.dag.dk/"]').count() == 2
-                        guarantee_links = page.locator('#garanti a[href="https://www.xn--hndvrkergaranti-hlbu.dk/"]')
-                        assert guarantee_links.count() == 2
-                        assert all(link.is_visible() for link in guarantee_links.all())
+                        assert "klare aftaler" in page.locator("#garanti").inner_text()
+                        assert page.locator("#garanti a").count() == 0
                         assert guarantee_links.filter(has=page.locator("img")).count() == 1
                         assert page.locator("#garanti a.guarantee-secondary").is_visible()
                         assert page.locator("main [data-film=kim]").is_visible()
