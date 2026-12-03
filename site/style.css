@@ -322,3 +322,21 @@ html{background:#24472c}
 @media (min-width:1400px) and (orientation:landscape) and (max-height:900px){
   .home .gallery-cover>img{height:clamp(140px,16svh,200px)}
 }
+
+/* Brand header: full GEA logo, trades in the middle, menu at right. */
+.header{justify-content:space-between}
+.header .brand{flex:0 0 auto}
+.header .brand img{display:block;width:auto;height:clamp(54px,6.6vh,74px);max-width:180px;object-fit:contain}
+.header-specialties{display:block;flex:0 1 auto;color:#195a25;font-weight:850;font-size:clamp(.8rem,1.08vw,1.2rem);line-height:1.13;text-transform:uppercase;letter-spacing:.015em;text-align:center;max-width:18rem}
+.header-specialties span{white-space:nowrap}
+.header nav{flex:0 0 auto;margin-left:auto}
+.hero-shade{background:linear-gradient(90deg,rgba(5,25,13,.44) 0%,rgba(5,25,13,.30) 38%,rgba(5,25,13,.12) 100%),linear-gradient(0deg,rgba(5,25,13,.22),transparent 40%)}
+@media(max-width:900px){
+ .header-specialties{flex:1 1 11rem;font-size:clamp(.78rem,2.1vw,1rem)}
+ .header nav{flex:1 0 100%;margin-left:0}
+}
+@media(max-width:650px){
+ .header .brand img{height:56px;max-width:130px}
+ .header-specialties{font-size:.8rem;max-width:11rem}
+ .hero-shade{background:linear-gradient(90deg,rgba(5,25,13,.55),rgba(5,25,13,.22)),linear-gradient(0deg,rgba(5,25,13,.24),transparent 45%)}
+}
