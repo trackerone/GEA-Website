@@ -193,6 +193,7 @@ trust = f"""<aside class="trust" aria-label="Derfor GEA">
 <div id="sponsor">{icon("flag")}<span><strong>Vejen Golfklub</strong><small>Stolt sponsor</small></span></div>
 <a id="anmeldelser" href="https://dk.trustpilot.com/review/www.g-e-a.dk">{icon("star")}<span><strong>Trustpilot 4,7 / 5</strong><small>Se anmeldelser</small></span></a>
 <div>{icon("clock")}<span><strong>Erfaring siden 2008</strong><small>Grønne og grå løsninger</small></span></div>
+<a class="trust-membership" href="https://www.xn--hndvrkergaranti-hlbu.dk/" aria-label="Håndværkergaranti – læs vilkårene"><img class="association-logo" src="images/about-guarantee.png" alt="Håndværkergaranti" width="210" height="165"><span><small>Se garantivilkår</small></span></a>
 </aside>"""
 home = f"""<main id="main" class="home-main">
 <section class="hero" aria-label="GEA i billeder">
@@ -218,7 +219,7 @@ about = f"""<main id="main" class="about-page"><div class="about-content"><div c
 <article>{icon("leaf")}<div><h3>Kvalitet</h3><p>Den rette kvalitet og omhyggelig udførelse.</p></div></article>
 <article>{icon("clock")}<div><h3>Levering</h3><p>Arbejdet udføres til aftalt tid.</p></div></article>
 </div></section>
-<section id="garanti" class="about-section"><h2>Din tryghed</h2><p>Vi lægger vægt på klare aftaler, god dialog og omhyggelig udførelse af arbejdet.</p></section>
+<section id="garanti" class="about-section"><h2>Din tryghed</h2><div class="about-guarantee"><a href="https://www.xn--hndvrkergaranti-hlbu.dk/" aria-label="Læs vilkårene for Håndværkergaranti"><img class="guarantee-logo" src="images/about-guarantee.png" alt="Håndværkergaranti" width="210" height="165"></a><div><h3>Håndværkergaranti</h3><p>GEA er omfattet af Håndværkergaranti. Dækning afhænger af ordningens gældende vilkår.</p><a class="guarantee-secondary" href="https://www.xn--hndvrkergaranti-hlbu.dk/">Læs garantivilkårene ↗</a></div></div></section>
 <section id="faglighed" class="about-section"><h2>Faglighed</h2><p>Vores faguddannede ejendomsserviceteknikere og anlægsgartnere har over 15 års brancheerfaring.</p><p>Vi leverer omhyggeligt håndværk til konkurrencedygtige priser – fra enkeltopgaver til faste aftaler i Trekantområdet, på Fyn, i Sydvestjylland og Sønderjylland.</p><p>Følg vores inspiration og kundecases på Facebook.</p><p id="virksomhedsoplysninger" class="about-cvr">CVR: 39009307</p></section>
 </div></div></div>{trust}</main>"""
 privacy = """<main id="main" class="inner"><p class="eyebrow">Testversion</p><h1>Privatliv og kontakt</h1><p>Dette er en offentlig design- og funktionstest på GitHub Pages. Kontaktformularen sender ikke oplysninger og er ikke tilsluttet en mailtjeneste. Indtast ikke rigtige personoplysninger i testformularen.</p><p>Ved direkte kontakt via telefon eller e-mail skal GEA håndtere henvendelsen. GitHub leverer testhosting. Der anvendes ingen analyseværktøjer eller tredjepartsindlejringer i denne version.</p><p>Den endelige privatlivspolitik skal færdiggøres, når kontaktformularens produktionsløsning og hosting er besluttet.</p><p>GEA · Porschevej 14, 7100 Vejle<br>Hovedvejen 7, 5500 Middelfart · <a href="mailto:info@g-e-a.dk">info@g-e-a.dk</a></p></main>"""
