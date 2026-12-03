@@ -22,3 +22,6 @@ M3: Forside, Om GEA, privatlivspolitik og tre faglige kompetencesider har indhol
 
 ## M3 SEO
 Når indexing er false (standard) leveres noindex, ingen canonical eller produktionsschema, og sitemap.php returnerer 404. Når indexing er true, skal https://g-e-a.dk/sitemap.xml svare 200 med de seks canonical-URL'er og robots.txt annoncere sitemap. Kontrollér begge via Apache/.htaccess på Simply.com. Fjern en eventuel gammel fysisk robots.txt eller sitemap.xml fra den tidligere WordPress-installation; overskriv ikke private mediemapper. Registrér sitemap i Search Console, verificér de to aktive adresser og undersøg sikkerhedsproblemer/manuelle handlinger. Se docs/SEO.md i repoet.
+
+## M4 – AI-søgning
+Kontrollér robots.txt på webhotellet: når indexing=true, skal OAI-SearchBot have adgang og sitemap være angivet. GPTBot er som standard fravalgt uafhængigt af søgning; ejeren kan ændre allow_ai_training i privat config.php. Kontroller X-Robots-Tag: noindex på klargøring, og at headeren ikke findes på live-sider. Test at faglige svar er læsbare uden JavaScript, og at Service-schema henviser til samme LocalBusiness-ID. Ingen særskilt AI-tracking installeres. Se docs/GEO.md i repoet.

@@ -65,6 +65,7 @@ function gea_render(string $page): void {
     header('Content-Type: text/html; charset=UTF-8');
     header('Cache-Control: no-store');
     header('X-Content-Type-Options: nosniff');
+    if (!$config['indexing']) header('X-Robots-Tag: noindex, nofollow');
     $html = file_get_contents(GEA_PRIVATE . '/templates/' . $page . '.html');
     if ($html === false) { http_response_code(500); return; }
     $replace = [

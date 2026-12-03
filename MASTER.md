@@ -1,4 +1,4 @@
-# GEA Website — MASTER v1.34
+# GEA Website — MASTER v1.35
 Status: arbejdsgrundlag, udviklingsmandat bekræftet; afventer produktionsgodkendelse
 Dato: 2026-12-01
 
@@ -64,3 +64,10 @@ GitHub Pages er statisk: testformular må ikke foregive afsendelse. M2-produktio
 ## 9. M3 SEO og lancering (2026-12-01)
 - Se [docs/SEO.md](docs/SEO.md) for søgeord, migrationskort og lanceringstjek. Produktionspakke: canonical, Open Graph, LocalBusiness med begge adresser og sitemap styres af indexing-switch; preview og klargøring forbliver noindex. Hjemmesiden bruger eksisterende PHP-filruter, ikke /index.php/slug/.
 - Ingen automatisk ændring af live WordPress, Search Console, Google Business Profile eller DNS. Ingen anmeldelsesmarkup, fiktive bysider eller ubekræftede løfter. Før publicering skal ydelsesomfang, schema-adresse og virksomhedsdata, spamoprydning og reelle HTTP-svar på Simply.com verificeres.
+
+## 10. M4 – GEO og AEO (2026-12-03)
+- SEO, AEO og GEO er permanente krav; formålet er kvalificerede erhvervshenvendelser og korrekte, kildebelagte svar om GEA. Se [docs/GEO.md](docs/GEO.md).
+- Tre kompetencesider får hver fire synlige, faglige spørgsmål og svar. Ingen nye menupunkter, skjult AI-tekst, dublerede bysider eller påstande om udokumenterede cases, priser, SLA eller autorisationer. Forside og Om GEA bevarer layout, film og galleri. Produktionsschema Service linker til samme LocalBusiness-ID. FAQPage-markup tilføjes ikke; ingen løfter om rich results eller AI-anbefalinger.
+- OAI-SearchBot tillades eksplicit i produktion; GPTBot træningscrawl fravælges som forsigtigt standardvalg, som ejeren kan ændre uafhængigt af søgeindeksering. Preview og klargøring bevarer noindex, ingen produktionsschema/sitemap. Ingen ny tracking, llms.txt eller AI-specifikke ekstrafiler uden dokumenteret nytte.
+- M3-releaseblokering: CI log fra 2026-12-03 viste 778 px forside mod 768 px om-side ved 1366×768. M4 reducerer kun laptop-heroens minimumshøjde og lodrette afstand; alle eksisterende højde-, layout- og funktionstests bevares. Resultatet kræver ny CI og live-verifikation.
+- Efter lancering: etabler baseline i Google Search Console og Bing Webmaster Tools AI Performance hvor tilgængeligt; mål omtaler, kilder, klik og kvalificerede henvendelser særskilt. Projektcases publiceres først når Kim har bekræftet opgave, sted, foto og eventuel kundetilladelse.

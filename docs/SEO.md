@@ -36,3 +36,6 @@ Kortlæg yderligere URL'er fra Search Console, tidligere sitemap, logfiler og ba
 - Efter lancering: etabler baseline i Search Console; følg indekserede sider, visninger, klik, søgeord og relevante henvendelser. Kontrollér 404/410, redirects og spam. Vurdér reelle projektcases før nye lokale landingssider.
  
 Officielle kilder: https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes ; https://developers.google.com/search/docs/fundamentals/get-started-developers ; https://support.google.com/business/answer/3038177 .
+
+## M4
+SEO videreføres sammen med GEO og AEO. Se [GEO.md](GEO.md) for indhold, crawlerregler og måleplan. Ingen ændring i de seks canonical-URL'er eller sitemapets omfang.

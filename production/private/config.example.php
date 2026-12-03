@@ -3,6 +3,7 @@ declare(strict_types=1);
 // Copy to config.php, outside public_html. Do not commit credentials.
 return [
     'indexing' => false, // enable only after final approval, privacy/SEO and migration checks
+    'allow_ai_training' => false, // independent of AI search; opt in only by owner decision
     'contact_enabled' => false,
     'recipient' => 'info@g-e-a.dk',
     'smtp' => [

@@ -31,6 +31,13 @@ Read [MASTER.md](MASTER.md) before making changes. It defines product requiremen
 - Use structured data only for verified facts. Avoid unnecessary third-party tracking, font requests and embeds.
 - Test broken links and missing images on the actual GitHub Pages subpath.
 
+## GEO and AEO
+- Treat SEO, GEO and AEO as one people-first content workflow. Use visible direct answers, descriptive headings, concrete verified services and consistent business identity. Never invent cases, customers, prices or locations.
+- Keep service information crawlable without JavaScript. Preserve compact homepage/Om GEA and use existing service pages for detailed questions.
+- Review OAI-SearchBot access separately from GPTBot training preference; do not make test environments indexable. No special AI-only schema or llms.txt unless a supported need is demonstrated.
+- Validate service/provider structured data against visible facts and the canonical business ID. Do not promise citations, rankings or review stars.
+- Record evidence sources and repeatable post-launch measurement in docs/GEO.md; no third-party analytics without privacy review.
+
 ## Contact, privacy and security
 - No credentials, API tokens, personal correspondence or private customer records in the public repository or client-side code.
 - A static preview form must clearly state it does not send messages until an approved endpoint is connected. Never display a fake success state.
@@ -46,6 +53,7 @@ Read [MASTER.md](MASTER.md) before making changes. It defines product requiremen
 - [ ] No broken links, horizontal overflow or console errors.
 - [ ] Keyboard access, focus, labels and contrast reviewed.
 - [ ] Test indexing disabled; production SEO migration plan maintained.
+- [ ] GEO/AEO answers visible, verified, crawlable and consistent; search/training controls and staging isolation tested.
 - [ ] GitHub Pages deployment status and URL verified if applicable.
 - [ ] Report changes, tests performed, blockers and what remains unverified.
 

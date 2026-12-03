@@ -239,7 +239,11 @@ with TemporaryDirectory() as temp:
             print("TLS SMTP acceptance, reply-to, disabled transport, CSRF, honeypot, SMTP rejection and rate limiting passed",flush=True)
             # Verify production SEO metadata and XML are gated by the same config switch.
             with urlopen(base+"robots.php") as response:
-                assert b"Sitemap:" not in response.read()
+                robots=response.read()
+                assert b"Sitemap:" not in robots
+                assert b"User-agent: GPTBot\\nDisallow: /" in robots
+            with urlopen(base) as response:
+                assert "noindex" in response.headers["X-Robots-Tag"]
             try:
                 urlopen(base+"sitemap.php")
                 raise AssertionError("Staging sitemap must not be public")
@@ -254,7 +258,10 @@ with TemporaryDirectory() as temp:
                     urls=[x.text for x in ET.fromstring(response.read()).findall(".//{*}loc")]
                 assert len(urls)==6 and len(set(urls))==6
                 with urlopen(base+"robots.php") as response:
-                    assert b"https://g-e-a.dk/sitemap.xml" in response.read()
+                    robots=response.read()
+                    assert b"https://g-e-a.dk/sitemap.xml" in robots
+                    assert b"User-agent: OAI-SearchBot\\nDisallow:\\n" in robots
+                    assert b"User-agent: GPTBot\\nDisallow: /" in robots
                 for target in ("","om-gea.php","privatliv.php","ejendomsservice.php","groen-pleje.php","anlaeg-og-brolaegning.php"):
                     with urlopen(base+target) as response:
                         html=response.read().decode()
@@ -264,6 +271,16 @@ with TemporaryDirectory() as temp:
                     if not target:
                         assert 'application/ld+json' in html and 'Porschevej 14' in html and 'Hovedvejen 7' in html
                         assert 'aggregateRating' not in html
+                    if target in ("ejendomsservice.php","groen-pleje.php","anlaeg-og-brolaegning.php"):
+                        import re
+                        records=[json.loads(raw) for raw in re.findall(r'<script type="application/ld\\+json">(.*?)</script>',html)]
+                        assert len(records)==1 and records[0]["@type"]=="Service"
+                        assert records[0]["provider"]["@id"]=="https://g-e-a.dk/#gea"
+                        assert html.count('class="faq-item"')==4
+                        assert "FAQPage" not in html
+                config_file.write_text("<?php return ['indexing'=>true,'allow_ai_training'=>true];")
+                with urlopen(base+"robots.php") as response:
+                    assert b"User-agent: GPTBot\\nDisallow: /" not in response.read()
             finally:
                 config_file.write_text(original_config)
             browser.close()

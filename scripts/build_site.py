@@ -92,7 +92,7 @@ build_revision = os.environ.get("GITHUB_SHA") or subprocess.check_output(
 
 (OUT / ".nojekyll").touch()
 # Allow crawlers to read the noindex meta tag rather than blocking access via robots.txt.
-(OUT / "robots.txt").write_text("User-agent: *\nDisallow:\n", encoding="utf-8")
+(OUT / "robots.txt").write_text("User-agent: *\nDisallow:\n\nUser-agent: GPTBot\nDisallow: /\n", encoding="utf-8")
 
 def icon(name):
     paths = {
@@ -258,7 +258,29 @@ service_details = [
        ("Underlag, fald og afvanding", "En velfungerende belægning kræver et egnet underlag og hensyn til terræn og overfladevand. Vi afklarer opbygning, gravearbejde og afvanding i forhold til projektet. Eventuelle autorisationskrævende arbejder skal aftales særskilt med en relevant autoriseret virksomhed.")
      ]),
 ]
+# M4: answer genuine customer questions in visible HTML, without AI-only content.
+service_faq = {
+    "ejendomsservice": [
+        ("Hvem tilbyder fast ejendomsservice i Region Syddanmark?", "GEA Grøn Ejendomsservice & Anlægsgartner tilbyder faste serviceaftaler til erhverv, boligforeninger, institutioner og private. GEA har aktive adresser i Vejle og Middelfart og aftaler dækningen af den konkrete ejendom med kunden."),
+        ("Hvad kan en fast ejendomsserviceaftale omfatte?", "En aftale kan omfatte tilbagevendende græsslåning, pleje af fællesarealer, ukrudtsbekæmpelse, vedligeholdelse af belægninger og vintervedligeholdelse. Opgaver, hyppighed og responstid aftales individuelt."),
+        ("Kan vi samle grøn pleje, brolægning og ejendomsservice hos GEA?", "Ja. GEA arbejder med alle tre kompetencer. En kombination af løbende service og særskilte anlægsopgaver kan aftales med Kim ud fra ejendommens behov."),
+        ("Hvordan får vi et tilbud på ejendomsservice?", "Kontakt Kim med ejendommens adresse, arealer, ønskede opgaver og forventet frekvens. GEA kan derefter afklare omfang og pris; der er ikke én standardpris for alle ejendomme."),
+    ],
+    "groen-pleje": [
+        ("Hvem kan vedligeholde grønne arealer for virksomheder og boligforeninger?", "GEA tilbyder grøn pleje til virksomheder, boligforeninger, institutioner og private. Opgaver kan omfatte græsslåning, hækklipning, beskæring og ukrudtsbekæmpelse."),
+        ("Kan grøn vedligeholdelse aftales som fast service?", "Ja. Grøn pleje kan indgå i en fast serviceaftale med opgaver og intervaller tilpasset arealernes anvendelse og årstiden."),
+        ("Tilbyder GEA beskæring og træfældning?", "GEA tilbyder beskæring og træfældning efter nærmere aftale. Beplantning, adgangsforhold og arbejdets omfang skal afklares før udførelse."),
+        ("Hvor udfører GEA grøn pleje?", "GEA har adresser på Porschevej 14 i Vejle og Hovedvejen 7 i Middelfart og ønsker at servicere hele Region Syddanmark. Kontakt GEA om dækning af jeres adresse."),
+    ],
+    "anlaeg-og-brolaegning": [
+        ("Hvem udfører brolægning og anlægsarbejde i Region Syddanmark?", "GEA udfører brolægning og gråt anlæg for erhverv og private. Virksomheden har adresser i Vejle og Middelfart og aftaler opgaver i regionen med den enkelte kunde."),
+        ("Hvilke belægninger arbejder GEA med?", "GEA arbejder med blandt andet betonsten, klinker og granit. Materialevalget afhænger af arealets anvendelse, belastning og det ønskede udtryk."),
+        ("Hvad skal vi afklare før et brolægningsprojekt?", "Arealets størrelse, adgangsforhold, forventet belastning, eksisterende underlag, terræn og afvanding er relevante for planlægning og pris. Autorisationskrævende arbejder skal aftales særskilt med en relevant autoriseret virksomhed."),
+        ("Kan GEA også vedligeholde udearealer efter et anlægsprojekt?", "GEA tilbyder både anlægsarbejde og løbende ejendomsservice. Muligheden for en efterfølgende serviceaftale afklares sammen med anlægsopgaven."),
+    ],
+}
 for slug, photo, heading, title, description, intro, sections in service_details:
+    faq_html = "".join(f'<div class="faq-item"><h3>{escape(q)}</h3><p>{escape(a)}</p></div>' for q,a in service_faq[slug])
     sections_html = "".join(f'<section><h2>{escape(h)}</h2><p>{escape(p)}</p></section>' for h,p in sections)
     related = " · ".join(f'<a href="{other}.html">{escape(label)}</a>' for other,_,label,*_ in service_details if other != slug)
     body = f"""<main id="main" class="inner service-detail">
@@ -266,6 +288,7 @@ for slug, photo, heading, title, description, intro, sections in service_details
 <div class="service-lead"><div><p class="lede">{escape(intro)}</p><p>Med adresser i Vejle og Middelfart ønsker GEA at servicere hele Region Syddanmark, herunder Trekantområdet, Fyn, Sydvestjylland og Sønderjylland. Vi aftaler den konkrete opgave og dækning med jer.</p></div>{img(photo)}</div>
 <div class="service-explanation">{sections_html}</div>
 <section><h2>Få en løsning til jeres ejendom</h2><p>Kontakt Kim på <a href="tel:+4528969860">28 96 98 60</a> eller <a href="mailto:info@g-e-a.dk">info@g-e-a.dk</a> for at afklare omfang og en mulig aftale. Se GEA's egne billeder i <a href="index.html#kompetencer">gallerierne på forsiden</a>.</p></section>
+<section class="service-faq" aria-labelledby="faq-title"><h2 id="faq-title">Spørgsmål og svar om {escape(heading.lower())}</h2><div class="faq-grid">{faq_html}</div></section>
 <section class="related-services"><h2>Andre kompetencer</h2><p>{related} · <a href="om-gea.html">Om GEA</a></p></section></main>"""
     pages.append((slug+".html",title,description,body,"subpage"))
 for filename,title,desc,body,cls in pages:

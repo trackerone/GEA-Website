@@ -43,6 +43,7 @@ address = lambda street,city,postcode: {"@type":"PostalAddress","streetAddress":
 vejle = address("Porschevej 14","Vejle","7100")
 middelfart = address("Hovedvejen 7","Middelfart","5500")
 business = {"@context":"https://schema.org","@type":"LocalBusiness","@id":domain+"/#gea","name":"GEA Grøn Ejendomsservice & Anlægsgartner","url":domain+"/","telephone":"+4528969860","email":"info@g-e-a.dk","address":middelfart,"location":[{"@type":"Place","address":vejle},{"@type":"Place","address":middelfart}],"areaServed":{"@type":"AdministrativeArea","name":"Region Syddanmark"},"image":domain+"/images/hero-1-1600.webp","logo":domain+"/images/logo.png","sameAs":["https://dk.trustpilot.com/review/www.g-e-a.dk","https://www.facebook.com/profile.php?id=100064471968807&sk=photos"]}
+service_names = {"ejendomsservice":"Ejendomsservice og faste serviceaftaler","groen-pleje":"Grøn pleje og vedligeholdelse","anlaeg-og-brolaegning":"Brolægning og anlægsarbejde"}
 for page in pages:
     html=(DIST / (page+".html")).read_text()
     html=re.sub(r'src="site-[a-f0-9]+\.js"',f'src="{scriptname}"',html,count=1)
@@ -59,6 +60,9 @@ for page in pages:
     seo += f'<meta property="og:image" content="{domain}/images/{cover}.webp">'
     if page=="index":
         seo += '<script type="application/ld+json">'+json.dumps(business,ensure_ascii=False).replace("<","\\u003c")+'</script>'
+    if page in service_names:
+        service = {"@context":"https://schema.org","@type":"Service","@id":canonical[page]+"#service","name":service_names[page],"serviceType":service_names[page],"url":canonical[page],"provider":{"@id":domain+"/#gea"},"areaServed":business["areaServed"]}
+        seo += '<script type="application/ld+json">'+json.dumps(service,ensure_ascii=False).replace("<","\\u003c")+'</script>'
     html=html.replace('</head>', '%%GEA_SEO_START%%'+seo+'%%GEA_SEO_END%%</head>')
     for target in pages:
         html=html.replace(f'href="{target}.html',f'href="{target}.php')
@@ -87,6 +91,19 @@ for page in pages:
 urls = "".join("<url><loc>"+url+"</loc></url>" for url in canonical.values())
 xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls+'</urlset>'
 (public/"sitemap.php").write_text("<?php\nrequire dirname(__DIR__).'/gea-private/bootstrap.php';\nif (!gea_config()['indexing']) { http_response_code(404); exit; }\nheader('Content-Type: application/xml; charset=UTF-8');\nheader('Cache-Control: no-store');\necho '"+xml+"';\n")
-(public/"robots.php").write_text("<?php\nrequire dirname(__DIR__).'/gea-private/bootstrap.php';\nheader('Content-Type: text/plain; charset=UTF-8');\nheader('Cache-Control: no-store');\necho \"User-agent: *\\nDisallow:\\n\";\nif (gea_config()['indexing']) echo \"Sitemap: https://g-e-a.dk/sitemap.xml\\n\";\n")
+# Search crawling and training crawling are separate preferences. Keep staging
+# crawlable so noindex can be read; never advertise the production sitemap there.
+(public/"robots.php").write_text("""<?php
+require dirname(__DIR__).'/gea-private/bootstrap.php';
+header('Content-Type: text/plain; charset=UTF-8');
+header('Cache-Control: no-store');
+$config = gea_config();
+echo "User-agent: *\\nDisallow:\\n";
+if ($config['indexing']) {
+    echo "\\nUser-agent: OAI-SearchBot\\nDisallow:\\n";
+}
+echo "\\nUser-agent: GPTBot\\nDisallow: " . ($config['allow_ai_training'] ? '' : '/') . "\\n";
+if ($config['indexing']) echo "\\nSitemap: https://g-e-a.dk/sitemap.xml\\n";
+""",encoding="utf-8")
 shutil.copy2(ROOT/"production/INSTALLATION.md",OUT/"INSTALLATION.md")
 print("Production package staged; install Composer dependencies in gea-private before distribution.")

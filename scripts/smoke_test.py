@@ -120,6 +120,12 @@ with sync_playwright() as p:
                     assert abs(about_height-home_height)<=4 and all(abs(a-b)<=4 for a,b in zip(home_bottom,about_bottom)), (name,home_height,about_height,home_bottom,about_bottom)
                     assert page.locator(".footer").evaluate("el=>Math.abs(el.getBoundingClientRect().bottom-innerHeight)<5")
             assert "noindex" in page.locator('meta[name="robots"]').get_attribute("content")
+            if path in ("ejendomsservice.html","groen-pleje.html","anlaeg-og-brolaegning.html"):
+                assert page.locator(".service-faq h3").count()==4
+                assert all(len(q.strip())>10 for q in page.locator(".service-faq h3").all_inner_texts())
+                assert all(len(a.strip())>40 for a in page.locator(".service-faq p").all_inner_texts())
+                assert page.locator(".service-faq").is_visible()
+                assert page.locator('script[type="application/ld+json"]').count()==0
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (name,path,"horizontal overflow")
             for image in page.locator("img").all():
                 image.scroll_into_view_if_needed()
