@@ -22,7 +22,8 @@ def build_gallery(root, output, aliases=None):
                 continue
             digest = sha256(source.read_bytes()).hexdigest()
             if digest not in seen:
-                filename = f"gallery-{digest[:24]}.webp"\n                thumbname = f"gallery-{digest[:24]}-thumb.webp"
+                filename = f"gallery-{digest[:24]}.webp"
+                thumbname = f"gallery-{digest[:24]}-thumb.webp"
                 try:
                     with Image.open(source) as original:
                         image = ImageOps.exif_transpose(original).convert("RGB")
@@ -30,7 +31,7 @@ def build_gallery(root, output, aliases=None):
                         image.save(output / filename, "WEBP", quality=82, method=4)
                         thumbnail = image.copy()
                         thumbnail.thumbnail((480, 480), Image.Resampling.LANCZOS)
-                        thumbnail.save(output / filename.replace(".webp", "-thumb.webp"), "WEBP", quality=78, method=4)\n                        thumbnail = image.copy()\n                        thumbnail.thumbnail((480, 480), Image.Resampling.LANCZOS)\n                        thumbnail.save(output / thumbname, "WEBP", quality=78, method=4)
+                        thumbnail.save(output / thumbname, "WEBP", quality=78, method=4)
                 except (OSError, ValueError) as exc:
                     raise ValueError(f"Invalid gallery image: {source}") from exc
                 seen[digest] = "images/" + filename
