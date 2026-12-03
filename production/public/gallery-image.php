@@ -2,13 +2,13 @@
 declare(strict_types=1);
 require dirname(__DIR__) . '/gea-private/bootstrap.php';
 function image_fail(int $status): never { http_response_code($status); header('Cache-Control: no-store'); exit; }
-$group = $_GET['g'] ?? ''; $name = $_GET['f'] ?? ''; $version = $_GET['v'] ?? '';
-if (!is_string($group) || !is_string($name) || !is_string($version)) image_fail(404);
+$group = $_GET['g'] ?? ''; $name = $_GET['f'] ?? ''; $version = $_GET['v'] ?? ''; $variant = $_GET['s'] ?? 'full';
+if (!is_string($group) || !is_string($name) || !is_string($version) || !in_array($variant,['full','thumb'],true)) image_fail(404);
 $info = gea_image_info($group,$name);
 if (!$info || !hash_equals($info['hash'],$version)) image_fail(404);
 $path = $info['path']; $mime = $info['mime'];
 $cacheDir = GEA_PRIVATE . '/cache';
-$cache = $cacheDir . '/v1-' . $version . '.webp';
+$cache = $cacheDir . '/v2-' . $version . '-' . $variant . '.webp';
 // Decode only within a conservative memory budget. If GD is unavailable, serve the validated original.
 $limit = ini_get('memory_limit');
 $memory = $limit === '-1' ? PHP_INT_MAX : (int)$limit * match(strtolower(substr($limit,-1))) {'g'=>1073741824,'m'=>1048576,'k'=>1024,default=>1};
@@ -29,12 +29,12 @@ if (is_file($cache) && !is_link($cache)) {
             $angle = match($orientation) {3=>180,5=>90,6=>-90,7=>-90,8=>90,default=>0};
             if ($angle && ($rotated = imagerotate($image,$angle,0))) { imagedestroy($image); $image=$rotated; }
         }
-        $scale=min(1,1440/max(imagesx($image),imagesy($image)));
+        $maxEdge = $variant === 'thumb' ? 480 : 1440;\n        $scale=min(1,$maxEdge/max(imagesx($image),imagesy($image)));
         $resized=imagescale($image,max(1,(int)round(imagesx($image)*$scale)),max(1,(int)round(imagesy($image)*$scale)));
         if ($resized) {
             $tmp=tempnam($cacheDir,'tmp-');
             if ($tmp !== false) {
-                if (@imagewebp($resized,$tmp,82) && @filesize($tmp)>0 && @rename($tmp,$cache)) { $path=$cache; $mime='image/webp'; }
+                if (@imagewebp($resized,$tmp,$variant === 'thumb' ? 78 : 82) && @filesize($tmp)>0 && @rename($tmp,$cache)) { $path=$cache; $mime='image/webp'; }
                 else @unlink($tmp);
             }
             imagedestroy($resized);
