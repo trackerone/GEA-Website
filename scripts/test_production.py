@@ -73,7 +73,7 @@ with TemporaryDirectory() as temp:
                 assert page.locator(".header nav > *").all_inner_texts()==["Forside","Om GEA","Kontakt"]
                 assert page.locator("footer [data-contact]").count()==0
                 assert page.locator(".nav-contact").is_visible()
-                assert page.locator(".brand img").get_attribute("src") == "images/logo-header.png"
+                assert page.locator(".brand img").get_attribute("src") == "images/logo-header.png?v=20261203-crop"
                 assert page.locator(".trust-membership").get_attribute("href") == "https://www.xn--hndvrkergaranti-hlbu.dk/"
                 assert page.locator(".trust > *").count() == 5
                 assert "noindex" in page.locator('meta[name="robots"]').get_attribute("content")
