@@ -70,9 +70,8 @@ with sync_playwright() as p:
             assert page.locator(".brand img").get_attribute("src") == "images/logo-header.png"
             assert page.locator(".brand").evaluate("el=>getComputedStyle(el).backgroundColor") == "rgba(0, 0, 0, 0)"
             if path in ("index.html","om-gea.html"):
-                member = page.locator(".trust-membership")
-                assert member.is_visible() and member.get_attribute("href") == "https://www.dag.dk/"
-                assert page.locator(".trust > *").count() == 5
+                assert page.locator(".trust-membership").count() == 0
+                assert page.locator(".trust > *").count() == 4
                 metrics = page.evaluate("""() => { const t=document.querySelector('.trust'), f=document.querySelector('.footer'), r=t.getBoundingClientRect(), c=getComputedStyle(t); return {width:r.width,x:r.x,height:r.height,gap:f.getBoundingClientRect().top-r.bottom,padding:c.padding,columns:c.gridTemplateColumns,lineHeight:c.lineHeight,radius:c.borderRadius} }""")
                 assert abs(metrics["gap"]) < 1 and abs(metrics["width"]-page.evaluate("document.body.getBoundingClientRect().width")) < 1 and abs(metrics["x"]-page.evaluate("document.body.getBoundingClientRect().x")) < 1, (name,path,metrics)
                 if path == "index.html":
@@ -87,7 +86,7 @@ with sync_playwright() as p:
                     assert page.locator(".about-recognition").count() == 0
                     assert page.locator("#gazelle, #sponsor, #anmeldelser").count() == 3
                     assert page.locator(".about-content [href*=trustpilot]").count() == 0
-                    for phrase in ("grundejerforeninger","institutioner","faguddannede ejendomsserviceteknikere","anlægsgartnere","15 års brancheerfaring","individuelle behov","150.000 kr.","kundecases","39009307"):
+                    for phrase in ("grundejerforeninger","institutioner","faguddannede ejendomsserviceteknikere","anlægsgartnere","15 års brancheerfaring","individuelle behov","kundecases","39009307"):
                         assert phrase in page.locator(".about-content").inner_text(), (name,phrase)
                     assert page.locator('#anmeldelser[href="https://dk.trustpilot.com/review/www.g-e-a.dk"]').is_visible()
                     assert page.locator(".about-values article").first.evaluate("el=>getComputedStyle(el).borderTopWidth==='0px' && getComputedStyle(el).backgroundColor==='rgba(0, 0, 0, 0)'")
@@ -97,12 +96,8 @@ with sync_playwright() as p:
                     if name in ("desktop","laptop"):
                         assert page.evaluate("()=>{const a=document.querySelector('#vaerdier').getBoundingClientRect(),b=document.querySelector('#garanti').getBoundingClientRect();return Math.abs(a.top-b.top)<1 && a.right<b.left}")
             if path == "om-gea.html":
-                assert page.locator('#garanti a[href="https://www.dag.dk/"]').count() == 2
-                guarantee_links = page.locator('#garanti a[href="https://www.xn--hndvrkergaranti-hlbu.dk/"]')
-                assert guarantee_links.count() == 2
-                assert all(link.is_visible() for link in guarantee_links.all())
-                assert guarantee_links.filter(has=page.locator("img")).count() == 1
-                assert page.locator("#garanti a.guarantee-secondary").is_visible()
+                assert "klare aftaler" in page.locator("#garanti").inner_text()
+                assert page.locator("#garanti a").count() == 0
             if path == "om-gea.html":
                 for section in ("faglighed","vaerdier","garanti","gazelle","sponsor","anmeldelser","moed-kim","virksomhedsoplysninger"):
                     assert page.locator("#"+section).is_visible()
