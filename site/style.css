@@ -314,3 +314,16 @@ dialog{border:1px solid var(--line);background:var(--green-deep);color:var(--cre
   :is(.home,.about-view) .trust{font-size:.9rem}
   :is(.home,.about-view)>.footer{font-size:.9rem}
 }
+
+/* M3.6: service pages share the full-width editorial canvas, not a 1200px island. */
+@media (min-width:1100px){
+  .inner.service-detail{max-width:none;width:100%;padding:clamp(1.75rem,3vh,3rem) var(--pad) clamp(2rem,4vh,4rem);min-height:calc(100svh - 190px)}
+  .service-detail>h1{font-size:clamp(2rem,2.4vw,3rem);max-width:1100px}
+  .service-lead{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(2rem,4vw,5rem);align-items:center}
+  .service-lead>div{max-width:72ch}
+  .service-lead>img{width:100%;height:clamp(250px,29vh,460px);aspect-ratio:auto;object-fit:cover}
+  .service-explanation{gap:clamp(1.5rem,3vw,4rem)}
+  .service-explanation>section{max-width:65ch}
+  .service-detail .lede{font-size:clamp(1.05rem,1.1vw,1.2rem)}
+  .service-detail>section:not(.service-explanation){max-width:1100px}
+}
