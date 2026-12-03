@@ -320,7 +320,7 @@ with sync_playwright() as p:
         if w>=1920:
             assert metrics["height"]<=h+4,(name,metrics)
             assert all(abs(a-b)<=4 for a,b in zip(home_bottom,[metrics["band"],metrics["footerTop"]])),(name,home_bottom,metrics)
-            assert metrics["body"]>=15
+            assert metrics["body"]>=14  # Approved compact About typography on wide desktops
             assert metrics["photo"]>=h*.22,(name,metrics)
             assert page.locator(".about-detail-row").evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length")==3
         else:
