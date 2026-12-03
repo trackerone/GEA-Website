@@ -275,46 +275,6 @@ dialog{border:1px solid var(--line);background:var(--green-deep);color:var(--cre
 /* Match the shared menu without changing the homepage. */
 .about-view .header nav a[href="om-gea.html"],.about-view .header nav a[href="om-gea.php"]{text-decoration:underline;text-decoration-color:var(--lime);text-underline-offset:.45em;text-decoration-thickness:3px}
 
-/* M3.4: restrained desktop typography; preserve readable mobile sizing. */
-@media(min-width:1200px) and (orientation:landscape){
-  .home .hero h1{font-size:clamp(2.35rem,2.65vw,3.55rem);max-width:980px;line-height:1.07}
-  .home .hero-copy{font-size:clamp(.95rem,.85vw,1.08rem);width:min(78%,1040px)}
-  .home .intro{font-size:1em}
-  .home .hero-btn,.home .hero-actions .film-button{font-size:.92em}
-  .home .section-head h2{font-size:clamp(1.25rem,1.45vw,1.7rem)}
-  .home .card-copy .card-title{font-size:clamp(1rem,1.05vw,1.3rem)}
-  .home .card-copy .card-description{font-size:clamp(.82rem,.82vw,.98rem)}
-  .about-content{--type:clamp(.94rem,.85vw,1.05rem)}
-  .about-intro h1{font-size:clamp(2.1rem,2.55vw,3.25rem)}
-  .about-content h2{font-size:1.35em}
-  .about-content h3{font-size:1.02em}
-  :is(.home,.about-view) .header nav a,:is(.home,.about-view) .header .nav-contact{font-size:clamp(.9rem,.86vw,1rem)}
-  :is(.home,.about-view) .trust{font-size:clamp(.85rem,.78vw,.98rem)}
-  :is(.home,.about-view)>.footer{font-size:clamp(.85rem,.78vw,.98rem)}
-}
-
-/* M3.5: fixed editorial type ceiling on 32-inch / 4K desktop displays.
-   Avoid scaling body copy and controls with viewport width. */
-@media (min-width:1600px) and (orientation:landscape){
-  :is(.home,.about-view){--shell-type:1rem}
-  .home .hero h1{font-size:clamp(2.4rem,2.25vw,3rem);max-width:900px;line-height:1.09}
-  .home .hero-copy{font-size:1rem;width:min(78%,980px)}
-  .home .hero .eyebrow{font-size:.76rem}
-  .home .intro{font-size:1rem;line-height:1.5;max-width:620px}
-  .home .hero-btn,.home .hero-actions .film-button{font-size:.94rem}
-  .home .section-head h2{font-size:1.5rem}
-  .home .card-copy .card-title{font-size:1.2rem}
-  .home .card-copy .card-description{font-size:.9rem}
-  .home .gallery-badge{font-size:.78rem}
-  .about-content{--type:1rem}
-  .about-intro h1{font-size:clamp(2.2rem,2.3vw,3rem)}
-  .about-content h2{font-size:1.3rem}
-  .about-content h3{font-size:1.03rem}
-  :is(.home,.about-view) .header nav a,:is(.home,.about-view) .header .nav-contact{font-size:.95rem}
-  :is(.home,.about-view) .trust{font-size:.9rem}
-  :is(.home,.about-view)>.footer{font-size:.9rem}
-}
-
 /* M3.6: service pages share the full-width editorial canvas, not a 1200px island. */
 @media (min-width:1100px){
   .inner.service-detail{max-width:none;width:100%;padding:clamp(1.75rem,3vh,3rem) var(--pad) clamp(2rem,4vh,4rem);min-height:calc(100svh - 190px)}
@@ -328,16 +288,31 @@ dialog{border:1px solid var(--line);background:var(--green-deep);color:var(--cre
   .service-detail>section:not(.service-explanation){max-width:1100px}
 }
 
-/* M3.7: centered 15/70/15 editorial content on wide landscape screens.
-   Hero photographs, trust strip and footer remain full bleed. */
+/* Desktop typography and shared 15/70/15 page frame.
+   One centered page surface for every route; side rails are the html background.
+   Keep the full-width sections aligned inside the frame, not inside the viewport. */
+html{background:#24472c}
 @media (min-width:1400px) and (orientation:landscape){
-  .home .hero-copy{box-sizing:border-box;width:70%;max-width:none;margin-inline:auto;padding-inline:0}
-  .home .hero-copy>h1,.home .hero-copy>.intro{max-width:760px}
-  .home .service-section{box-sizing:border-box;padding-inline:15%}
-  .home .service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .home .gallery-cover>img{display:block;width:100%;object-fit:cover;object-position:center;height:clamp(175px,18svh,420px)}
-  .about-view .about-hero{padding-inline:15%}
-  .about-view .about-intro{max-width:760px}
-  .about-view .about-detail-row{padding-inline:15%;gap:clamp(1.25rem,2vw,2.5rem)}
-  .about-view .about-section+.about-section{padding-left:clamp(1.25rem,2vw,2.5rem)}
+  body{width:70%;margin-inline:auto;min-height:100svh;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+  :is(.home,.about-view){--shell-type:1rem}
+  .home .hero-copy{font-size:1rem;width:min(100%,980px);max-width:none;padding-inline:var(--pad);margin-inline:0}
+  .home .hero h1{font-size:clamp(2.35rem,2.4vw,3rem);max-width:760px;line-height:1.09}
+  .home .intro{font-size:1rem;line-height:1.5;max-width:620px}
+  .home .hero-btn,.home .hero-actions .film-button{font-size:.94rem}
+  .home .section-head h2{font-size:1.5rem}
+  .home .card-copy .card-title{font-size:1.2rem}
+  .home .card-copy .card-description{font-size:.9rem}
+  .home .gallery-badge{font-size:.78rem}
+  .home .gallery-cover>img{width:100%;height:clamp(175px,16svh,420px);object-fit:cover;object-position:center}
+  .about-content{--type:1rem}
+  .about-intro h1{font-size:clamp(2.2rem,2.3vw,3rem)}
+  .about-content h2{font-size:1.3rem}
+  .about-content h3{font-size:1.03rem}
+  :is(.home,.about-view) .header nav a,:is(.home,.about-view) .header .nav-contact{font-size:.95rem}
+  :is(.home,.about-view) .trust{font-size:.9rem}
+  :is(.home,.about-view)>.footer{font-size:.9rem}
+  .inner.service-detail{padding-inline:var(--pad)}
+}
+@media (min-width:1400px) and (orientation:landscape) and (max-height:900px){
+  .home .gallery-cover>img{height:clamp(140px,16svh,200px)}
 }
