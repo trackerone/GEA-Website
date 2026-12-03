@@ -32,7 +32,7 @@ if (is_file($cache) && !is_link($cache)) {
             $angle = match($orientation) {3=>180,5=>90,6=>-90,7=>-90,8=>90,default=>0};
             if ($angle && ($rotated = imagerotate($image,$angle,0))) { imagedestroy($image); $image=$rotated; }
         }
-        $maxEdge = $variant === 'thumb' ? 480 : 1440;\n        $scale=min(1,$maxEdge/max(imagesx($image),imagesy($image)));
+        $scale=min(1,$maxDimension/max(imagesx($image),imagesy($image)));
         $resized=imagescale($image,max(1,(int)round(imagesx($image)*$scale)),max(1,(int)round(imagesy($image)*$scale)));
         if ($resized) {
             $tmp=tempnam($cacheDir,'tmp-');
