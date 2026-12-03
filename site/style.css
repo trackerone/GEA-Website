@@ -274,3 +274,21 @@ dialog{border:1px solid var(--line);background:var(--green-deep);color:var(--cre
 
 /* Match the shared menu without changing the homepage. */
 .about-view .header nav a[href="om-gea.html"],.about-view .header nav a[href="om-gea.php"]{text-decoration:underline;text-decoration-color:var(--lime);text-underline-offset:.45em;text-decoration-thickness:3px}
+
+/* M3.4: restrained desktop typography; preserve readable mobile sizing. */
+@media(min-width:1200px) and (orientation:landscape){
+  .home .hero h1{font-size:clamp(2.35rem,2.65vw,3.55rem);max-width:980px;line-height:1.07}
+  .home .hero-copy{font-size:clamp(.95rem,.85vw,1.08rem);width:min(78%,1040px)}
+  .home .intro{font-size:1em}
+  .home .hero-btn,.home .hero-actions .film-button{font-size:.92em}
+  .home .section-head h2{font-size:clamp(1.25rem,1.45vw,1.7rem)}
+  .home .card-copy .card-title{font-size:clamp(1rem,1.05vw,1.3rem)}
+  .home .card-copy .card-description{font-size:clamp(.82rem,.82vw,.98rem)}
+  .about-content{--type:clamp(.94rem,.85vw,1.05rem)}
+  .about-intro h1{font-size:clamp(2.1rem,2.55vw,3.25rem)}
+  .about-content h2{font-size:1.35em}
+  .about-content h3{font-size:1.02em}
+  :is(.home,.about-view) .header nav a,:is(.home,.about-view) .header .nav-contact{font-size:clamp(.9rem,.86vw,1rem)}
+  :is(.home,.about-view) .trust{font-size:clamp(.85rem,.78vw,.98rem)}
+  :is(.home,.about-view)>.footer{font-size:clamp(.85rem,.78vw,.98rem)}
+}
