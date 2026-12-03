@@ -327,3 +327,17 @@ dialog{border:1px solid var(--line);background:var(--green-deep);color:var(--cre
   .service-detail .lede{font-size:clamp(1.05rem,1.1vw,1.2rem)}
   .service-detail>section:not(.service-explanation){max-width:1100px}
 }
+
+/* M3.7: centered 15/70/15 editorial content on wide landscape screens.
+   Hero photographs, trust strip and footer remain full bleed. */
+@media (min-width:1400px) and (orientation:landscape){
+  .home .hero-copy{box-sizing:border-box;width:70%;max-width:none;margin-inline:auto;padding-inline:0}
+  .home .hero-copy>h1,.home .hero-copy>.intro{max-width:760px}
+  .home .service-section{box-sizing:border-box;padding-inline:15%}
+  .home .service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .home .gallery-cover>img{display:block;width:100%;object-fit:cover;object-position:center;height:clamp(125px,15svh,210px)}
+  .about-view .about-hero{padding-inline:15%}
+  .about-view .about-intro{max-width:760px}
+  .about-view .about-detail-row{padding-inline:15%;gap:clamp(1.25rem,2vw,2.5rem)}
+  .about-view .about-section+.about-section{padding-left:clamp(1.25rem,2vw,2.5rem)}
+}
