@@ -304,10 +304,16 @@ html{background:#24472c}
   .home .card-copy .card-description{font-size:.9rem}
   .home .gallery-badge{font-size:.78rem}
   .home .gallery-cover>img{width:100%;height:clamp(175px,16svh,420px);object-fit:cover;object-position:center}
-  .about-content{--type:1rem}
-  .about-intro h1{font-size:clamp(2.2rem,2.3vw,3rem)}
-  .about-content h2{font-size:1.3rem}
-  .about-content h3{font-size:1.03rem}
+  /* Compact but readable About typography within the 70% page frame. */
+  .about-content{--type:.9rem;--space:.5rem;line-height:1.32}
+  .about-intro h1{font-size:clamp(1.95rem,2vw,2.55rem)}
+  .about-content h2{font-size:1.12rem}
+  .about-content h3{font-size:.96rem}
+  .about-content p{margin-bottom:.25em}
+  .about-detail-row{gap:clamp(.65rem,1.3vw,1.3rem)}
+  .about-section+.about-section{padding-left:clamp(.65rem,1.3vw,1.3rem)}
+  .about-values{gap:.18em;margin-top:.25em}
+  .about-guarantee{margin-bottom:.3em}
   :is(.home,.about-view) .header nav a,:is(.home,.about-view) .header .nav-contact{font-size:.95rem}
   :is(.home,.about-view) .trust{font-size:.9rem}
   :is(.home,.about-view)>.footer{font-size:.9rem}
