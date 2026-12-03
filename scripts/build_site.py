@@ -51,7 +51,7 @@ def photo_count(key):
 
 for name, source, size in [
     ("logo.png", "2025/02/GEA-Logo-fuld-transparant.png", 400),
-    ("logo-header.png", "2025/02/GEA-Logo-fuld-transparant.png", 400),
+    ("logo-header.png", "2025/02/GEA-logo-simpel-1.png", 400),
     ("dag-logo.png", "brand/danske-anlaegsgartnere.png", 187),
     ("favicon.png", "2025/02/GEA-Fav.png", 64),
     ("about-guarantee.png", "2025/02/download.png", 210),
