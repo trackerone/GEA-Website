@@ -74,8 +74,8 @@ with TemporaryDirectory() as temp:
                 assert page.locator("footer [data-contact]").count()==0
                 assert page.locator(".nav-contact").is_visible()
                 assert page.locator(".brand img").get_attribute("src") == "images/logo-header.png"
-                assert page.locator(".trust-membership").count() == 0
-                assert page.locator(".trust > *").count() == 4
+                assert page.locator(".trust-membership").get_attribute("href") == "https://www.xn--hndvrkergaranti-hlbu.dk/"
+                assert page.locator(".trust > *").count() == 5
                 assert "noindex" in page.locator('meta[name="robots"]').get_attribute("content")
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 home_trust = page.evaluate("""() => { const t=document.querySelector('.trust'), f=document.querySelector('.footer'), r=t.getBoundingClientRect(), c=getComputedStyle(t); return {width:r.width,x:r.x,height:r.height,gap:f.getBoundingClientRect().top-r.bottom,padding:c.padding,columns:c.gridTemplateColumns,lineHeight:c.lineHeight,radius:c.borderRadius} }""")
@@ -140,8 +140,8 @@ with TemporaryDirectory() as temp:
                         assert page.locator('main a[href="https://www.linkedin.com/in/kimolsengea"]').is_visible()
                         assert page.locator('main a[href*="facebook.com/profile.php"]').is_visible()
                         assert page.locator("#garanti").is_visible()
-                        assert "klare aftaler" in page.locator("#garanti").inner_text()
-                        assert page.locator("#garanti a").count() == 0
+                        assert "Håndværkergaranti" in page.locator("#garanti").inner_text()
+                        assert page.locator("#garanti a").count() == 2
                         assert page.locator("main [data-film=kim]").is_visible()
                         assert "39009307" in page.locator("#virksomhedsoplysninger").inner_text()
                 page.locator('.header nav a[href="index.php"]').click()
