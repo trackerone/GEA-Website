@@ -185,7 +185,8 @@
       if (ready) display(ready,request,url);
       else {
         stage.setAttribute("aria-busy","true");
-        showThumbnail(url,request);\n        preload(url,true,true).then(image => display(image,request,url));
+        showThumbnail(url,request);
+        preload(url,true,true).then(image => display(image,request,url));
       }
       warmNeighbors();
     }
