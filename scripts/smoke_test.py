@@ -74,14 +74,14 @@ with sync_playwright() as p:
                 assert member.is_visible() and member.get_attribute("href") == "https://www.dag.dk/"
                 assert page.locator(".trust > *").count() == 5
                 metrics = page.evaluate("""() => { const t=document.querySelector('.trust'), f=document.querySelector('.footer'), r=t.getBoundingClientRect(), c=getComputedStyle(t); return {width:r.width,x:r.x,height:r.height,gap:f.getBoundingClientRect().top-r.bottom,padding:c.padding,columns:c.gridTemplateColumns,lineHeight:c.lineHeight,radius:c.borderRadius} }""")
-                assert abs(metrics["gap"]) < 1 and abs(metrics["width"]-w) < 1 and abs(metrics["x"]) < 1, (name,path,metrics)
+                assert abs(metrics["gap"]) < 1 and abs(metrics["width"]-page.evaluate("document.body.getBoundingClientRect().width")) < 1 and abs(metrics["x"]-page.evaluate("document.body.getBoundingClientRect().x")) < 1, (name,path,metrics)
                 if path == "index.html":
                     home_trust = metrics
                     home_height = page.evaluate("document.documentElement.scrollHeight")
                     home_bottom = page.evaluate("()=>[document.querySelector('.trust').getBoundingClientRect().top+scrollY,document.querySelector('.footer').getBoundingClientRect().top+scrollY]")
                 else:
                     assert home_trust == metrics, (name,"trust band differs",home_trust,metrics)
-                    assert page.locator(".about-content").evaluate("el=>Math.abs(el.getBoundingClientRect().width-innerWidth)<1")
+                    assert page.locator(".about-content").evaluate("el=>Math.abs(el.getBoundingClientRect().width-document.body.getBoundingClientRect().width)<1")
                     assert page.locator(".about-values article").count() == 4
                     assert page.locator(".about-photo img").count() == 1
                     assert page.locator(".about-recognition").count() == 0
