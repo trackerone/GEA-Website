@@ -335,7 +335,7 @@ dialog{border:1px solid var(--line);background:var(--green-deep);color:var(--cre
   .home .hero-copy>h1,.home .hero-copy>.intro{max-width:760px}
   .home .service-section{box-sizing:border-box;padding-inline:15%}
   .home .service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .home .gallery-cover>img{display:block;width:100%;object-fit:cover;object-position:center;height:clamp(125px,15svh,210px)}
+  .home .gallery-cover>img{display:block;width:100%;object-fit:cover;object-position:center;height:clamp(175px,18svh,230px)}
   .about-view .about-hero{padding-inline:15%}
   .about-view .about-intro{max-width:760px}
   .about-view .about-detail-row{padding-inline:15%;gap:clamp(1.25rem,2vw,2.5rem)}
