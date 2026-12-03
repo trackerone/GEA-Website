@@ -67,7 +67,7 @@ with sync_playwright() as p:
             page.locator("#contact .close").click()
             page.wait_for_function("()=>document.activeElement?.classList.contains('nav-contact')")
             assert not page.locator("#contact").is_visible()
-            assert page.locator(".brand img").get_attribute("src") == "images/logo-header.png"
+            assert page.locator(".brand img").get_attribute("src") == "images/logo-header.png?v=20261203-crop"
             assert page.locator(".brand").evaluate("el=>getComputedStyle(el).backgroundColor") == "rgba(0, 0, 0, 0)"
             if path in ("index.html","om-gea.html"):
                 assert page.locator(".trust-membership").get_attribute("href") == "https://www.xn--hndvrkergaranti-hlbu.dk/"
