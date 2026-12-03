@@ -7,6 +7,9 @@ if (!is_string($group) || !is_string($name) || !is_string($version) || !in_array
 $info = gea_image_info($group,$name);
 if (!$info || !hash_equals($info['hash'],$version)) image_fail(404);
 $path = $info['path']; $mime = $info['mime'];
+$thumbnail = ($_GET['s'] ?? '') === 'thumb';
+if (isset($_GET['s']) && $_GET['s'] !== 'thumb') image_fail(404);
+$maxDimension = $thumbnail ? 480 : 1440;
 $cacheDir = GEA_PRIVATE . '/cache';
 $cache = $cacheDir . '/v2-' . $version . '-' . $variant . '.webp';
 // Decode only within a conservative memory budget. If GD is unavailable, serve the validated original.
