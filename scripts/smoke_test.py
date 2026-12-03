@@ -70,8 +70,8 @@ with sync_playwright() as p:
             assert page.locator(".brand img").get_attribute("src") == "images/logo-header.png"
             assert page.locator(".brand").evaluate("el=>getComputedStyle(el).backgroundColor") == "rgba(0, 0, 0, 0)"
             if path in ("index.html","om-gea.html"):
-                assert page.locator(".trust-membership").count() == 0
-                assert page.locator(".trust > *").count() == 4
+                assert page.locator(".trust-membership").get_attribute("href") == "https://www.xn--hndvrkergaranti-hlbu.dk/"
+                assert page.locator(".trust > *").count() == 5
                 metrics = page.evaluate("""() => { const t=document.querySelector('.trust'), f=document.querySelector('.footer'), r=t.getBoundingClientRect(), c=getComputedStyle(t); return {width:r.width,x:r.x,height:r.height,gap:f.getBoundingClientRect().top-r.bottom,padding:c.padding,columns:c.gridTemplateColumns,lineHeight:c.lineHeight,radius:c.borderRadius} }""")
                 assert abs(metrics["gap"]) < 1 and abs(metrics["width"]-page.evaluate("document.body.getBoundingClientRect().width")) < 1 and abs(metrics["x"]-page.evaluate("document.body.getBoundingClientRect().x")) < 1, (name,path,metrics)
                 if path == "index.html":
@@ -96,8 +96,8 @@ with sync_playwright() as p:
                     if name in ("desktop","laptop"):
                         assert page.evaluate("()=>{const a=document.querySelector('#vaerdier').getBoundingClientRect(),b=document.querySelector('#garanti').getBoundingClientRect();return Math.abs(a.top-b.top)<1 && a.right<b.left}")
             if path == "om-gea.html":
-                assert "klare aftaler" in page.locator("#garanti").inner_text()
-                assert page.locator("#garanti a").count() == 0
+                assert "Håndværkergaranti" in page.locator("#garanti").inner_text()
+                assert page.locator("#garanti a").count() == 2
             if path == "om-gea.html":
                 for section in ("faglighed","vaerdier","garanti","gazelle","sponsor","anmeldelser","moed-kim","virksomhedsoplysninger"):
                     assert page.locator("#"+section).is_visible()
