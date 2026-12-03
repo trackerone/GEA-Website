@@ -353,3 +353,12 @@ html{background:#24472c}
 @media(max-width:650px){
  .hero-shade,.about-hero::before{background:linear-gradient(90deg,rgba(5,25,13,.55),rgba(5,25,13,.22)),linear-gradient(0deg,rgba(5,25,13,.24),transparent 45%)}
 }
+
+/* Crop the actual GEA full artwork to its upper logo only.
+   The source's lower service/contact text is deliberately hidden. */
+.header .brand{width:clamp(128px,12vw,170px);height:clamp(57px,5.4vw,76px);overflow:hidden;position:relative;display:block;flex-shrink:0}
+.header .brand img{display:block;width:100%;height:auto;max-width:none;max-height:none;object-fit:initial;object-position:initial}
+@media(max-width:650px){
+ .header .brand{width:128px;height:57px}
+ .header .brand img{width:100%;height:auto;max-width:none;max-height:none}
+}
