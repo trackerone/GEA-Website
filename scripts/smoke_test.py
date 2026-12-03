@@ -299,7 +299,7 @@ with sync_playwright() as p:
             assert home_metrics["height"]<=h+4,(name,home_metrics)
             assert home_metrics["body"]>=15
             assert home_metrics["card"]>=13
-            assert home_metrics["photo"]>=h*.16,(name,home_metrics)
+            assert home_metrics["photo"]>=h*.16-1,(name,home_metrics)  # fractional CSS pixel rounding
             assert home_metrics["hero"]>=h*.32,(name,home_metrics)
             assert home_metrics["columns"]==3
             assert page.evaluate("""()=>{const a=document.querySelector('.hero-actions').getBoundingClientRect(),b=document.querySelector('.slider-controls').getBoundingClientRect(),h=document.querySelector('.hero').getBoundingClientRect();return a.bottom<=h.bottom && (a.right<=b.left || a.bottom<=b.top || b.right<=a.left)}"""),(name,"hero controls overlap")
