@@ -27,7 +27,10 @@ def build_gallery(root, output, aliases=None):
                     with Image.open(source) as original:
                         image = ImageOps.exif_transpose(original).convert("RGB")
                         image.thumbnail((1440, 1440), Image.Resampling.LANCZOS)
-                        image.save(output / filename, "WEBP", quality=82, method=4)\n                        thumbnail = image.copy()\n                        thumbnail.thumbnail((480, 480), Image.Resampling.LANCZOS)\n                        thumbnail.save(output / thumbname, "WEBP", quality=78, method=4)
+                        image.save(output / filename, "WEBP", quality=82, method=4)
+                        thumbnail = image.copy()
+                        thumbnail.thumbnail((480, 480), Image.Resampling.LANCZOS)
+                        thumbnail.save(output / filename.replace(".webp", "-thumb.webp"), "WEBP", quality=78, method=4)\n                        thumbnail = image.copy()\n                        thumbnail.thumbnail((480, 480), Image.Resampling.LANCZOS)\n                        thumbnail.save(output / thumbname, "WEBP", quality=78, method=4)
                 except (OSError, ValueError) as exc:
                     raise ValueError(f"Invalid gallery image: {source}") from exc
                 seen[digest] = "images/" + filename
