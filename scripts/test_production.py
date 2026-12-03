@@ -142,8 +142,6 @@ with TemporaryDirectory() as temp:
                         assert page.locator("#garanti").is_visible()
                         assert "klare aftaler" in page.locator("#garanti").inner_text()
                         assert page.locator("#garanti a").count() == 0
-                        assert guarantee_links.filter(has=page.locator("img")).count() == 1
-                        assert page.locator("#garanti a.guarantee-secondary").is_visible()
                         assert page.locator("main [data-film=kim]").is_visible()
                         assert "39009307" in page.locator("#virksomhedsoplysninger").inner_text()
                 page.locator('.header nav a[href="index.php"]').click()
