@@ -161,6 +161,21 @@
       stage.removeAttribute("aria-busy");
       count.textContent = (index + 1) + " / " + photos.length;
     }
+    // Show a lightweight thumbnail immediately while the full image decodes.
+    function thumbnailUrl(url) {
+      if (url.includes("gallery-image.php?")) return url + "&s=thumb";
+      return url.replace(/(gallery-[a-f0-9]{24})\\.webp$/, "$1-thumb.webp");
+    }
+    function showThumbnail(url, request) {
+      const thumb = new Image();
+      thumb.decoding = "async";
+      thumb.alt = titles[galleryOpener.dataset.gallery] + " – forhåndsvisning";
+      thumb.onload = () => {
+        if (!gallery.open || request !== imageRequest || readyImages.has(url)) return;
+        stage.replaceChildren(thumb);
+      };
+      thumb.src = thumbnailUrl(url);
+    }
     function showPhoto(next) {
       if (!photos.length) return;
       index = (next + photos.length) % photos.length;
@@ -170,7 +185,7 @@
       if (ready) display(ready,request,url);
       else {
         stage.setAttribute("aria-busy","true");
-        preload(url,true,true).then(image => display(image,request,url));
+        showThumbnail(url,request);\n        preload(url,true,true).then(image => display(image,request,url));
       }
       warmNeighbors();
     }
