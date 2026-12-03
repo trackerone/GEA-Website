@@ -164,7 +164,7 @@
     // Show a lightweight thumbnail immediately while the full image decodes.
     function thumbnailUrl(url) {
       if (url.includes("gallery-image.php?")) return url + "&s=thumb";
-      return url.replace(/(gallery-[a-f0-9]{24})\\.webp$/, "$1-thumb.webp");
+      return url.replace(/(gallery-[a-f0-9]{24})\.webp$/, "$1-thumb.webp");
     }
     function showThumbnail(url, request) {
       const thumb = new Image();
