@@ -84,6 +84,7 @@ with TemporaryDirectory() as temp:
                 home_trust = page.evaluate("""() => { const t=document.querySelector('.trust'), f=document.querySelector('.footer'), r=t.getBoundingClientRect(), c=getComputedStyle(t); return {width:r.width,x:r.x,height:r.height,gap:f.getBoundingClientRect().top-r.bottom,padding:c.padding,columns:c.gridTemplateColumns,lineHeight:c.lineHeight,radius:c.borderRadius} }""")
                 assert abs(home_trust["gap"]) < 1
                 home_height = page.evaluate("document.documentElement.scrollHeight")
+                print(device,"Home layout",page.evaluate("""()=>Object.fromEntries(['.header','.hero','.hero-copy','.intro','.service-section','.service-grid','.gallery-cover','.card-copy','.trust','.footer'].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return [s,[Math.round(r.top+scrollY),Math.round(r.height)]]}))"""),flush=True)
                 home_bottom = page.evaluate("()=>[document.querySelector('.trust').getBoundingClientRect().top+scrollY,document.querySelector('.footer').getBoundingClientRect().top+scrollY]")
                 data=page.evaluate("JSON.parse(document.querySelector('#gallery-data').textContent)")
                 for group in ("property","green","paving","all"):

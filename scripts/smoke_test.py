@@ -78,6 +78,7 @@ with sync_playwright() as p:
                 if path == "index.html":
                     home_trust = metrics
                     home_height = page.evaluate("document.documentElement.scrollHeight")
+                    print(name,"Home layout",page.evaluate("""()=>Object.fromEntries(['.header','.hero','.hero-copy','.intro','.service-section','.service-grid','.gallery-cover','.card-copy','.trust','.footer'].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return [s,[Math.round(r.top+scrollY),Math.round(r.height)]]}))"""),flush=True)
                     home_bottom = page.evaluate("()=>[document.querySelector('.trust').getBoundingClientRect().top+scrollY,document.querySelector('.footer').getBoundingClientRect().top+scrollY]")
                 else:
                     assert home_trust == metrics, (name,"trust band differs",home_trust,metrics)
@@ -180,7 +181,7 @@ with sync_playwright() as p:
         for key in ("property","green","paving","all"):
             assert page.locator(f'[data-gallery="{key}"]').is_visible()
         page.wait_for_timeout(200)
-        spacing = page.evaluate("""() => { const a=document.querySelector(".service-section"), b=a.querySelector(".section-head"), c=a.querySelector(".service-grid"), d=a.querySelector(".home-local"); return { top:b.getBoundingClientRect().top-a.getBoundingClientRect().top, between:d.getBoundingClientRect().top-c.getBoundingClientRect().bottom, bottom:a.getBoundingClientRect().bottom-d.getBoundingClientRect().bottom }; }""")
+        spacing = page.evaluate("""() => { const a=document.querySelector(".service-section"), b=a.querySelector(".section-head"), c=a.querySelector(".service-grid"); return { top:b.getBoundingClientRect().top-a.getBoundingClientRect().top, bottom:a.getBoundingClientRect().bottom-c.getBoundingClientRect().bottom }; }""")
         assert max(spacing.values()) <= 36, (name, "excess service whitespace", spacing)
         if name in ("desktop","laptop"):
             assert page.evaluate("document.documentElement.scrollHeight <= innerHeight + 4"), (name,"homepage exceeds viewport")

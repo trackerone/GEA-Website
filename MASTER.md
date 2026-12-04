@@ -1,4 +1,4 @@
-# GEA Website — MASTER v1.37.1
+# GEA Website — MASTER v1.37.2
 Status: arbejdsgrundlag, udviklingsmandat bekræftet; afventer produktionsgodkendelse
 Dato: 2026-12-01
 
@@ -87,3 +87,5 @@ GitHub Pages er statisk: testformular må ikke foregive afsendelse. M2-produktio
 - Live-domæne, SMTP, redirects, Search Console og M5-audit er fortsat særskilte releaseopgaver.
 
 - M4.2.1: Den eksisterende 36 px whitespace-test målte fra kompetencekort til sektionsbund og medregnede den nye synlige home-local tekst som luft (50,34 px). Mål i stedet mellem kort og tekst samt tekst og sektionsbund, uden at ændre grænse eller viewport-krav.
+
+- M4.2.2: Laptop 1366×768 målte 802 px. Lokal fagtekst integreres i heroens eksisterende intro, kompetencelinks placeres separat øverst i kortbilleder på desktop og normalt under kort på mobil. Kompakt laptop-overskrift. Ingen lempelse af viewport-krav eller fjernelse af faglighed. Begge workflows logger faktiske delhøjder for hurtig fejldiagnose.

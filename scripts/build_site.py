@@ -203,11 +203,11 @@ home = f"""<main id="main" class="home-main">
 <div class="slides" id="slides" aria-hidden="true">{slides}</div>
 <div class="hero-shade"></div><div class="hero-copy"><p class="eyebrow">GEA · Grøn ejendomsservice &amp; anlægsgartner</p>
 <h1>Fast ejendomsservice til erhverv og private <span>i hele Region Syddanmark</span></h1>
-<p class="intro">GEA samler ejendomsservice, grøn pleje og anlægsarbejde hos én samarbejdspartner. Med base i Vejle og Middelfart tilbyder vi faste serviceaftaler og enkeltopgaver i hele Region Syddanmark, tilpasset ejendommen, sæsonen og dine behov.</p>
+<p class="intro">GEA samler ejendomsservice, grøn pleje og anlægsarbejde hos én samarbejdspartner. <span class="home-local">Fra Vejle og Middelfart tilbyder vores faguddannede team faste aftaler og enkeltopgaver i hele Region Syddanmark, med over 15 års brancheerfaring.</span></p>
 <div class="hero-actions"><button class="btn hero-btn" data-contact>Tal med Kim om en aftale <span aria-hidden="true">↗</span></button>{film_button("kim")}{film_button("anlaeg")}</div></div>
 <div class="slider-controls" aria-label="Billedslider"><button type="button" data-prev aria-label="Forrige billede">‹</button><div class="dots">{''.join(f'<button type="button" data-slide="{i}" aria-label="Vis billede {i+1}" aria-pressed="{"true" if i==0 else "false"}"></button>' for i in range(4))}</div><button type="button" data-next aria-label="Næste billede">›</button><button type="button" data-pause aria-label="Sæt billedskift på pause" aria-pressed="false">Ⅱ</button></div>
 </section>
-<section class="service-section" id="kompetencer" aria-labelledby="services-title"><div class="section-head"><h2 id="services-title">Tre stærke kompetencer</h2><div class="section-actions"><button type="button" class="gallery-all" data-gallery="all">Se hele galleriet <span aria-hidden="true">↗</span></button></div></div><div class="service-grid">{cards}</div><p class="home-local">Faguddannede ejendomsserviceteknikere og anlægsgartnere med over 15 års brancheerfaring. Fra Trekantområdet og Fyn til resten af Region Syddanmark – <a href="om-gea.html">læs om GEA og vores faglighed</a>.</p></section>
+<section class="service-section" id="kompetencer" aria-labelledby="services-title"><div class="section-head"><h2 id="services-title">Tre stærke kompetencer</h2><div class="section-actions"><button type="button" class="gallery-all" data-gallery="all">Se hele galleriet <span aria-hidden="true">↗</span></button></div></div><div class="service-grid">{cards}</div></section>
 {trust}{gallery_dialog}</main>"""
 about = f"""<main id="main" class="about-page"><div class="about-content"><div class="about-grid">
 <section class="about-hero" aria-labelledby="about-title">
