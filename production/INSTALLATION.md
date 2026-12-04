@@ -28,3 +28,6 @@ Kontrollér robots.txt på webhotellet: når indexing=true, skal OAI-SearchBot h
 
 ## M4.1
 Kompetencesider bruger de samme private gallerimapper som forsiden. Upload, sletning og erstatning af billeder afspejles på begge steder ved ny sideindlæsning. Test billedklik, valg af ydelse i kontaktformularen og troværdighedsbånd på hver ydelsesside.
+
+## M4.2
+Kontroller hver kompetencesides direkte link fra forsiden, fælles sektionsbredder og én garantipræsentation. Ved ændring af indexing på det faktiske webhotel skal cacheeffekt kontrolleres; CI genstarter sin disposable PHP-server ved aktivering og kontrollerer fortsat sitemap/robots/canonical.

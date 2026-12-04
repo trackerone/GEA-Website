@@ -36,3 +36,6 @@ Google beskriver ingen nødvendig særskilt AI-markup. OpenAI skelner mellem sø
 
 ## M4.1
 Direct service pages now contain relevant images, distinct local wording and separate private-customer paragraphs, plus trust and a direct service-specific contact path. Verify actual geographic coverage and externally corroborated facts before launch.
+
+## M4.2
+Tydeliggør virksomhedsidentitet, faglighed, geografi og alle tre kompetencer direkte på forsiden. Interne links er almindelige HTML-links uafhængigt af galleri-JavaScript.

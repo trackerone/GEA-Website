@@ -51,7 +51,7 @@ with TemporaryDirectory() as temp:
     web_port=port()
     base=f"http://127.0.0.1:{web_port}/"
     log=(temp/"php.log").open("w+")
-    server=subprocess.Popen(["php","-d",f"openssl.cafile={cert}","-d","display_errors=0","-S",f"127.0.0.1:{web_port}","-t",str(package/"public_html")],stdout=log,stderr=log)
+    server=subprocess.Popen(["php","-d",f"openssl.cafile={cert}","-d","display_errors=0","-d","opcache.enable_cli=0","-S",f"127.0.0.1:{web_port}","-t",str(package/"public_html")],stdout=log,stderr=log)
     try:
         for attempt in range(50):
             try:
@@ -76,6 +76,9 @@ with TemporaryDirectory() as temp:
                 assert page.locator(".brand img").get_attribute("src") == "images/logo-header.png?v=20261203-crop"
                 assert page.locator(".trust-membership").get_attribute("href") == "https://www.xn--hndvrkergaranti-hlbu.dk/"
                 assert page.locator(".trust > *").count() == 5
+                for target in ("ejendomsservice.php","groen-pleje.php","anlaeg-og-brolaegning.php"):
+                    assert page.locator(f'a.card-service-link[href="{target}"]').is_visible()
+                assert page.locator(".home-local").is_visible()
                 assert "noindex" in page.locator('meta[name="robots"]').get_attribute("content")
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 home_trust = page.evaluate("""() => { const t=document.querySelector('.trust'), f=document.querySelector('.footer'), r=t.getBoundingClientRect(), c=getComputedStyle(t); return {width:r.width,x:r.x,height:r.height,gap:f.getBoundingClientRect().top-r.bottom,padding:c.padding,columns:c.gridTemplateColumns,lineHeight:c.lineHeight,radius:c.borderRadius} }""")
@@ -155,7 +158,9 @@ with TemporaryDirectory() as temp:
                         assert page.locator('main a[href*="facebook.com/profile.php"]').is_visible()
                         assert page.locator("#garanti").is_visible()
                         assert "Håndværkergaranti" in page.locator("#garanti").inner_text()
-                        assert page.locator("#garanti a").count() == 2
+                        assert page.locator("#garanti a").count() == 1
+                        assert page.locator("#garanti img").count() == 0
+                        assert page.locator("#garantivilkaar img").count() == 1
                         assert page.locator("main [data-film=kim]").is_visible()
                         assert "39009307" in page.locator("#virksomhedsoplysninger").inner_text()
                 page.locator('.header nav a[href="index.php"]').click()
@@ -266,6 +271,19 @@ with TemporaryDirectory() as temp:
             config_file=private/"config.php"
             original_config=config_file.read_text()
             config_file.write_text("<?php return ['indexing'=>true];")
+            # Restart the disposable PHP server after changing the launch configuration.
+            server.terminate()
+            server.wait(timeout=10)
+            server=subprocess.Popen(["php","-d",f"openssl.cafile={cert}","-d","display_errors=0","-d","opcache.enable_cli=0","-S",f"127.0.0.1:{web_port}","-t",str(package/"public_html")],stdout=log,stderr=log)
+            for attempt in range(50):
+                try:
+                    with urlopen(base,timeout=2) as res:
+                        assert res.status==200
+                    break
+                except OSError:
+                    time.sleep(.1)
+            else:
+                raise RuntimeError("PHP server unavailable after config change")
             try:
                 import xml.etree.ElementTree as ET
                 with urlopen(base+"sitemap.php") as response:

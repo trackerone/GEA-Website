@@ -62,3 +62,5 @@ Need-to-have before nice-to-have. Preserve the few-page strategy and direct path
 
 ## Service landing page checks
 Each service has distinct local context and CTA, meaningful private/business content, relevant folder-driven images, trust band and a direct contact dialog. Test correct clicked gallery index, dynamic production data and service selection. Shared trust/contact facts are acceptable boilerplate; avoid identical substantive sales paragraphs. Do not equate geographic overlap with measured keyword cannibalization.
+
+- For service layouts, test equal section edges within the shared page canvas and a balanced 2-column factual grid. Homepage copy and per-service crawlable links must fit without compromising verified viewport requirements. Do not duplicate the guarantee logo.

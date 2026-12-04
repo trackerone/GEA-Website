@@ -1,4 +1,4 @@
-# GEA Website — MASTER v1.36
+# GEA Website — MASTER v1.37
 Status: arbejdsgrundlag, udviklingsmandat bekræftet; afventer produktionsgodkendelse
 Dato: 2026-12-01
 
@@ -77,3 +77,11 @@ GitHub Pages er statisk: testformular må ikke foregive afsendelse. M2-produktio
 - Alle relevante billeder fra den eksisterende kompetencemappe vises som lazy-load thumbnails på selve ydelsessiden; klik åbner samme modal på valgt billede. Produktion henter billeder og antal fra Kims eksisterende SFTP-mapper, uden ny upload eller build. Ingen påstande om konkrete kundecases uden dokumentation.
 - Samme troværdighedsbånd på alle tre kompetencesider. Én tydelig ydelsesspecifik kontaktknap med forvalgt eksisterende formularfelt, plus telefon/mail. Ingen ændring af forside eller Om GEA-layout eller navigation. Testformular forbliver ærlig og noindex.
 - M4-preview var grønt, produktions-CI stoppede på forkert escaped newline i crawler-testen; M4.1 korrigerer testens literal og Service JSON-LD regex, uden at svække krav. Produktionsrelease kræver grønt build og separat webhoteltest.
+
+## 12. M4.2 – samlet SEO/GEO/AEO og konvertering (2026-12-04)
+- Forsiden udvides med konkret synlig fagtekst i eksisterende hero og kompetencekort samt en kort lokal faglighedsbeskrivelse. Ingen kunstigt ordkrav; kompakt desktop og alle eksisterende højde-/funktionstests bevares. Direkte tekstlinks til hver kompetenceside adskilles fra galleri-knappen. Alle tre kompetencer bevarer lige vægt.
+- Om GEA viser garantilogo én gang i fælles troværdighedsbånd. Din tryghed forklarer garantiens begrænsning til private forbrugere og henviser til vilkårsbjælken. Ingen fjernelse af faglighed, principper, CVR eller sociale links.
+- Ydelsessider følger samme 15/70/15-sideramme uden indre max-width-begrænsninger. Fire fagafsnit i 2×2, FAQ i to kolonner, ens venstre/højre kant for galleri, kontakt, fagafsnit, FAQ og relaterede links. Mobil: én kolonne for tekster. Test faktisk sektionsbredde og kolonnetal.
+- Responsive billedstørrelser justeres efter den reelle 70%-ramme. Ikke opfundne billedmotiver eller cases.
+- M4.1 preview publiceret, produktion fejlede sitemap-test efter config-skift. M4.2 deaktiverer CLI opcode-cache og genstarter disponibel PHP-testserver ved skift til indexing=true; stadig krav om staging 404 og aktiv XML/sitemap/robots. Årsag ikke endeligt bevist før ny CI.
+- Live-domæne, SMTP, redirects, Search Console og M5-audit er fortsat særskilte releaseopgaver.

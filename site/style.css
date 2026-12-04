@@ -384,3 +384,33 @@ html{background:#24472c}
 .service-thumb img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}.service-thumb:hover{border-color:var(--lime)}
 .service-cta{margin-top:1.5rem}.service-cta .btn{color:var(--green-deep)}
 @media(max-width:600px){.service-thumbnails{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}}
+
+/* M4.2: substantive homepage copy and direct links without a separate SEO block. */
+.card-service-link{display:block;color:var(--lime);font-weight:750;font-size:.86rem;padding:.2rem .8rem .55rem;text-decoration:underline;text-underline-offset:.2em}
+.home-local{font-size:.87rem;line-height:1.35;color:var(--muted);margin:.55rem 0 0}.home-local a,.about-assurance a{color:inherit;text-decoration:underline;text-underline-offset:.18em}
+.about-assurance p{margin-bottom:.55em}
+.home .card-copy{align-items:flex-start;gap:.45rem}.home .card-copy svg{flex:0 0 1.35em;width:1.35em;height:1.35em}.home .card-arrow{display:none}
+@media(min-width:901px) and (orientation:landscape){
+ .home .hero-copy{width:100%;max-width:none;padding-top:.7rem;padding-bottom:1.5rem}
+ .home .intro{max-width:83ch;line-height:1.35;margin-bottom:.6rem}
+ .home .card-copy{padding:.45rem .65rem}
+ .home .card-service-link{padding:.12rem .65rem .4rem}
+ .home .section-head{margin-bottom:.25rem}
+ .home .service-section{padding-block:.45rem}
+}
+@media(min-width:901px) and (orientation:landscape) and (max-height:900px){
+ .home .hero{min-height:0}
+ .home .hero-copy{padding-block:.35rem 1.4rem}
+ .home .hero .eyebrow{margin-bottom:.3rem}
+ .home .hero h1{margin-bottom:.35rem}
+ .home .gallery-cover>img{height:clamp(72px,10svh,115px)}
+ .home .card-copy{gap:.4rem;padding:.35rem .55rem}
+ .home .card-copy svg{display:none}
+ .home-local{margin-top:.35rem}
+}
+/* M4.2: the service canvas follows the shared page frame, not an inner 1100px island. */
+.inner.service-detail{width:100%;max-width:none;padding-inline:var(--pad)}
+.service-detail>h1,.service-detail>section:not(.service-explanation),.service-lead>div,.service-explanation>section,.faq-item p{max-width:none}
+.service-explanation,.faq-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2vw,2rem)}
+.service-explanation>section{min-width:0}
+@media(max-width:700px){.service-explanation,.faq-grid{grid-template-columns:1fr}}

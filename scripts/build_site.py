@@ -107,9 +107,11 @@ def icon(name):
     }
     return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + paths[name] + '</svg>'
 
-def img(name, alt="", hero=False, first=False):
+def img(name, alt="", hero=False, first=False, lead=False):
     a,b = (768,1600) if hero else (640,1000)
-    sizes = "100vw" if hero else "(max-width: 700px) 100vw, 34vw"
+    sizes = "(min-width: 1400px) and (orientation: landscape) 70vw, 100vw" if hero else "(max-width: 900px) 100vw, (min-width: 1400px) and (orientation: landscape) 23vw, 34vw"
+    if lead:
+        sizes = "(max-width: 700px) 100vw, (min-width: 1400px) and (orientation: landscape) 33vw, 45vw"
     priority = 'fetchpriority="high"' if first else ('loading="eager" fetchpriority="low"' if hero else 'loading="lazy"')
     candidates = f"images/{name}-{a}.webp {widths[(name,a)]}w"
     if widths[(name,b)] > widths[(name,a)]:
@@ -174,11 +176,12 @@ def layout(title, description, body, page):
 {contact}{film_popup(body)}</body></html>"""
 
 services = [
-    ("property","building","Ejendomsservice","Faste serviceaftaler til erhverv og private.","serviceaftaler"),
-    ("green","leaf","Grøn pleje","Pleje og vedligeholdelse af grønne områder.","groen-pleje"),
-    ("paving","paving","Anlæg & brolægning","Gråt anlæg, belægninger og anlægsarbejde.","anlaeg"),
+    ("property","building","Ejendomsservice","Faste aftaler til virksomheder, boligforeninger, institutioner og private. Vi planlægger pasning af udearealer og fællesarealer ud fra ejendommens behov.","serviceaftaler"),
+    ("green","leaf","Grøn pleje","Græsslåning, hækklipning, beskæring og pleje af bede. Vi hjælper med private haver og grønne fællesarealer – som enkeltopgaver eller løbende vedligeholdelse.","groen-pleje"),
+    ("paving","paving","Anlæg & brolægning","Terrasser, indkørsler og belægninger til erhverv og private. Vi afklarer materialer, underlag og funktion, så anlægsarbejdet passer til arealets anvendelse.","anlaeg"),
 ]
-cards = "".join(f'<article class="service-card" id="{anchor}"><button type="button" class="gallery-trigger" data-gallery="{photo}" aria-label="Åbn galleri: {escape(name)} – {photo_count(photo)}" aria-haspopup="dialog"><span class="gallery-cover">{img(photo)}<span class="gallery-badge" aria-hidden="true">▧ Se {photo_count(photo)}</span></span><span class="card-copy">{icon(symbol)}<span class="card-text"><span class="card-title">{escape(name)}</span><span class="card-description">{escape(desc)}</span></span><span class="card-arrow" aria-hidden="true">↗</span></span></button>' + "</article>" for photo,symbol,name,desc,anchor in services)
+service_routes = {"property":"ejendomsservice.html","green":"groen-pleje.html","paving":"anlaeg-og-brolaegning.html"}
+cards = "".join(f'<article class="service-card" id="{anchor}"><button type="button" class="gallery-trigger" data-gallery="{photo}" aria-label="Åbn galleri: {escape(name)} – {photo_count(photo)}" aria-haspopup="dialog"><span class="gallery-cover">{img(photo)}<span class="gallery-badge" aria-hidden="true">▧ Se {photo_count(photo)}</span></span><span class="card-copy">{icon(symbol)}<span class="card-text"><span class="card-title">{escape(name)}</span><span class="card-description">{escape(desc)}</span></span><span class="card-arrow" aria-hidden="true">↗</span></span></button>' + f'<a class="services-link card-service-link" href="{service_routes[photo]}">Læs om {escape(name.lower())} <span aria-hidden="true">↗</span></a></article>' for photo,symbol,name,desc,anchor in services)
 gallery_dialog = """
 <dialog id="gallery" aria-labelledby="gallery-title">
   <div class="dialog-head"><h2 id="gallery-title">Galleri</h2><button type="button" class="close" aria-label="Luk galleri">×</button></div>
@@ -193,18 +196,18 @@ trust = f"""<aside class="trust" aria-label="Derfor GEA">
 <div id="sponsor">{icon("flag")}<span><strong>Vejen Golfklub</strong><small>Stolt sponsor</small></span></div>
 <a id="anmeldelser" href="https://dk.trustpilot.com/review/www.g-e-a.dk">{icon("star")}<span><strong>Trustpilot 4,7 / 5</strong><small>Se anmeldelser</small></span></a>
 <div>{icon("clock")}<span><strong>Erfaring siden 2008</strong><small>Grønne og grå løsninger</small></span></div>
-<a class="trust-membership" href="https://www.xn--hndvrkergaranti-hlbu.dk/" aria-label="Håndværkergaranti – læs vilkårene"><img class="association-logo" src="images/about-guarantee.png" alt="Håndværkergaranti" width="210" height="165"><span><small>Se garantivilkår</small></span></a>
+<a id="garantivilkaar" class="trust-membership" href="https://www.xn--hndvrkergaranti-hlbu.dk/" aria-label="Håndværkergaranti – læs vilkårene"><img class="association-logo" src="images/about-guarantee.png" alt="Håndværkergaranti" width="210" height="165"><span><small>Se garantivilkår</small></span></a>
 </aside>"""
 home = f"""<main id="main" class="home-main">
 <section class="hero" aria-label="GEA i billeder">
 <div class="slides" id="slides" aria-hidden="true">{slides}</div>
 <div class="hero-shade"></div><div class="hero-copy"><p class="eyebrow">GEA · Grøn ejendomsservice &amp; anlægsgartner</p>
 <h1>Fast ejendomsservice til erhverv og private <span>i hele Region Syddanmark</span></h1>
-<p class="intro">Faste aftaler, grøn pleje, brolægning og anlægsarbejde. Én samarbejdspartner til dine udearealer.</p>
+<p class="intro">GEA samler ejendomsservice, grøn pleje og anlægsarbejde hos én samarbejdspartner. Med base i Vejle og Middelfart tilbyder vi faste serviceaftaler og enkeltopgaver i hele Region Syddanmark, tilpasset ejendommen, sæsonen og dine behov.</p>
 <div class="hero-actions"><button class="btn hero-btn" data-contact>Tal med Kim om en aftale <span aria-hidden="true">↗</span></button>{film_button("kim")}{film_button("anlaeg")}</div></div>
 <div class="slider-controls" aria-label="Billedslider"><button type="button" data-prev aria-label="Forrige billede">‹</button><div class="dots">{''.join(f'<button type="button" data-slide="{i}" aria-label="Vis billede {i+1}" aria-pressed="{"true" if i==0 else "false"}"></button>' for i in range(4))}</div><button type="button" data-next aria-label="Næste billede">›</button><button type="button" data-pause aria-label="Sæt billedskift på pause" aria-pressed="false">Ⅱ</button></div>
 </section>
-<section class="service-section" id="kompetencer" aria-labelledby="services-title"><div class="section-head"><h2 id="services-title">Tre stærke kompetencer</h2><div class="section-actions"><a class="services-link" href="ejendomsservice.html">Læs om ydelserne ↗</a><button type="button" class="gallery-all" data-gallery="all">Se hele galleriet <span aria-hidden="true">↗</span></button></div></div><div class="service-grid">{cards}</div></section>
+<section class="service-section" id="kompetencer" aria-labelledby="services-title"><div class="section-head"><h2 id="services-title">Tre stærke kompetencer</h2><div class="section-actions"><button type="button" class="gallery-all" data-gallery="all">Se hele galleriet <span aria-hidden="true">↗</span></button></div></div><div class="service-grid">{cards}</div><p class="home-local">Faguddannede ejendomsserviceteknikere og anlægsgartnere med over 15 års brancheerfaring. Fra Trekantområdet og Fyn til resten af Region Syddanmark – <a href="om-gea.html">læs om GEA og vores faglighed</a>.</p></section>
 {trust}{gallery_dialog}</main>"""
 about = f"""<main id="main" class="about-page"><div class="about-content"><div class="about-grid">
 <section class="about-hero" aria-labelledby="about-title">
@@ -219,7 +222,7 @@ about = f"""<main id="main" class="about-page"><div class="about-content"><div c
 <article>{icon("leaf")}<div><h3>Kvalitet</h3><p>Den rette kvalitet og omhyggelig udførelse.</p></div></article>
 <article>{icon("clock")}<div><h3>Levering</h3><p>Arbejdet udføres til aftalt tid.</p></div></article>
 </div></section>
-<section id="garanti" class="about-section"><h2>Din tryghed</h2><div class="about-guarantee"><a href="https://www.xn--hndvrkergaranti-hlbu.dk/" aria-label="Læs vilkårene for Håndværkergaranti"><img class="guarantee-logo" src="images/about-guarantee.png" alt="Håndværkergaranti" width="210" height="165"></a><div><h3>Håndværkergaranti</h3><p>GEA er omfattet af Håndværkergaranti. Dækning afhænger af ordningens gældende vilkår.</p><a class="guarantee-secondary" href="https://www.xn--hndvrkergaranti-hlbu.dk/">Læs garantivilkårene ↗</a></div></div></section>
+<section id="garanti" class="about-section"><h2>Din tryghed</h2><div class="about-assurance"><p>Vi lægger vægt på klare aftaler om arbejdets omfang, pris og levering. GEA er omfattet af Håndværkergaranti for private forbrugere efter ordningens gældende vilkår.</p><p><a href="#garantivilkaar">Se Håndværkergaranti og vilkår i bjælken nedenfor.</a></p></div></section>
 <section id="faglighed" class="about-section"><h2>Faglighed</h2><p>Vores faguddannede ejendomsserviceteknikere og anlægsgartnere har over 15 års brancheerfaring.</p><p>Vi leverer omhyggeligt håndværk til konkurrencedygtige priser – fra enkeltopgaver til faste aftaler i Trekantområdet, på Fyn, i Sydvestjylland og Sønderjylland.</p><p>Følg vores inspiration og kundecases på Facebook.</p><p id="virksomhedsoplysninger" class="about-cvr">CVR: 39009307</p></section>
 </div></div></div>{trust}</main>"""
 privacy = """<main id="main" class="inner"><p class="eyebrow">Testversion</p><h1>Privatliv og kontakt</h1><p>Dette er en offentlig design- og funktionstest på GitHub Pages. Kontaktformularen sender ikke oplysninger og er ikke tilsluttet en mailtjeneste. Indtast ikke rigtige personoplysninger i testformularen.</p><p>Ved direkte kontakt via telefon eller e-mail skal GEA håndtere henvendelsen. GitHub leverer testhosting. Der anvendes ingen analyseværktøjer eller tredjepartsindlejringer i denne version.</p><p>Den endelige privatlivspolitik skal færdiggøres, når kontaktformularens produktionsløsning og hosting er besluttet.</p><p>GEA · Porschevej 14, 7100 Vejle<br>Hovedvejen 7, 5500 Middelfart · <a href="mailto:info@g-e-a.dk">info@g-e-a.dk</a></p></main>"""
@@ -297,7 +300,7 @@ for slug, photo, heading, title, description, intro, sections in service_details
     related = " · ".join(f'<a href="{other}.html">{escape(label)}</a>' for other,_,label,*_ in service_details if other != slug)
     body = f"""<main id="main" class="inner service-detail">
 <p class="eyebrow">GEA · Kompetencer</p><h1>{escape(heading)}</h1>
-<div class="service-lead"><div><p class="lede">{escape(intro)}</p><p>{escape(local)}</p></div>{img(photo,gallery_title)}</div>
+<div class="service-lead"><div><p class="lede">{escape(intro)}</p><p>{escape(local)}</p></div>{img(photo,gallery_title,lead=True)}</div>
 <div class="service-explanation">{sections_html}</div>
 <section class="service-gallery" aria-labelledby="service-gallery-title"><h2 id="service-gallery-title">{escape(gallery_title)}</h2><p>Se GEA's egne billeder. Vælg et billede for at åbne galleriet i stor visning.</p><div class="service-thumbnails">{service_thumbnails(photo,gallery_title)}</div></section>
 <section class="service-cta"><h2>{escape(cta_title)}</h2><p>{escape(cta_text)}</p><button class="btn" type="button" data-contact data-service="{escape(form_service)}">{escape(cta_title)} ↗</button><p>Ring på <a href="tel:+4528969860">28 96 98 60</a> eller skriv til <a href="mailto:info@g-e-a.dk">info@g-e-a.dk</a>.</p></section>

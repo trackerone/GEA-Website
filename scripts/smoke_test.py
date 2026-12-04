@@ -98,7 +98,9 @@ with sync_playwright() as p:
                         assert page.evaluate("()=>{const a=document.querySelector('#vaerdier').getBoundingClientRect(),b=document.querySelector('#garanti').getBoundingClientRect();return Math.abs(a.top-b.top)<1 && a.right<b.left}")
             if path == "om-gea.html":
                 assert "Håndværkergaranti" in page.locator("#garanti").inner_text()
-                assert page.locator("#garanti a").count() == 2
+                assert page.locator("#garanti a").count() == 1
+                assert page.locator("#garanti img").count() == 0
+                assert page.locator("#garantivilkaar img").count() == 1
             if path == "om-gea.html":
                 for section in ("faglighed","vaerdier","garanti","gazelle","sponsor","anmeldelser","moed-kim","virksomhedsoplysninger"):
                     assert page.locator("#"+section).is_visible()
@@ -126,6 +128,9 @@ with sync_playwright() as p:
                 assert all(len(q.strip())>10 for q in page.locator(".service-faq h3").all_inner_texts())
                 assert all(len(a.strip())>40 for a in page.locator(".service-faq p").all_inner_texts())
                 assert page.locator(".service-faq").is_visible()
+                assert page.locator(".service-explanation > section").count()==4
+                assert page.evaluate("""()=>{const p=document.querySelector('.service-detail'),r=p.getBoundingClientRect(),c=getComputedStyle(p),left=r.left+parseFloat(c.paddingLeft),right=r.right-parseFloat(c.paddingRight);return ['.service-explanation','.service-gallery','.service-cta','.service-faq','.related-services'].every(s=>{const q=document.querySelector(s).getBoundingClientRect();return Math.abs(q.left-left)<2 && Math.abs(q.right-right)<2})}""")
+                assert page.evaluate("()=>getComputedStyle(document.querySelector('.service-explanation')).gridTemplateColumns.split(' ').length") == (1 if w<=700 else 2)
                 gallery_data=page.evaluate("JSON.parse(document.querySelector('#gallery-data').textContent)")
                 assert page.locator(".service-thumb").count()==len(gallery_data[service_group])
                 assert page.locator(".trust > *").count()==5
@@ -156,7 +161,11 @@ with sync_playwright() as p:
         page.locator('.header nav a[href="index.html"]').click()
         page.wait_for_url(base+"index.html")
         assert page.locator("#kompetencer").is_visible()
-        assert page.locator('a.services-link[href="ejendomsservice.html"]').is_visible()
+        for target in ("ejendomsservice.html","groen-pleje.html","anlaeg-og-brolaegning.html"):
+            assert page.locator(f'a.card-service-link[href="{target}"]').is_visible()
+        assert page.locator(".home-local").is_visible()
+        assert len(page.locator(".intro").inner_text().split())>=30
+        assert all(len(p.split())>=18 for p in page.locator(".card-description").all_inner_texts())
         for anchor in ("serviceaftaler","groen-pleje","anlaeg"):
             page.goto(base+"ydelser.html#"+anchor)
             page.wait_for_url(base+"index.html#"+anchor)

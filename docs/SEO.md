@@ -42,3 +42,6 @@ SEO videreføres sammen med GEO og AEO. Se [GEO.md](GEO.md) for indhold, crawler
 
 ## M4.1 content differentiation
 Unique title/H1, local text, CTA and private-customer section per service. Keep regional scope and use local anchors where natural; no doorway pages. Gallery thumbnails and trust band appear directly on each service page, with existing contact dialog and preselected service. Assess actual search-query overlap in Search Console after launch rather than assuming cannibalization.
+
+## M4.2
+Forsiden får læsbar fagtekst i hero og kompetencekort samt lokal forankring. Tre direkte HTML-links til kompetencerne. Ingen minimumsordgrænse eller skjult SEO-tekst. Service-sektioner flugter med hele indholdsbredden. Bevar noindex i preview. Før release verificeres faktiske 301/410 og 404 på webhotel, fuld URL-inventarliste og Search Console.
