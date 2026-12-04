@@ -1,4 +1,4 @@
-# GEA Website — MASTER v1.37
+# GEA Website — MASTER v1.37.1
 Status: arbejdsgrundlag, udviklingsmandat bekræftet; afventer produktionsgodkendelse
 Dato: 2026-12-01
 
@@ -85,3 +85,5 @@ GitHub Pages er statisk: testformular må ikke foregive afsendelse. M2-produktio
 - Responsive billedstørrelser justeres efter den reelle 70%-ramme. Ikke opfundne billedmotiver eller cases.
 - M4.1 preview publiceret, produktion fejlede sitemap-test efter config-skift. M4.2 deaktiverer CLI opcode-cache og genstarter disponibel PHP-testserver ved skift til indexing=true; stadig krav om staging 404 og aktiv XML/sitemap/robots. Årsag ikke endeligt bevist før ny CI.
 - Live-domæne, SMTP, redirects, Search Console og M5-audit er fortsat særskilte releaseopgaver.
+
+- M4.2.1: Den eksisterende 36 px whitespace-test målte fra kompetencekort til sektionsbund og medregnede den nye synlige home-local tekst som luft (50,34 px). Mål i stedet mellem kort og tekst samt tekst og sektionsbund, uden at ændre grænse eller viewport-krav.

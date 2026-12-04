@@ -180,7 +180,7 @@ with sync_playwright() as p:
         for key in ("property","green","paving","all"):
             assert page.locator(f'[data-gallery="{key}"]').is_visible()
         page.wait_for_timeout(200)
-        spacing = page.evaluate("""() => { const a=document.querySelector(".service-section"), b=a.querySelector(".section-head"), c=a.querySelector(".service-grid"); return { top:b.getBoundingClientRect().top-a.getBoundingClientRect().top, bottom:a.getBoundingClientRect().bottom-c.getBoundingClientRect().bottom }; }""")
+        spacing = page.evaluate("""() => { const a=document.querySelector(".service-section"), b=a.querySelector(".section-head"), c=a.querySelector(".service-grid"), d=a.querySelector(".home-local"); return { top:b.getBoundingClientRect().top-a.getBoundingClientRect().top, between:d.getBoundingClientRect().top-c.getBoundingClientRect().bottom, bottom:a.getBoundingClientRect().bottom-d.getBoundingClientRect().bottom }; }""")
         assert max(spacing.values()) <= 36, (name, "excess service whitespace", spacing)
         if name in ("desktop","laptop"):
             assert page.evaluate("document.documentElement.scrollHeight <= innerHeight + 4"), (name,"homepage exceeds viewport")
