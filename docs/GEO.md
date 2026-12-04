@@ -33,3 +33,6 @@ Mål: nævnelsesandel, kildeandel, korrekthed, citerede sider, organiske klik, r
 - https://www.bing.com/webmasters/help/ai-performance-9f8e7d6c
 
 Google beskriver ingen nødvendig særskilt AI-markup. OpenAI skelner mellem søgecrawl og træningscrawl. Bing AI Performance måler citationer, ikke trafik eller ranking. Ingen af disse tiltag garanterer anbefalinger.
+
+## M4.1
+Direct service pages now contain relevant images, distinct local wording and separate private-customer paragraphs, plus trust and a direct service-specific contact path. Verify actual geographic coverage and externally corroborated facts before launch.

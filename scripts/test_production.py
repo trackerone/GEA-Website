@@ -106,8 +106,22 @@ with TemporaryDirectory() as temp:
                 for path in ("om-gea.php","privatliv.php","ejendomsservice.php","groen-pleje.php","anlaeg-og-brolaegning.php"):
                     assert page.goto(base+path).ok
                     assert page.locator("h1").count()==1
-                    assert page.locator("[data-contact]").count()==1
-                    assert page.locator("main [data-contact],footer [data-contact]").count()==0
+                    service_group={"ejendomsservice.php":"property","groen-pleje.php":"green","anlaeg-og-brolaegning.php":"paving"}.get(path)
+                    assert page.locator("[data-contact]").count()==(2 if service_group else 1)
+                    assert page.locator("footer [data-contact]").count()==0
+                    if service_group:
+                        assert page.locator(".service-thumb").count()==len(data[service_group])
+                        assert page.locator(".trust > *").count()==5
+                        assert page.locator(".service-cta [data-contact]").is_visible()
+                        if data[service_group]:
+                            thumb=page.locator(".service-thumb").last
+                            thumb.click()
+                            page.wait_for_function("url=>document.querySelector('.gallery-stage').dataset.currentImage===url",arg=data[service_group][-1],timeout=20000)
+                            page.locator("#gallery .close").click()
+                        page.locator(".service-cta [data-contact]").click()
+                        assert page.locator("#contact").is_visible()
+                        assert page.locator('[name="service"]').input_value()==page.locator(".service-cta [data-contact]").get_attribute("data-service")
+                        page.locator("#contact .close").click()
                     assert page.locator('a[href^="ydelser."]').count()==0
                     page.locator(".nav-contact").click()
                     assert page.locator("#contact").is_visible()
@@ -241,7 +255,7 @@ with TemporaryDirectory() as temp:
             with urlopen(base+"robots.php") as response:
                 robots=response.read()
                 assert b"Sitemap:" not in robots
-                assert b"User-agent: GPTBot\\nDisallow: /" in robots
+                assert b"User-agent: GPTBot\nDisallow: /" in robots
             with urlopen(base) as response:
                 assert "noindex" in response.headers["X-Robots-Tag"]
             try:
@@ -260,8 +274,8 @@ with TemporaryDirectory() as temp:
                 with urlopen(base+"robots.php") as response:
                     robots=response.read()
                     assert b"https://g-e-a.dk/sitemap.xml" in robots
-                    assert b"User-agent: OAI-SearchBot\\nDisallow:\\n" in robots
-                    assert b"User-agent: GPTBot\\nDisallow: /" in robots
+                    assert b"User-agent: OAI-SearchBot\nDisallow:\n" in robots
+                    assert b"User-agent: GPTBot\nDisallow: /" in robots
                 for target in ("","om-gea.php","privatliv.php","ejendomsservice.php","groen-pleje.php","anlaeg-og-brolaegning.php"):
                     with urlopen(base+target) as response:
                         html=response.read().decode()
@@ -273,14 +287,14 @@ with TemporaryDirectory() as temp:
                         assert 'aggregateRating' not in html
                     if target in ("ejendomsservice.php","groen-pleje.php","anlaeg-og-brolaegning.php"):
                         import re
-                        records=[json.loads(raw) for raw in re.findall(r'<script type="application/ld\\+json">(.*?)</script>',html)]
+                        records=[json.loads(raw) for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>',html)]
                         assert len(records)==1 and records[0]["@type"]=="Service"
                         assert records[0]["provider"]["@id"]=="https://g-e-a.dk/#gea"
                         assert html.count('class="faq-item"')==4
                         assert "FAQPage" not in html
                 config_file.write_text("<?php return ['indexing'=>true,'allow_ai_training'=>true];")
                 with urlopen(base+"robots.php") as response:
-                    assert b"User-agent: GPTBot\\nDisallow: /" not in response.read()
+                    assert b"User-agent: GPTBot\nDisallow: /" not in response.read()
             finally:
                 config_file.write_text(original_config)
             browser.close()

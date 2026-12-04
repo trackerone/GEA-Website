@@ -1,4 +1,4 @@
-# GEA Website — MASTER v1.35
+# GEA Website — MASTER v1.36
 Status: arbejdsgrundlag, udviklingsmandat bekræftet; afventer produktionsgodkendelse
 Dato: 2026-12-01
 
@@ -71,3 +71,9 @@ GitHub Pages er statisk: testformular må ikke foregive afsendelse. M2-produktio
 - OAI-SearchBot tillades eksplicit i produktion; GPTBot træningscrawl fravælges som forsigtigt standardvalg, som ejeren kan ændre uafhængigt af søgeindeksering. Preview og klargøring bevarer noindex, ingen produktionsschema/sitemap. Ingen ny tracking, llms.txt eller AI-specifikke ekstrafiler uden dokumenteret nytte.
 - M3-releaseblokering: CI log fra 2026-12-03 viste 778 px forside mod 768 px om-side ved 1366×768. M4 reducerer kun laptop-heroens minimumshøjde og lodrette afstand; alle eksisterende højde-, layout- og funktionstests bevares. Resultatet kræver ny CI og live-verifikation.
 - Efter lancering: etabler baseline i Google Search Console og Bing Webmaster Tools AI Performance hvor tilgængeligt; mål omtaler, kilder, klik og kvalificerede henvendelser særskilt. Projektcases publiceres først når Kim har bekræftet opgave, sted, foto og eventuel kundetilladelse.
+
+## 11. M4.1 – selvstændige kompetencesider (2026-12-04)
+- Hver af de tre landingssider får unik geografisk intro, søgeintention, CTA og særskilt tekst til private. Regional dækning fastholdes aktivt formuleret som tilbud; ingen garanti for konkret opgave eller responstid. Vejle/Middelfart/Trekantområdet er naturlige lokale ankre.
+- Alle relevante billeder fra den eksisterende kompetencemappe vises som lazy-load thumbnails på selve ydelsessiden; klik åbner samme modal på valgt billede. Produktion henter billeder og antal fra Kims eksisterende SFTP-mapper, uden ny upload eller build. Ingen påstande om konkrete kundecases uden dokumentation.
+- Samme troværdighedsbånd på alle tre kompetencesider. Én tydelig ydelsesspecifik kontaktknap med forvalgt eksisterende formularfelt, plus telefon/mail. Ingen ændring af forside eller Om GEA-layout eller navigation. Testformular forbliver ærlig og noindex.
+- M4-preview var grønt, produktions-CI stoppede på forkert escaped newline i crawler-testen; M4.1 korrigerer testens literal og Service JSON-LD regex, uden at svække krav. Produktionsrelease kræver grønt build og separat webhoteltest.

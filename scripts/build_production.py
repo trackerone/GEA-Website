@@ -71,16 +71,19 @@ for page in pages:
     html=html.replace('method="dialog" aria-describedby="preview-note"','method="post" action="contact.php" data-live="true" aria-describedby="preview-note"><input type="hidden" name="csrf" value="%%GEA_CSRF%%"><div hidden aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div',1)
     # The original closing > completes the inserted hidden div.
     html=html.replace('Afprøv formular','Send henvendelse')
-    if page=="index":
+    if page=="index" or page in service_names:
         html,n=re.subn(r'(<script type="application/json" id="gallery-data">).*?(</script>)',r'\1%%GEA_GALLERY%%\2',html,count=1,flags=re.S)
         assert n==1
-        for group in ("property","green","paving"):
+        for group in (("property","green","paving") if page=="index" else ()):
             count=len(data[group])
             label=f"{count} billede" if count==1 else f"{count} billeder"
             marker=f'%%GEA_COUNT_{group}%%'
             pattern=rf'(data-gallery="{group}"[^>]*?){re.escape(label)}(" aria-haspopup="dialog".*?class="gallery-badge"[^>]*>▧ Se ){re.escape(label)}'
             html,n=re.subn(pattern,lambda m:m.group(1)+marker+m.group(2)+marker,html,count=1,flags=re.S)
             assert n==1,group
+    if page in service_names:
+        html,n=re.subn(r'(<div class="service-thumbnails">).*?(</div>)',r'\1%%GEA_SERVICE_THUMBS%%\2',html,count=1,flags=re.S)
+        assert n==1
     if page=="privatliv":
         html,n=re.subn(r'<main id="main".*?</main>', '''<main id="main" class="inner"><h1>Privatliv og kontakt</h1><p>GEA Grøn Ejendomsservice &amp; Anlægsgartner, Porschevej 14, 7100 Vejle og Hovedvejen 7, 5500 Middelfart. Kontakt: <a href="mailto:info@g-e-a.dk">info@g-e-a.dk</a>.</p><h2>Kontaktformularen</h2><p>Vi bruger de oplysninger, du selv indsender, til at behandle din henvendelse. De sendes til GEA via webhotellets mailserver. Hjemmesiden bruger en nødvendig sessionscookie til beskyttelse af kontaktformularen og kortvarige pseudonymiserede oplysninger til begrænsning af spam. Der anvendes ingen analyseværktøjer eller eksterne videoindlejringer.</p><p>Kontakt GEA ved spørgsmål om behandling af dine oplysninger.</p></main>''',html,count=1,flags=re.S)
         assert n==1

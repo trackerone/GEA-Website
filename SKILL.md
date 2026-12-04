@@ -59,3 +59,6 @@ Read [MASTER.md](MASTER.md) before making changes. It defines product requiremen
 
 ## Scope discipline
 Need-to-have before nice-to-have. Preserve the few-page strategy and direct path to contact. Do not claim unverified services, customer cases, guarantees or review statistics. Keep this file concise and update it only when a repeatable implementation lesson warrants a change.
+
+## Service landing page checks
+Each service has distinct local context and CTA, meaningful private/business content, relevant folder-driven images, trust band and a direct contact dialog. Test correct clicked gallery index, dynamic production data and service selection. Shared trust/contact facts are acceptable boilerplate; avoid identical substantive sales paragraphs. Do not equate geographic overlap with measured keyword cannibalization.

@@ -230,30 +230,33 @@ pages = [
 ]
 # Substantive service pages, separate from the compact homepage and its galleries.
 service_details = [
-    ("ejendomsservice", "property", "Ejendomsservice og faste serviceaftaler",
-     "Fast ejendomsservice i Region Syddanmark | GEA",
+    ("ejendomsservice", "property", "Ejendomsservice og faste serviceaftaler i Vejle og Middelfart",
+     "Ejendomsservice og serviceaftaler i Vejle & Middelfart | GEA",
      "GEA tilbyder ejendomsservice og faste serviceaftaler til erhverv, boligforeninger og private fra Vejle og Middelfart.",
      "Få en fast samarbejdspartner til den løbende pasning af ejendommens udearealer. GEA tilpasser opgaver og hyppighed til den enkelte ejendom, så udendørsarealer fremstår velholdte året rundt.",
      [
        ("Faste aftaler til virksomheder og boligforeninger", "En serviceaftale gør det lettere at planlægge tilbagevendende opgaver og samle ansvaret hos én leverandør. Vi afstemmer de konkrete opgaver, forventninger til kvalitet og intervaller med jer. Det kan eksempelvis være pleje af fællesarealer, græsslåning, ukrudtsbekæmpelse og løbende vedligeholdelse af belægninger."),
        ("Ejendommens praktiske vedligeholdelse", "GEA kan hjælpe med praktiske ejendomsopgaver som rensning af tagrender, algebekæmpelse og flyttesyn. Vi aftaler omfanget ud fra ejendommens behov. Grøn pleje og anlægsarbejde kan kombineres med den løbende service, så forskellige opgaver kan planlægges samlet."),
+       ("Ejendomsservice til private", "Har du brug for hjælp til vedligeholdelse omkring din bolig, kan GEA blandt andet hjælpe med tagrender, algebekæmpelse og udearealer. Vi aftaler, om opgaven skal løses én gang eller løbende."),
        ("Vintervedligeholdelse", "Snerydning og glatførebekæmpelse kan indgå efter nærmere aftale om arealer, adgangsforhold, responstid og omfang. Kontakt os, hvis I ønsker at samle sommer- og vintervedligeholdelsen hos samme leverandør.")
      ]),
-    ("groen-pleje", "green", "Grøn pleje og vedligeholdelse",
-     "Grøn pleje og anlægsgartner i Region Syddanmark | GEA",
+    ("groen-pleje", "green", "Grøn pleje af haver og fællesarealer",
+     "Grøn pleje, hækklipning og træfældning | GEA",
      "Grøn vedligeholdelse, græsslåning, beskæring og pleje af udearealer for virksomheder, foreninger og private. Kontakt GEA.",
      "Velplejede grønne områder giver et godt førstehåndsindtryk af en ejendom. GEA hjælper med den løbende vedligeholdelse af græs, beplantning og fællesarealer, både som enkeltopgaver og som en del af en fast aftale.",
      [
        ("Græsslåning og pleje af grønne fællesarealer", "Vi tilpasser plejen til arealernes anvendelse og årstiden. Græsslåning og vertikalskæring kan indgå i vedligeholdelsen af græsarealer ved erhvervsejendomme, institutioner og boligforeninger."),
        ("Hækklipning, beskæring og træarbejde", "GEA tilbyder beskæring af træer og buske, hækklipning og træfældning efter aftale. Omfanget fastlægges ud fra beplantning, adgangsforhold og den ønskede vedligeholdelsesstandard."),
+       ("Hjælp til den private have", "Som haveejer kan du få hjælp til hækklipning, græsslåning, beskæring og træfældning efter aftale. Vi tager udgangspunkt i havens størrelse, beplantning og dine ønsker – både ved en enkelt opgave og ved tilbagevendende pleje."),
        ("Ukrudtsbekæmpelse og sæsonpleje", "Lugning, ukrudtsbekæmpelse og pasning af bede kan planlægges gennem sæsonen. Vi afklarer metode og behov med kunden, så grøn pleje passer til ejendommens anvendelse. Ønsker I en fast løsning, kan opgaverne samles med ejendomsservice.")
      ]),
-    ("anlaeg-og-brolaegning", "paving", "Brolægning og anlægsarbejde",
-     "Brolægning og anlægsarbejde i Region Syddanmark | GEA",
+    ("anlaeg-og-brolaegning", "paving", "Brolægning og anlægsarbejde til erhverv og private",
+     "Brolægning i Vejle, Middelfart og Trekantområdet | GEA",
      "GEA udfører brolægning og anlægsarbejde for erhverv og private i Region Syddanmark. Belægninger i betonsten, klinker og granit.",
      "GEA udfører gråt anlæg og brolægning med fokus på funktion, materialevalg og omhyggelig udførelse. Vi hjælper både virksomheder og private med at etablere eller forny udearealer.",
      [
        ("Belægninger til erhvervsarealer og private ejendomme", "Fra adgangsveje, indgangspartier og gangarealer til terrasser og indkørsler. Vi afstemmer belægningens anvendelse, belastning og det ønskede udtryk, så løsningen passer til opgaven."),
+       ("Ny terrasse eller indkørsel ved din bolig", "Skal haven have en ny terrasse, eller trænger indkørslen til en ny belægning? Vi afklarer materialer, areal, underlag og adgang med dig, så projektet passer til boligen og den måde, du bruger udearealerne på."),
        ("Materialevalg: betonsten, klinker og granit", "Valg af sten og belægning har betydning for både udtryk, anvendelse og den efterfølgende vedligeholdelse. Vi tager udgangspunkt i jeres ønsker og de praktiske forhold på stedet, når løsningen planlægges."),
        ("Underlag, fald og afvanding", "En velfungerende belægning kræver et egnet underlag og hensyn til terræn og overfladevand. Vi afklarer opbygning, gravearbejde og afvanding i forhold til projektet. Eventuelle autorisationskrævende arbejder skal aftales særskilt med en relevant autoriseret virksomhed.")
      ]),
@@ -270,7 +273,7 @@ service_faq = {
         ("Hvem kan vedligeholde grønne arealer for virksomheder og boligforeninger?", "GEA tilbyder grøn pleje til virksomheder, boligforeninger, institutioner og private. Opgaver kan omfatte græsslåning, hækklipning, beskæring og ukrudtsbekæmpelse."),
         ("Kan grøn vedligeholdelse aftales som fast service?", "Ja. Grøn pleje kan indgå i en fast serviceaftale med opgaver og intervaller tilpasset arealernes anvendelse og årstiden."),
         ("Tilbyder GEA beskæring og træfældning?", "GEA tilbyder beskæring og træfældning efter nærmere aftale. Beplantning, adgangsforhold og arbejdets omfang skal afklares før udførelse."),
-        ("Hvor udfører GEA grøn pleje?", "GEA har adresser på Porschevej 14 i Vejle og Hovedvejen 7 i Middelfart og ønsker at servicere hele Region Syddanmark. Kontakt GEA om dækning af jeres adresse."),
+        ("Hvor udfører GEA grøn pleje?", "GEA tilbyder grøn pleje i hele Region Syddanmark med adresser på Porschevej 14 i Vejle og Hovedvejen 7 i Middelfart. Den konkrete opgave og besøgsplan aftales med kunden."),
     ],
     "anlaeg-og-brolaegning": [
         ("Hvem udfører brolægning og anlægsarbejde i Region Syddanmark?", "GEA udfører brolægning og gråt anlæg for erhverv og private. Virksomheden har adresser i Vejle og Middelfart og aftaler opgaver i regionen med den enkelte kunde."),
@@ -279,17 +282,27 @@ service_faq = {
         ("Kan GEA også vedligeholde udearealer efter et anlægsprojekt?", "GEA tilbyder både anlægsarbejde og løbende ejendomsservice. Muligheden for en efterfølgende serviceaftale afklares sammen med anlægsopgaven."),
     ],
 }
+service_local = {
+    "ejendomsservice": ("Fra vores adresser i Vejle og Middelfart tilbyder vi ejendomsservice i hele Region Syddanmark. For virksomheder og ejendomsadministratorer i Trekantområdet og på Fyn planlægger vi opgaver og besøgsintervaller ud fra den enkelte ejendom.", "Få et tilbud på en fast serviceaftale", "Fortæl Kim om ejendommens adresse, udearealer og de opgaver, I ønsker løst. Sammen afklarer vi serviceomfang, intervaller og pris.", "Fast serviceaftale", "Billeder fra GEA's ejendomsservice"),
+    "groen-pleje": ("GEA tilbyder grøn pleje i hele Region Syddanmark med udgangspunkt i Vejle og Middelfart. Fra haver på Vestfyn til grønne fællesarealer i Trekantområdet tilpasses plejen sæsonen, beplantningen og kundens behov.", "Få hjælp til haven eller de grønne arealer", "Beskriv, hvad der skal klippes, beskæres eller vedligeholdes, og om du ønsker en enkelt opgave eller løbende pleje. Kontakt Kim, så vi kan afklare en løsning.", "Grøn pleje", "Billeder fra GEA's grønne arbejde"),
+    "anlaeg-og-brolaegning": ("GEA tilbyder brolægning og anlægsarbejde i hele Region Syddanmark fra Vejle og Middelfart. Vi hjælper med projekter i blandt andet Fredericia, Kolding og på Vestfyn, hvor arealets brug og underlag er afgørende for planlægningen.", "Tal med Kim om dit anlægsprojekt", "Send gerne oplysninger om arealets størrelse, den ønskede belægning og hvordan arealet skal bruges. Så kan vi afklare projektets omfang og næste skridt.", "Brolægning og anlæg", "Billeder fra GEA's anlægsarbejde"),
+}
+def service_thumbnails(group, label):
+    return "".join(f'<button type="button" class="service-thumb" data-gallery="{group}" data-gallery-index="{i}" aria-label="Åbn {escape(label)} – billede {i+1}" aria-haspopup="dialog"><img src="{escape(url.replace(".webp","-thumb.webp"))}" alt="{escape(label)} – billede {i+1}" loading="lazy" decoding="async" width="480" height="360"></button>' for i,url in enumerate(gallery_data[group])) or '<p>Der er endnu ingen billeder i dette galleri.</p>'
+
 for slug, photo, heading, title, description, intro, sections in service_details:
+    local, cta_title, cta_text, form_service, gallery_title = service_local[slug]
     faq_html = "".join(f'<div class="faq-item"><h3>{escape(q)}</h3><p>{escape(a)}</p></div>' for q,a in service_faq[slug])
     sections_html = "".join(f'<section><h2>{escape(h)}</h2><p>{escape(p)}</p></section>' for h,p in sections)
     related = " · ".join(f'<a href="{other}.html">{escape(label)}</a>' for other,_,label,*_ in service_details if other != slug)
     body = f"""<main id="main" class="inner service-detail">
 <p class="eyebrow">GEA · Kompetencer</p><h1>{escape(heading)}</h1>
-<div class="service-lead"><div><p class="lede">{escape(intro)}</p><p>Med adresser i Vejle og Middelfart ønsker GEA at servicere hele Region Syddanmark, herunder Trekantområdet, Fyn, Sydvestjylland og Sønderjylland. Vi aftaler den konkrete opgave og dækning med jer.</p></div>{img(photo)}</div>
+<div class="service-lead"><div><p class="lede">{escape(intro)}</p><p>{escape(local)}</p></div>{img(photo,gallery_title)}</div>
 <div class="service-explanation">{sections_html}</div>
-<section><h2>Få en løsning til jeres ejendom</h2><p>Kontakt Kim på <a href="tel:+4528969860">28 96 98 60</a> eller <a href="mailto:info@g-e-a.dk">info@g-e-a.dk</a> for at afklare omfang og en mulig aftale. Se GEA's egne billeder i <a href="index.html#kompetencer">gallerierne på forsiden</a>.</p></section>
+<section class="service-gallery" aria-labelledby="service-gallery-title"><h2 id="service-gallery-title">{escape(gallery_title)}</h2><p>Se GEA's egne billeder. Vælg et billede for at åbne galleriet i stor visning.</p><div class="service-thumbnails">{service_thumbnails(photo,gallery_title)}</div></section>
+<section class="service-cta"><h2>{escape(cta_title)}</h2><p>{escape(cta_text)}</p><button class="btn" type="button" data-contact data-service="{escape(form_service)}">{escape(cta_title)} ↗</button><p>Ring på <a href="tel:+4528969860">28 96 98 60</a> eller skriv til <a href="mailto:info@g-e-a.dk">info@g-e-a.dk</a>.</p></section>
 <section class="service-faq" aria-labelledby="faq-title"><h2 id="faq-title">Spørgsmål og svar om {escape(heading.lower())}</h2><div class="faq-grid">{faq_html}</div></section>
-<section class="related-services"><h2>Andre kompetencer</h2><p>{related} · <a href="om-gea.html">Om GEA</a></p></section></main>"""
+<section class="related-services"><h2>Andre kompetencer</h2><p>{related} · <a href="om-gea.html">Om GEA</a></p></section></main>{trust}{gallery_dialog}"""
     pages.append((slug+".html",title,description,body,"subpage"))
 for filename,title,desc,body,cls in pages:
     (OUT / filename).write_text(layout(title,desc,body,cls),encoding="utf-8")

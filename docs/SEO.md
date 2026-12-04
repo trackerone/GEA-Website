@@ -39,3 +39,6 @@ Officielle kilder: https://developers.google.com/search/docs/crawling-indexing/s
 
 ## M4
 SEO videreføres sammen med GEO og AEO. Se [GEO.md](GEO.md) for indhold, crawlerregler og måleplan. Ingen ændring i de seks canonical-URL'er eller sitemapets omfang.
+
+## M4.1 content differentiation
+Unique title/H1, local text, CTA and private-customer section per service. Keep regional scope and use local anchors where natural; no doorway pages. Gallery thumbnails and trust band appear directly on each service page, with existing contact dialog and preselected service. Assess actual search-query overlap in Search Console after launch rather than assuming cannibalization.

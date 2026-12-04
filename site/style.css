@@ -376,3 +376,11 @@ html{background:#24472c}
 .faq-item{border-bottom:1px solid var(--line);padding-bottom:.75rem;min-width:0}
 .faq-item h3{font-size:1.04rem;line-height:1.35;margin:0 0 .45rem}.faq-item p{margin:0;max-width:70ch}
 @media(max-width:700px){.faq-grid{grid-template-columns:1fr}}
+
+/* M4.1 – self-contained service landing pages; no changes to primary page frames. */
+.service-detail>.service-gallery{max-width:none;border-top:1px solid var(--line);padding-top:1.2rem;margin-top:1.5rem}
+.service-thumbnails{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:.75rem}
+.service-thumb{display:block;min-width:0;padding:0;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--green-deep)}
+.service-thumb img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}.service-thumb:hover{border-color:var(--lime)}
+.service-cta{margin-top:1.5rem}.service-cta .btn{color:var(--green-deep)}
+@media(max-width:600px){.service-thumbnails{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}}

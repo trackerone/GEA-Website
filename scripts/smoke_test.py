@@ -56,7 +56,8 @@ with sync_playwright() as p:
             assert page.goto(base+path).ok
             assert page.locator("h1").count()==1
             assert page.locator(".header nav > *").all_inner_texts() == ["Forside","Om GEA","Kontakt"]
-            assert page.locator("[data-contact]").count() == (2 if path == "index.html" else 1)
+            service_group={"ejendomsservice.html":"property","groen-pleje.html":"green","anlaeg-og-brolaegning.html":"paving"}.get(path)
+            assert page.locator("[data-contact]").count() == (2 if path == "index.html" or service_group else 1)
             assert page.locator("footer [data-contact]").count() == 0
             assert page.locator('a[href^="ydelser.html"]').count() == 0
             assert page.locator("#contact").count() == 1
@@ -125,6 +126,18 @@ with sync_playwright() as p:
                 assert all(len(q.strip())>10 for q in page.locator(".service-faq h3").all_inner_texts())
                 assert all(len(a.strip())>40 for a in page.locator(".service-faq p").all_inner_texts())
                 assert page.locator(".service-faq").is_visible()
+                gallery_data=page.evaluate("JSON.parse(document.querySelector('#gallery-data').textContent)")
+                assert page.locator(".service-thumb").count()==len(gallery_data[service_group])
+                assert page.locator(".trust > *").count()==5
+                assert "ønsker at servicere" not in page.locator("main").inner_text()
+                if gallery_data[service_group]:
+                    page.locator(".service-thumb").last.click()
+                    page.wait_for_function("url=>document.querySelector('.gallery-stage').dataset.currentImage===url",arg=gallery_data[service_group][-1])
+                    page.locator("#gallery .close").click()
+                page.locator(".service-cta [data-contact]").click()
+                assert page.locator("#contact").is_visible()
+                assert page.locator('[name="service"]').input_value()==page.locator(".service-cta [data-contact]").get_attribute("data-service")
+                page.locator("#contact .close").click()
                 assert page.locator('script[type="application/ld+json"]').count()==0
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (name,path,"horizontal overflow")
             for image in page.locator("img").all():

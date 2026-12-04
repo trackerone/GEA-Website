@@ -25,3 +25,6 @@ Når indexing er false (standard) leveres noindex, ingen canonical eller produkt
 
 ## M4 – AI-søgning
 Kontrollér robots.txt på webhotellet: når indexing=true, skal OAI-SearchBot have adgang og sitemap være angivet. GPTBot er som standard fravalgt uafhængigt af søgning; ejeren kan ændre allow_ai_training i privat config.php. Kontroller X-Robots-Tag: noindex på klargøring, og at headeren ikke findes på live-sider. Test at faglige svar er læsbare uden JavaScript, og at Service-schema henviser til samme LocalBusiness-ID. Ingen særskilt AI-tracking installeres. Se docs/GEO.md i repoet.
+
+## M4.1
+Kompetencesider bruger de samme private gallerimapper som forsiden. Upload, sletning og erstatning af billeder afspejles på begge steder ved ny sideindlæsning. Test billedklik, valg af ydelse i kontaktformularen og troværdighedsbånd på hver ydelsesside.

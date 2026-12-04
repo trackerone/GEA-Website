@@ -78,8 +78,9 @@
     const controls = [...gallery.querySelectorAll("[data-gallery-prev], [data-gallery-next]")];
     const titles = {property:"Ejendomsservice",green:"Grøn pleje",paving:"Anlæg & brolægning",all:"GEA – hele galleriet"};
     const data = JSON.parse(document.querySelector("#gallery-data").textContent);
-    const priority = [...new Set(["property","green","paving","all"].flatMap(key => data[key].slice(0,2)))];
-    const order = [...new Set([...priority,...data.all])];
+    const groups = [...new Set([...document.querySelectorAll("[data-gallery]")].map(b => b.dataset.gallery))];
+    const priority = [...new Set(groups.flatMap(key => (data[key] || []).slice(0,2)))];
+    const order = [...new Set([...priority,...groups.flatMap(key => data[key] || [])])];
     const loaded = new Set(), readyImages = new Map(), pending = new Map();
     let galleryOpener, photos = [], index = 0, imageRequest = 0, startX, startY;
     function remember(url,image) {
@@ -192,7 +193,7 @@
     }
     document.querySelectorAll("[data-gallery]").forEach(button => {
       const prepare = () => {
-        const first = data[button.dataset.gallery]?.[0];
+        const first = data[button.dataset.gallery]?.[Number(button.dataset.galleryIndex || 0)];
         if (first) preload(first,true,true);
       };
       button.addEventListener("pointerenter",prepare,{passive:true});
@@ -224,7 +225,7 @@
           stage.replaceChildren(preview);
         }
         gallery.showModal();
-        showPhoto(0);
+        showPhoto(Number(button.dataset.galleryIndex || 0));
       });
     });
     gallery.querySelector(".close").addEventListener("click", () => gallery.close());

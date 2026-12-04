@@ -73,9 +73,21 @@ function gea_render(string $page): void {
         '%%GEA_ROBOTS%%' => $config['indexing'] ? 'index, follow' : 'noindex, nofollow',
         '%%GEA_STAGE%%' => $config['indexing'] ? '' : ' · Klargøring',
     ];
-    if ($page === 'index') {
+    $serviceGroups = ['ejendomsservice'=>['property',"Billeder fra GEA's ejendomsservice"],'groen-pleje'=>['green',"Billeder fra GEA's grønne arbejde"],'anlaeg-og-brolaegning'=>['paving',"Billeder fra GEA's anlægsarbejde"]];
+    if ($page === 'index' || isset($serviceGroups[$page])) {
         $gallery = gea_gallery();
         $replace['%%GEA_GALLERY%%'] = json_encode($gallery, JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_INVALID_UTF8_SUBSTITUTE|JSON_THROW_ON_ERROR);
+        if (isset($serviceGroups[$page])) {
+            [$group,$label] = $serviceGroups[$page];
+            $thumbs = '';
+            $safeLabel = htmlspecialchars($label, ENT_QUOTES, 'UTF-8');
+            foreach ($gallery[$group] as $i=>$url) {
+                $src = htmlspecialchars($url . '&s=thumb', ENT_QUOTES, 'UTF-8');
+                $n = $i + 1;
+                $thumbs .= '<button type="button" class="service-thumb" data-gallery="'.$group.'" data-gallery-index="'.$i.'" aria-label="Åbn '.$safeLabel.' – billede '.$n.'" aria-haspopup="dialog"><img src="'.$src.'" alt="'.$safeLabel.' – billede '.$n.'" loading="lazy" decoding="async" width="480" height="360"></button>';
+            }
+            $replace['%%GEA_SERVICE_THUMBS%%'] = $thumbs ?: '<p>Der er endnu ingen billeder i dette galleri.</p>';
+        }
         foreach (['property','green','paving'] as $group) {
             $count = count($gallery[$group]);
             $replace['%%GEA_COUNT_'.$group.'%%'] = $count . ($count === 1 ? ' billede' : ' billeder');
